@@ -1,7 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "../shared/reveal";
+
+/** Lands on the business partners page with its sign-up form already in view. */
+const BECOME_A_PARTNER_URL = "https://www.amdari.io/business-partners#become-a-partner";
 
 /* ------------------------------------------------------------------ */
 /* Arrow icon (reused button style from hero CTA)                      */
@@ -133,13 +137,13 @@ const CompaniesSection = () => {
             Our interns have gone on to work with leading companies across tech, finance, care, and
             beyond, proof that the right experience opens the right doors.
           </p>
-          <button
-            type="button"
-            className="mt-8 flex items-center gap-2 rounded-full bg-[#156374] px-6 py-4 font-sora text-lg font-normal text-white transition-opacity hover:opacity-90"
+          <Link
+            href={BECOME_A_PARTNER_URL}
+            className="mt-8 flex w-fit items-center gap-2 rounded-full bg-[#156374] px-6 py-4 font-sora text-lg font-normal text-white transition-opacity hover:opacity-90"
           >
             Be a business partners
             <ArrowIcon />
-          </button>
+          </Link>
         </Reveal>
 
         {/* Right: scrolling logo columns */}
