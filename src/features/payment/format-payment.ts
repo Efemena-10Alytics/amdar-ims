@@ -74,6 +74,20 @@ export function formatModalOverdueDate(ymd: string | null | undefined): string {
   });
 }
 
+export const PROMO_COUPON_CODE = "AMDEOY20";
+export const PROMO_DISCOUNT_PERCENT = 20;
+
+export function isValidPaymentCoupon(code: string): boolean {
+  return code.trim().toUpperCase() === PROMO_COUPON_CODE;
+}
+
+export function applyCouponDiscount(
+  amount: number,
+  discountPercent = PROMO_DISCOUNT_PERCENT,
+): number {
+  return Math.round(amount * (1 - discountPercent / 100) * 100) / 100;
+}
+
 export function formatInstallmentPlanLabel(installments: number): string {
   if (installments <= 1) return "Full payment plan";
   return `${installments} installment payment plan`;

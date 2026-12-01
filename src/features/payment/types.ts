@@ -153,6 +153,7 @@ export interface GracePeriodDateBounds {
 export interface PayNowPayload {
   success_url: string;
   cancel_url: string;
+  coupon_code?: string;
 }
 
 export interface PayNowResponse {
@@ -239,6 +240,8 @@ export interface PaymentStatusData {
   status: PaymentStatusState;
   can_access_dashboard: boolean;
   show_modal: boolean;
+  is_excluded?: boolean;
+  exclusion_reason?: "10alytics" | "bridgepath" | null;
   lock_reason: PaymentLockReason | null;
   deadline_at: string | null;
   seconds_remaining: number | null;

@@ -11,6 +11,7 @@ export type PayInvoiceNowInput =
       invoiceId: string | number;
       successUrl?: string;
       cancelUrl?: string;
+      couponCode?: string;
     };
 
 export async function payInvoiceNow(
@@ -26,10 +27,13 @@ export async function payInvoiceNow(
     typeof input === "object" && input.cancelUrl
       ? input.cancelUrl
       : `${origin}/dashboard`;
+  const couponCode =
+    typeof input === "object" ? input.couponCode?.trim() : undefined;
 
   const payload: PayNowPayload = {
     success_url: successUrl,
     cancel_url: cancelUrl,
+    ...(couponCode ? { coupon_code: couponCode } : {}),
   };
 
   const { data } = await axiosInstance.post<PayNowResponse>(

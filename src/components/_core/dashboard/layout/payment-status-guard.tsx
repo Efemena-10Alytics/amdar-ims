@@ -55,10 +55,12 @@ export function PaymentStatusGuard({
   });
 
   const isGatedRoute = shouldCheckStatus && !isBillingRoute;
+  const isExcluded = paymentStatus?.is_excluded === true;
   const isLocked =
     isGatedRoute &&
     !isStatusPending &&
     !isStatusError &&
+    !isExcluded &&
     paymentStatus != null &&
     (paymentStatus.status === "locked" || !paymentStatus.can_access_dashboard);
 
@@ -66,6 +68,7 @@ export function PaymentStatusGuard({
     isGatedRoute &&
     !isStatusPending &&
     !isStatusError &&
+    !isExcluded &&
     paymentStatus != null &&
     (paymentStatus.show_modal || isLocked);
 

@@ -67,6 +67,10 @@ export function BillingDashboard() {
           paymentPlanId={stats.payment_plan.id}
           cohort={stats.payment_plan.cohort_display || stats.payment_plan.cohort}
           program={stats.payment_plan.program}
+          currency={stats.financial_summary.currency}
+          installmentsCount={stats.payment_plan.installments}
+          rawDueDate={stats.next_payment?.date}
+          isOverdue={stats.next_payment?.is_overdue}
         />
       ) : null}
 

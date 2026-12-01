@@ -10,11 +10,11 @@ import {
 } from "@/features/payment/format-payment";
 import { ENABLE_PAYMENT_STATUS_PROMPT } from "@/features/payment/payment-status-config";
 import { useGetPaymentStatus } from "@/features/payment/use-get-payment-status";
-import { usePayInvoiceNow } from "@/features/payment/use-pay-invoice-now";
 import type { PaymentStatusData } from "@/features/payment/types";
 import { cn } from "@/lib/utils";
 import { PayNowIcon } from "../billing/icons";
 import { PaymentStatusCountdown } from "./payment-status-countdown";
+import { PaymentStatusModal } from "./payment-status-modal";
 
 type BannerStatus = "due_soon" | "due_today" | "grace_period" | "extension_period";
 
@@ -128,12 +128,12 @@ export function PaymentStatusBanner() {
   const { data: paymentStatus, refetch } = useGetPaymentStatus({
     enabled: shouldFetch,
   });
-  const { mutate: payNow, isPending: isPayingNow } = usePayInvoiceNow();
-  const [payError, setPayError] = useState("");
+  const [isPayModalOpen, setIsPayModalOpen] = useState(false);
 
   if (
     !shouldFetch ||
     !paymentStatus ||
+    paymentStatus.is_excluded ||
     !isBannerStatus(paymentStatus.status) ||
     !paymentStatus.invoice
   ) {
@@ -145,98 +145,78 @@ export function PaymentStatusBanner() {
   const formattedAmount = formatPaymentAmount(invoice.amount, invoice.currency);
   const daysUntilDue = paymentStatus.days_until_due;
 
-  const handlePayNow = () => {
-    if (isPayingNow) return;
-    setPayError("");
-    payNow(
-      { invoiceId: invoice.id },
-      {
-        onSuccess: (response) => {
-          const url = response?.data?.checkout_session?.url;
-          if (url) {
-            window.location.href = url;
-          } else {
-            setPayError("Could not start checkout. Please try again.");
-          }
-        },
-        onError: () => {
-          setPayError("Could not start checkout. Please try again.");
-        },
-      },
-    );
-  };
-
   return (
-    <section
-      aria-label={config.title}
-      className={cn(
-        "flex flex-col gap-4 rounded-2xl border px-5 py-4 lg:flex-row lg:items-center lg:justify-between",
-        config.containerClassName,
-      )}
-    >
-      <div className="flex min-w-0 items-start gap-3.5 sm:items-center">
-        <div
-          className={cn(
-            "flex size-11 shrink-0 items-center justify-center rounded-xl sm:size-12",
-            config.iconBgClassName,
-          )}
-        >
-          <StatusClockIcon className={cn("size-6", config.iconColorClassName)} />
-        </div>
-
-        <div className="min-w-0 space-y-0.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-sora text-base font-bold text-[#0F2A33] sm:text-lg">
-              {config.title}
-            </h2>
-
-            {config.titleTag ? (
-              <span className="font-sora text-sm font-semibold text-[#0F2A33] sm:text-base">
-                {config.titleTag}
-              </span>
-            ) : null}
-
-            {paymentStatus.status === "due_soon" && daysUntilDue != null ? (
-              <span className="inline-flex items-center rounded-full bg-[#EDD3A7] px-2.5 py-0.5 font-sora text-xs font-medium text-[#3B2E14]">
-                In {daysUntilDue} {daysUntilDue === 1 ? "day" : "days"}
-              </span>
-            ) : null}
+    <>
+      <section
+        aria-label={config.title}
+        className={cn(
+          "flex flex-col gap-4 rounded-2xl border px-5 py-4 lg:flex-row lg:items-center lg:justify-between",
+          config.containerClassName,
+        )}
+      >
+        <div className="flex min-w-0 items-start gap-3.5 sm:items-center">
+          <div
+            className={cn(
+              "flex size-11 shrink-0 items-center justify-center rounded-xl sm:size-12",
+              config.iconBgClassName,
+            )}
+          >
+            <StatusClockIcon className={cn("size-6", config.iconColorClassName)} />
           </div>
 
-          <p className="font-sora text-xs leading-relaxed text-[#334155] sm:text-sm">
-            {config.getSubtitle(paymentStatus, formattedAmount)}
-          </p>
-        </div>
-      </div>
+          <div className="min-w-0 space-y-0.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="font-sora text-base font-bold text-[#0F2A33] sm:text-lg">
+                {config.title}
+              </h2>
 
-      <div className="flex flex-col items-start gap-1.5 lg:items-end">
-        <div className="flex flex-wrap items-center gap-3">
-          <PaymentStatusCountdown
-            secondsRemaining={paymentStatus.seconds_remaining}
-            anchorKey={`${paymentStatus.status}:${paymentStatus.deadline_at ?? ""}:${paymentStatus.seconds_remaining ?? ""}`}
-            variant={config.countdownVariant}
-            onExpire={() => {
-              void refetch();
-            }}
-          />
+              {config.titleTag ? (
+                <span className="font-sora text-sm font-semibold text-[#0F2A33] sm:text-base">
+                  {config.titleTag}
+                </span>
+              ) : null}
 
-          <button
-            type="button"
-            onClick={handlePayNow}
-            disabled={isPayingNow}
-            className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#156374] px-5 font-sora text-sm font-medium whitespace-nowrap text-white transition-colors hover:bg-[#125260] disabled:cursor-not-allowed disabled:opacity-60 sm:h-12 sm:text-base"
-          >
-            <PayNowIcon />
-            {isPayingNow ? "Processing…" : `Pay ${formattedAmount}`}
-          </button>
+              {paymentStatus.status === "due_soon" && daysUntilDue != null ? (
+                <span className="inline-flex items-center rounded-full bg-[#EDD3A7] px-2.5 py-0.5 font-sora text-xs font-medium text-[#3B2E14]">
+                  In {daysUntilDue} {daysUntilDue === 1 ? "day" : "days"}
+                </span>
+              ) : null}
+            </div>
+
+            <p className="font-sora text-xs leading-relaxed text-[#334155] sm:text-sm">
+              {config.getSubtitle(paymentStatus, formattedAmount)}
+            </p>
+          </div>
         </div>
 
-        {payError ? (
-          <p className="font-sora text-xs text-[#B91C1C]" role="alert">
-            {payError}
-          </p>
-        ) : null}
-      </div>
-    </section>
+        <div className="flex flex-col items-start gap-1.5 lg:items-end">
+          <div className="flex flex-wrap items-center gap-3">
+            <PaymentStatusCountdown
+              secondsRemaining={paymentStatus.seconds_remaining}
+              anchorKey={`${paymentStatus.status}:${paymentStatus.deadline_at ?? ""}:${paymentStatus.seconds_remaining ?? ""}`}
+              variant={config.countdownVariant}
+              onExpire={() => {
+                void refetch();
+              }}
+            />
+
+            <button
+              type="button"
+              onClick={() => setIsPayModalOpen(true)}
+              className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#156374] px-5 font-sora text-sm font-medium whitespace-nowrap text-white transition-colors hover:bg-[#125260] sm:h-12 sm:text-base"
+            >
+              <PayNowIcon />
+              {`Pay ${formattedAmount}`}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <PaymentStatusModal
+        paymentStatus={paymentStatus}
+        manualOpen={isPayModalOpen}
+        onManualClose={() => setIsPayModalOpen(false)}
+      />
+    </>
   );
 }
