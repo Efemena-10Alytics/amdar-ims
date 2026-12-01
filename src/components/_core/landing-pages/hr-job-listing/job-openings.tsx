@@ -3,7 +3,9 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, Search } from "lucide-react";
-import { ALL_DEPARTMENTS, DEPARTMENTS, JOB_OPENINGS, type JobOpening } from "./data";
+import { useOpenRoles } from "@/features/careers/use-careers";
+import type { CareersRole } from "@/features/careers/types";
+import { ALL_DEPARTMENTS } from "./data";
 import { JobCompanyMark } from "./svg";
 
 const ResetFilterIcon = () => (
@@ -33,7 +35,20 @@ function FooterCell({ label, value }: { label: string; value: string }) {
   );
 }
 
-function JobCard({ job }: { job: JobOpening }) {
+/** "2026-12-31" -> "31 Dec 2026"; the API sends an ISO day. */
+function formatDeadline(value: string | null): string {
+  if (!value) return "Open";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? value
+    : date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function workHoursOf(job: CareersRole): string {
+  return [job.work_days, job.work_time].filter(Boolean).join(", ") || "Full schedule shared at interview";
+}
+
+function JobCard({ job }: { job: CareersRole }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl bg-[#FCFDFD] ring-1 ring-[#EEF2F6]">
       <div className="flex flex-1 flex-col p-6">
@@ -51,26 +66,26 @@ function JobCard({ job }: { job: JobOpening }) {
         </div>
 
         <div className="mt-6 flex flex-col gap-2">
-          <MetaRow label="Vacancies  :" value={String(job.vacancies)} />
-          <MetaRow label="Work Hours" value={job.workHours} />
+          <MetaRow label="Vacancies  :" value={String(job.openings)} />
+          <MetaRow label="Work Hours" value={workHoursOf(job)} />
         </div>
 
         <div className="mt-5 grid grid-cols-3 divide-x divide-[#E2E8F0] border-t border-[#E2E8F0] pt-4">
           <div className="pr-3">
-            <FooterCell label="Job Type" value={job.jobType} />
+            <FooterCell label="Job Type" value={job.workplace ?? job.employment_type ?? "—"} />
           </div>
           <div className="px-3">
-            <FooterCell label="Experience" value={job.experience} />
+            <FooterCell label="Experience" value={job.experience_level ?? "—"} />
           </div>
           <div className="pl-3">
-            <FooterCell label="Deadline:" value={job.deadline} />
+            <FooterCell label="Deadline:" value={formatDeadline(job.deadline)} />
           </div>
         </div>
       </div>
 
       <div className="px-6 pb-6">
         <Link
-          href={`/hr-job-listing/${job.id}`}
+          href={`/hr-job-listing/${job.slug}`}
           className="flex h-13 w-full items-center justify-center rounded-xl bg-[#156374] font-sora text-base font-semibold text-white transition-colors hover:bg-[#0f4d5a]"
         >
           Apply Now
@@ -83,16 +98,20 @@ function JobCard({ job }: { job: JobOpening }) {
 const JobOpenings = () => {
   const [department, setDepartment] = useState<string>(ALL_DEPARTMENTS);
   const [search, setSearch] = useState("");
+  const { roles, departments, isPending, isError } = useOpenRoles();
+
+  // Only departments that actually have an opening are offered.
+  const chips = useMemo(() => [ALL_DEPARTMENTS, ...departments], [departments]);
 
   const jobs = useMemo(() => {
     const needle = search.trim().toLowerCase();
-    return JOB_OPENINGS.filter((job) => {
+    return roles.filter((job) => {
       const matchesDepartment =
         department === ALL_DEPARTMENTS || job.department === department;
       const matchesSearch = !needle || job.title.toLowerCase().includes(needle);
       return matchesDepartment && matchesSearch;
     });
-  }, [department, search]);
+  }, [roles, department, search]);
 
   const resetFilters = () => {
     setDepartment(ALL_DEPARTMENTS);
@@ -129,7 +148,7 @@ const JobOpenings = () => {
           </span>
           <span className="hidden h-6 w-px bg-[#CBD5E1] sm:block" aria-hidden />
 
-          {DEPARTMENTS.map((item) => {
+          {chips.map((item) => {
             const isActive = item === department;
             return (
               <button
@@ -163,10 +182,24 @@ const JobOpenings = () => {
           </button>
         </div>
 
-        {jobs.length === 0 ? (
+        {isPending ? (
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {[0, 1, 2].map((key) => (
+              <div
+                key={key}
+                className="h-72 animate-pulse rounded-2xl bg-[#F1F5F6] ring-1 ring-[#EEF2F6]"
+              />
+            ))}
+          </div>
+        ) : isError ? (
           <p className="mt-10 font-sora text-base text-[#64748B]">
-            No roles are open in this department right now. Try another department or reset the
-            filters.
+            We could not load our openings just now. Please refresh the page.
+          </p>
+        ) : jobs.length === 0 ? (
+          <p className="mt-10 font-sora text-base text-[#64748B]">
+            {roles.length === 0
+              ? "There are no open roles right now. Please check back soon."
+              : "No roles are open in this department right now. Try another department or reset the filters."}
           </p>
         ) : (
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">

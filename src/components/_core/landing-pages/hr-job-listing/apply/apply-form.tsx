@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { useCountries } from "@/features/portfolio/use-countries";
-import type { JobOpening } from "../data";
+import { useApplyToRole } from "@/features/careers/use-careers";
+import type { CareersRole } from "@/features/careers/types";
 import {
   FileChooseField,
   PhoneField,
@@ -100,15 +101,32 @@ function BackdropSquares() {
   );
 }
 
-const ApplyForm = ({ job }: { job: JobOpening }) => {
+const ApplyForm = ({ job }: { job: CareersRole }) => {
   const [step, setStep] = useState(1);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const { data: countries } = useCountries();
   const searchParams = useSearchParams();
+  const { apply, isSubmitting, errorMessage, fieldErrors } = useApplyToRole(job.slug);
 
-  // Roles that ask for a cover letter add an upload between the CV and the
-  // video. Driven by the URL so the variant can be linked to and reviewed.
-  const wantsCoverLetter = searchParams.get("cv-require") === "true";
+  // Whether a cover letter is asked for belongs to the role itself. The old
+  // ?cv-require=true link still forces it on, so existing links keep working.
+  const wantsCoverLetter =
+    job.application_settings.ask_cover_letter || searchParams.get("cv-require") === "true";
+
+  // The uploads live outside `form`, which only holds strings for display.
+  const [files, setFiles] = useState<{
+    cv: File | null;
+    coverLetter: File | null;
+    video: File | null;
+    portfolioFile: File | null;
+  }>({ cv: null, coverLetter: null, video: null, portfolioFile: null });
+
+  const pickFile =
+    (key: keyof typeof files, nameKey: "cvName" | "coverLetterName" | "videoName" | "portfolioFileName") =>
+    (file: File) => {
+      setFiles((current) => ({ ...current, [key]: file }));
+      set(nameKey)(file.name);
+    };
 
   const [form, setForm] = useState({
     firstName: "",
@@ -143,16 +161,44 @@ const ApplyForm = ({ job }: { job: JobOpening }) => {
 
   const heading = STEP_HEADINGS[step - 1];
 
-  // Nothing is validated: the flow is a click-through demo until the HR
-  // endpoint exists, so every step can be reached without filling anything in.
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
+
     if (step === 1) {
       setStep(2);
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    setIsSubmitted(true);
+
+    const submitted = await apply({
+      first_name: form.firstName.trim(),
+      last_name: form.lastName.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      location: form.location.trim(),
+      linkedin_url: form.linkedin.trim() || undefined,
+      years_experience: form.experience.trim() || undefined,
+      availability_start: form.startDate.trim() || undefined,
+      remote_available: form.remote || undefined,
+      salary_expectation: form.salary.trim() || undefined,
+      nysc_status: form.nysc || undefined,
+      relevant_experience: form.relevantExperience.trim() || undefined,
+      relevant_skills: form.relevantSkills.trim() || undefined,
+      industry_experience: form.industryExperience.trim() || undefined,
+      edtech_familiarity: form.familiarity.trim() || undefined,
+      portfolio_link: form.portfolioLink.trim() || undefined,
+      cv: files.cv,
+      video: files.video,
+      portfolio_file: files.portfolioFile ?? files.coverLetter,
+      confirm_accurate: Boolean(form.confirmed),
+    });
+
+    if (submitted) {
+      setIsSubmitted(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (
@@ -162,7 +208,7 @@ const ApplyForm = ({ job }: { job: JobOpening }) => {
       <div className="app-width relative max-w-4xl">
         {step === 1 ? (
           <Link
-            href={`/hr-job-listing/${job.id}`}
+            href={`/hr-job-listing/${job.slug}`}
             className="inline-flex items-center gap-2 font-sora text-base text-[#475569] transition-opacity hover:opacity-80"
           >
             <ArrowLeft className="size-4" />
@@ -200,7 +246,7 @@ const ApplyForm = ({ job }: { job: JobOpening }) => {
         <form
           onSubmit={handleSubmit}
           className="mt-4 rounded-2xl bg-white p-6 sm:p-8"
-          aria-label={`Apply for ${job.detailTitle}`}
+          aria-label={`Apply for ${job.detail_title}`}
         >
           <h2 className="font-sora text-lg font-semibold text-[#092A31]">
             Personal Information
@@ -249,7 +295,7 @@ const ApplyForm = ({ job }: { job: JobOpening }) => {
                   onChange={set("phone")}
                 />
                 {/* Comes from the role they opened, so it cannot be mistyped. */}
-                <ReadOnlyField label="Roles Applied For" value={job.detailTitle} />
+                <ReadOnlyField label="Roles Applied For" value={job.detail_title} />
 
                 <SelectField
                   id="experience"
@@ -323,7 +369,7 @@ const ApplyForm = ({ job }: { job: JobOpening }) => {
                   hint="Jpeg, png (max 5mb)"
                   accept=".pdf,.doc,.docx,image/jpeg,image/png"
                   fileName={form.cvName}
-                  onFile={set("cvName")}
+                  onFile={pickFile("cv", "cvName")}
                 />
                 {wantsCoverLetter && (
                   <UploadField
@@ -333,7 +379,7 @@ const ApplyForm = ({ job }: { job: JobOpening }) => {
                     hint="Jpeg, png (max 5mb)"
                     accept=".pdf,.doc,.docx,image/jpeg,image/png"
                     fileName={form.coverLetterName}
-                    onFile={set("coverLetterName")}
+                    onFile={pickFile("coverLetter", "coverLetterName")}
                   />
                 )}
                 <UploadField
@@ -343,7 +389,7 @@ const ApplyForm = ({ job }: { job: JobOpening }) => {
                   hint="(max 15mb)"
                   accept="video/*"
                   fileName={form.videoName}
-                  onFile={set("videoName")}
+                  onFile={pickFile("video", "videoName")}
                 />
               </div>
 
@@ -360,7 +406,7 @@ const ApplyForm = ({ job }: { job: JobOpening }) => {
                   label="Portfolio File Upload"
                   accept=".pdf,.doc,.docx,.zip,image/*"
                   fileName={form.portfolioFileName}
-                  onFile={set("portfolioFileName")}
+                  onFile={pickFile("portfolioFile", "portfolioFileName")}
                 />
 
                 <SelectField
@@ -393,19 +439,37 @@ const ApplyForm = ({ job }: { job: JobOpening }) => {
                 />
               </div>
 
+              {(errorMessage || Object.keys(fieldErrors).length > 0) && (
+                <div
+                  role="alert"
+                  className="mt-6 rounded-xl bg-[#FDECEC] p-4 font-sora text-sm text-[#C0392B]"
+                >
+                  <p className="font-semibold">{errorMessage || "Please check your answers."}</p>
+                  {Object.keys(fieldErrors).length > 0 && (
+                    <ul className="mt-2 flex list-disc flex-col gap-1 pl-5">
+                      {Object.entries(fieldErrors).map(([field, message]) => (
+                        <li key={field}>{message}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+
               <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <button
                   type="button"
+                  disabled={isSubmitting}
                   onClick={() => setStep(1)}
-                  className="h-13 w-full rounded-lg bg-[#FFE082] font-sora text-base font-semibold text-[#0E5F6B] transition-opacity hover:opacity-90"
+                  className="h-13 w-full rounded-lg bg-[#FFE082] font-sora text-base font-semibold text-[#0E5F6B] transition-opacity hover:opacity-90 disabled:opacity-60"
                 >
                   Back
                 </button>
                 <button
                   type="submit"
-                  className="h-13 w-full rounded-lg bg-[#156374] font-sora text-base font-semibold text-white transition-colors hover:bg-[#0f4d5a]"
+                  disabled={isSubmitting}
+                  className="h-13 w-full rounded-lg bg-[#156374] font-sora text-base font-semibold text-white transition-colors hover:bg-[#0f4d5a] disabled:opacity-60"
                 >
-                  Submit
+                  {isSubmitting ? "Submitting…" : "Submit"}
                 </button>
               </div>
             </>

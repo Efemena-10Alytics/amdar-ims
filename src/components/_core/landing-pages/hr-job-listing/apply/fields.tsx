@@ -167,7 +167,7 @@ export function FileChooseField({
   label: string;
   accept: string;
   fileName: string;
-  onFile: (name: string) => void;
+  onFile: (file: File) => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -196,7 +196,7 @@ export function FileChooseField({
         className="hidden"
         onChange={(event) => {
           const picked = event.target.files?.[0];
-          if (picked) onFile(picked.name);
+          if (picked) onFile(picked);
         }}
       />
     </div>
@@ -218,7 +218,7 @@ export function UploadField({
   hint: string;
   accept: string;
   fileName: string;
-  onFile: (name: string) => void;
+  onFile: (file: File) => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isOver, setIsOver] = useState(false);
@@ -238,7 +238,7 @@ export function UploadField({
           event.preventDefault();
           setIsOver(false);
           const dropped = event.dataTransfer.files?.[0];
-          if (dropped) onFile(dropped.name);
+          if (dropped) onFile(dropped);
         }}
         className={`flex h-30 w-full flex-col items-center justify-center gap-1 rounded-xl border border-dashed bg-[#F1F5F6] transition-colors ${
           isOver ? "border-[#156374] bg-[#E6EFF1]" : "border-[#BFD3D8]"
@@ -258,7 +258,7 @@ export function UploadField({
         className="hidden"
         onChange={(event) => {
           const picked = event.target.files?.[0];
-          if (picked) onFile(picked.name);
+          if (picked) onFile(picked);
         }}
       />
     </div>

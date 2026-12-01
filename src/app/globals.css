@@ -526,3 +526,36 @@ html {
     color: #66b3ff;
   }
 }
+
+/* Role descriptions authored in the HR dashboard editor, rendered as HTML. */
+.careers-rich-text :where(h1, h2, h3, h4) {
+  font-family: var(--font-clash-display), sans-serif;
+  font-weight: 600;
+  color: #092a31;
+  margin-block: 1.75rem 0.75rem;
+}
+.careers-rich-text h1 { font-size: 1.75rem; }
+.careers-rich-text h2 { font-size: 1.5rem; }
+.careers-rich-text h3 { font-size: 1.25rem; }
+.careers-rich-text p { margin-block: 1rem; }
+.careers-rich-text :where(ul, ol) {
+  margin-block: 1rem;
+  padding-inline-start: 1.5rem;
+}
+.careers-rich-text ul { list-style: disc; }
+.careers-rich-text ol { list-style: decimal; }
+.careers-rich-text li { margin-block: 0.375rem; }
+.careers-rich-text li::marker { color: #94a3b8; }
+.careers-rich-text a {
+  color: #156374;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.careers-rich-text strong { color: #092a31; font-weight: 600; }
+.careers-rich-text blockquote {
+  border-inline-start: 3px solid #e2e8f0;
+  padding-inline-start: 1rem;
+  color: #64748b;
+}
+.careers-rich-text :where(h1, h2, h3, h4):first-child,
+.careers-rich-text p:first-child { margin-block-start: 0; }
