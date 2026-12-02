@@ -15,6 +15,7 @@ import {
   PROMO_COUPON_CODE,
   PROMO_DISCOUNT_PERCENT,
 } from "@/features/payment/format-payment";
+import { setAutoPaymentModalOpen } from "@/features/payment/payment-modal-visibility";
 import { usePayInvoiceNow } from "@/features/payment/use-pay-invoice-now";
 import type {
   PaymentLockReason,
@@ -149,15 +150,25 @@ export function PaymentStatusModal({
   manualOpen,
   onManualClose,
   cancelUrl,
+  defaultCouponCode,
+  autoApplyDefaultCoupon = false,
 }: {
   paymentStatus: PaymentStatusData;
   manualOpen?: boolean;
   onManualClose?: () => void;
   cancelUrl?: string;
+  defaultCouponCode?: string;
+  autoApplyDefaultCoupon?: boolean;
 }) {
   const isManualMode = manualOpen !== undefined;
   const isDismissible = isManualMode ? true : paymentStatus.can_access_dashboard;
   const dismissKey = getDismissStorageKey(paymentStatus);
+  const shouldPreApply =
+    Boolean(autoApplyDefaultCoupon) &&
+    Boolean(defaultCouponCode && isValidPaymentCoupon(defaultCouponCode));
+  const initialCoupon = shouldPreApply
+    ? PROMO_COUPON_CODE
+    : defaultCouponCode ?? "";
 
   const [dismissedKey, setDismissedKey] = useState<string | null>(() => {
     if (typeof window === "undefined" || !isDismissible || isManualMode) {
@@ -170,8 +181,8 @@ export function PaymentStatusModal({
     }
   });
 
-  const [couponInput, setCouponInput] = useState("");
-  const [isCouponApplied, setIsCouponApplied] = useState(false);
+  const [couponInput, setCouponInput] = useState(initialCoupon);
+  const [isCouponApplied, setIsCouponApplied] = useState(shouldPreApply);
   const [couponError, setCouponError] = useState("");
 
   const { mutate: payNow, isPending: isPayingNow } = usePayInvoiceNow();
@@ -182,11 +193,17 @@ export function PaymentStatusModal({
     ? manualOpen
     : paymentStatus.show_modal && !isDismissed;
 
+  useEffect(() => {
+    if (isManualMode) return;
+    setAutoPaymentModalOpen(isOpen);
+    return () => setAutoPaymentModalOpen(false);
+  }, [isManualMode, isOpen]);
+
   const handleDismiss = () => {
     if (!isDismissible) return;
     if (isManualMode) {
-      setCouponInput("");
-      setIsCouponApplied(false);
+      setCouponInput(initialCoupon);
+      setIsCouponApplied(shouldPreApply);
       setCouponError("");
       setPayError("");
       onManualClose?.();
