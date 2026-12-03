@@ -139,8 +139,8 @@ const Hero = () => {
             <div className="relative z-10">
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/20" aria-hidden>
                     <span className="hero-border-x absolute top-1/2 flex w-[22%] items-center">
-                        <span className="h-px flex-1 bg-linear-to-r from-transparent to-white" />
-                        <span className="size-2 shrink-0 rounded-full bg-white shadow-[0_0_10px_3px_rgba(255,255,255,0.85)]" />
+                        <span className="h-px flex-1 bg-linear-to-r from-transparent to-[#FFE082]" />
+                        <span className="size-2 shrink-0 rounded-full bg-[#FFE082] shadow-[0_0_10px_3px_rgba(255,224,130,0.85)]" />
                     </span>
                 </div>
                 <div className="mx-auto grid w-full max-w-400 px-4 sm:grid-cols-2 lg:grid-cols-4 xl:px-16">
@@ -155,8 +155,8 @@ const Hero = () => {
                                         className="hero-border-y absolute left-1/2 flex h-2/5 flex-col items-center"
                                         style={{ animationDelay: `${index * 0.55}s` }}
                                     >
-                                        <span className="w-px flex-1 bg-linear-to-b from-transparent to-white" />
-                                        <span className="size-2 shrink-0 rounded-full bg-white shadow-[0_0_10px_3px_rgba(255,255,255,0.85)]" />
+                                        <span className="w-px flex-1 bg-linear-to-b from-transparent to-[#FFE082]" />
+                                        <span className="size-2 shrink-0 rounded-full bg-[#FFE082] shadow-[0_0_10px_3px_rgba(255,224,130,0.85)]" />
                                     </span>
                                 </span>
                             ) : null}
