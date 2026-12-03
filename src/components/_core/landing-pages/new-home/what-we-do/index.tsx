@@ -89,7 +89,7 @@ const WhatWeDo = () => {
                             key={practice.number}
                             data-aos={index % 2 === 0 ? "fade-right" : "fade-left"}
                             data-aos-duration="700"
-                            className="relative grid gap-8 border-white/10 py-10 lg:grid-cols-[minmax(280px,26rem)_minmax(0,1fr)_minmax(220px,300px)] lg:items-start lg:gap-12 lg:py-14 [&:not(:first-child)]:border-t"
+                            className="relative grid gap-8 border-white/10 py-10 lg:grid-cols-[minmax(280px,26rem)_minmax(0,1fr)_minmax(220px,300px)] lg:items-start lg:gap-12 lg:py-14 not-first:border-t"
                         >
                             {index > 0 ? (
                                 <span className="pointer-events-none absolute inset-x-0 top-0 h-px" aria-hidden>
