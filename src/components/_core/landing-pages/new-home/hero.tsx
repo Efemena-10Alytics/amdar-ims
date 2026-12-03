@@ -91,14 +91,14 @@ const Hero = () => {
                             <div className="flex items-center gap-2">
                                 <Link
                                     href={JOIN_HREF}
-                                    className="inline-flex h-12 items-center rounded-lg bg-[#FFE082] px-5 text-sm font-medium text-[#12343C] transition-colors hover:bg-[#F6D56A]"
+                                    className="inline-flex h-12 items-center rounded bg-[#FFE082] px-5 text-sm font-medium text-[#12343C] transition-colors hover:bg-[#F6D56A]"
                                 >
                                     Join the consulting team
                                 </Link>
                                 <Link
                                     href={JOIN_HREF}
                                     aria-label="Join the consulting team"
-                                    className="inline-flex size-12 items-center justify-center rounded-lg bg-[#FFE082] text-[#12343C] transition-colors hover:bg-[#F6D56A]"
+                                    className="inline-flex size-12 items-center justify-center rounded bg-[#FFE082] text-[#12343C] transition-colors hover:bg-[#F6D56A]"
                                 >
                                     <ArrowRight className="size-5" />
                                 </Link>

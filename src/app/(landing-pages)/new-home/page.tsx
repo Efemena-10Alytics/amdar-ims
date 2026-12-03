@@ -1,7 +1,13 @@
 import Hero from "@/components/_core/landing-pages/new-home/hero";
+import WhatWeDo from "@/components/_core/landing-pages/new-home/what-we-do";
 
 const Page = () => {
-  return <Hero />;
+  return (
+    <>
+      <Hero />
+      <WhatWeDo />
+    </>
+  );
 };
 
 export default Page;
