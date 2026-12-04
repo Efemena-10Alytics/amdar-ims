@@ -74,15 +74,28 @@ const SECTORS = [
 ] as const;
 
 const COPIES = [0, 1, 2] as const;
+const DWELL_MS = 3400;
+const SLIDE_MS = 560;
 
 const mod = (value: number, length: number) => ((value % length) + length) % length;
 
 const Industries = () => {
     const scrollerRef = useRef<HTMLDivElement>(null);
-    const dragRef = useRef({ active: false, startX: 0, scrollLeft: 0 });
+    const dragRef = useRef({
+        active: false,
+        tracking: false,
+        startX: 0,
+        startY: 0,
+        scrollLeft: 0,
+    });
     const animRef = useRef<number | null>(null);
+    const timerRef = useRef<number | null>(null);
     const movingRef = useRef(false);
+    const pausedRef = useRef(false);
     const syncRef = useRef<() => void>(() => {});
+    const slideRef = useRef<(direction: number) => void>(() => {});
+    const snapRef = useRef<() => void>(() => {});
+    const queueRef = useRef<(delay?: number) => void>(() => {});
     const [active, setActive] = useState(0);
     const [progress, setProgress] = useState(0);
 
@@ -122,8 +135,102 @@ const Industries = () => {
         const index = mod(Math.round(local / metrics.step), SECTORS.length);
         setActive(index);
         setProgress(
-            Math.min(100, Math.max(8, ((local + el.clientWidth) / metrics.width) * 100)),
+            Math.round(Math.min(100, Math.max(8, ((local + el.clientWidth) / metrics.width) * 100))),
         );
+    };
+
+    const animateTo = (target: number, width: number) => {
+        const el = scrollerRef.current;
+        if (!el) return;
+        if (animRef.current) cancelAnimationFrame(animRef.current);
+
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce || Math.abs(el.scrollLeft - target) < 2) {
+            if (Math.abs(el.scrollLeft - target) >= 2) el.scrollLeft = target;
+            movingRef.current = false;
+            animRef.current = null;
+            wrap(el, width);
+            syncRef.current();
+            queueRef.current();
+            return;
+        }
+
+        movingRef.current = true;
+        let from = el.scrollLeft;
+        let to = target;
+        const started = performance.now();
+
+        const tick = (now: number) => {
+            const t = Math.min(1, (now - started) / SLIDE_MS);
+            const eased = 1 - (1 - t) ** 3;
+            let pos = from + (to - from) * eased;
+            el.scrollLeft = pos;
+
+            if (pos < width) {
+                pos += width;
+                from += width;
+                to += width;
+                el.scrollLeft = pos;
+            } else if (pos >= width * 2) {
+                pos -= width;
+                from -= width;
+                to -= width;
+                el.scrollLeft = pos;
+            }
+
+            if (t < 1) {
+                animRef.current = requestAnimationFrame(tick);
+                return;
+            }
+
+            movingRef.current = false;
+            animRef.current = null;
+            wrap(el, width);
+            syncRef.current();
+            queueRef.current();
+        };
+
+        animRef.current = requestAnimationFrame(tick);
+    };
+
+    queueRef.current = (delay = DWELL_MS) => {
+        if (timerRef.current) window.clearTimeout(timerRef.current);
+        timerRef.current = window.setTimeout(() => {
+            const scroller = scrollerRef.current;
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const rect = scroller?.getBoundingClientRect();
+            const onScreen = !!rect && rect.bottom > 0 && rect.top < window.innerHeight;
+            if (
+                !scroller ||
+                reduce ||
+                !onScreen ||
+                pausedRef.current ||
+                dragRef.current.active ||
+                movingRef.current
+            ) {
+                queueRef.current(DWELL_MS);
+                return;
+            }
+            slideRef.current(1);
+        }, delay);
+    };
+
+    slideRef.current = (direction: number) => {
+        const el = scrollerRef.current;
+        const metrics = measure();
+        if (!el || !metrics) return;
+        const local = el.scrollLeft - metrics.width;
+        const origin = Math.round(local / metrics.step);
+        animateTo(metrics.width + (origin + direction) * metrics.step, metrics.width);
+    };
+
+    snapRef.current = () => {
+        const el = scrollerRef.current;
+        const metrics = measure();
+        if (!el || !metrics) return;
+        const local = el.scrollLeft - metrics.width;
+        const nearest = Math.round(local / metrics.step);
+        animateTo(metrics.width + nearest * metrics.step, metrics.width);
     };
 
     useEffect(() => {
@@ -135,99 +242,61 @@ const Industries = () => {
         el?.addEventListener("scroll", onScroll, { passive: true });
         window.addEventListener("resize", onScroll);
         syncRef.current();
+        queueRef.current();
 
         return () => {
             el?.removeEventListener("scroll", onScroll);
             window.removeEventListener("resize", onScroll);
+            if (timerRef.current) window.clearTimeout(timerRef.current);
             if (animRef.current) cancelAnimationFrame(animRef.current);
         };
     }, []);
 
-    const step = (direction: number) => {
-        const el = scrollerRef.current;
-        const metrics = measure();
-        if (!el || !metrics) return;
-
-        if (animRef.current) cancelAnimationFrame(animRef.current);
-
-        const local = el.scrollLeft - metrics.width;
-        const origin = Math.round(local / metrics.step);
-        const target = metrics.width + (origin + direction) * metrics.step;
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        if (reduce) {
-            el.scrollLeft = target;
-            wrap(el, metrics.width);
-            syncRef.current();
-            return;
-        }
-
-        movingRef.current = true;
-        let from = el.scrollLeft;
-        let to = target;
-        const duration = 480;
-        const started = performance.now();
-
-        const tick = (now: number) => {
-            const t = Math.min(1, (now - started) / duration);
-            const eased = 1 - (1 - t) ** 3;
-            let pos = from + (to - from) * eased;
-            el.scrollLeft = pos;
-
-            if (pos < metrics.width) {
-                pos += metrics.width;
-                from += metrics.width;
-                to += metrics.width;
-                el.scrollLeft = pos;
-            } else if (pos >= metrics.width * 2) {
-                pos -= metrics.width;
-                from -= metrics.width;
-                to -= metrics.width;
-                el.scrollLeft = pos;
-            }
-
-            if (t < 1) {
-                animRef.current = requestAnimationFrame(tick);
-                return;
-            }
-
-            movingRef.current = false;
-            wrap(el, metrics.width);
-            syncRef.current();
-            animRef.current = null;
-        };
-
-        animRef.current = requestAnimationFrame(tick);
-    };
-
     const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-        if (event.pointerType === "touch") return;
         if ((event.target as HTMLElement).closest("a, button")) return;
-
         const el = scrollerRef.current;
         if (!el) return;
 
         if (animRef.current) cancelAnimationFrame(animRef.current);
         movingRef.current = false;
         animRef.current = null;
-        dragRef.current = { active: true, startX: event.clientX, scrollLeft: el.scrollLeft };
-        el.setPointerCapture(event.pointerId);
+        dragRef.current = {
+            active: false,
+            tracking: true,
+            startX: event.clientX,
+            startY: event.clientY,
+            scrollLeft: el.scrollLeft,
+        };
     };
 
     const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-        if (!dragRef.current.active) return;
+        if (!dragRef.current.tracking) return;
         const el = scrollerRef.current;
         const metrics = measure();
         if (!el || !metrics) return;
 
-        const delta = event.clientX - dragRef.current.startX;
-        el.scrollLeft = dragRef.current.scrollLeft - delta;
+        const dx = event.clientX - dragRef.current.startX;
+        const dy = event.clientY - dragRef.current.startY;
+        if (!dragRef.current.active) {
+            if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+            if (Math.abs(dy) > Math.abs(dx)) {
+                dragRef.current.tracking = false;
+                return;
+            }
+            dragRef.current.active = true;
+            el.setPointerCapture(event.pointerId);
+        }
+
+        el.scrollLeft = dragRef.current.scrollLeft - dx;
         const shifted = wrap(el, metrics.width);
         if (shifted) dragRef.current.scrollLeft += shifted;
     };
 
     const onPointerUp = () => {
+        const wasDragging = dragRef.current.active;
         dragRef.current.active = false;
+        dragRef.current.tracking = false;
+        if (wasDragging) snapRef.current();
     };
 
     return (
@@ -253,7 +322,7 @@ const Industries = () => {
                                 <button
                                     type="button"
                                     aria-label="Previous sector"
-                                    onClick={() => step(-1)}
+                                    onClick={() => slideRef.current(-1)}
                                     className="flex size-11 items-center justify-center rounded-full bg-[#12343C] text-white transition-opacity hover:opacity-85"
                                 >
                                     <ArrowLeft className="size-4" />
@@ -261,7 +330,7 @@ const Industries = () => {
                                 <button
                                     type="button"
                                     aria-label="Next sector"
-                                    onClick={() => step(1)}
+                                    onClick={() => slideRef.current(1)}
                                     className="flex size-11 items-center justify-center rounded-full bg-[#12343C] text-white transition-opacity hover:opacity-85"
                                 >
                                     <ArrowRight className="size-4" />
@@ -278,6 +347,12 @@ const Industries = () => {
                 onPointerMove={onPointerMove}
                 onPointerUp={onPointerUp}
                 onPointerCancel={onPointerUp}
+                onMouseEnter={() => {
+                    pausedRef.current = true;
+                }}
+                onMouseLeave={() => {
+                    pausedRef.current = false;
+                }}
                 className="industries-row mt-10 ml-[max(1rem,calc((100%-100rem)/2+1rem))] flex cursor-grab touch-pan-y gap-4 overflow-x-auto select-none active:cursor-grabbing xl:ml-[max(4rem,calc((100%-100rem)/2+4rem))]"
             >
                     {COPIES.map((copy) =>
