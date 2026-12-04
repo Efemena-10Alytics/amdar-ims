@@ -89,13 +89,24 @@ const WhatWeDo = () => {
                             key={practice.number}
                             data-aos={index % 2 === 0 ? "fade-right" : "fade-left"}
                             data-aos-duration="700"
-                            className="relative grid gap-8 border-white/10 py-10 lg:grid-cols-[minmax(280px,26rem)_minmax(0,1fr)_minmax(220px,300px)] lg:items-start lg:gap-12 lg:py-14 not-first:border-t"
+                            className="relative grid gap-8 border-white/10 py-10 lg:grid-cols-[minmax(280px,26rem)_minmax(0,1fr)_minmax(220px,300px)] lg:items-start lg:gap-12 lg:py-14 not-first:border-t last:border-b"
                         >
                             {index > 0 ? (
                                 <span className="pointer-events-none absolute inset-x-0 top-0 h-px" aria-hidden>
                                     <span
                                         className="practice-border-x absolute top-1/2 flex w-[22%] items-center"
                                         style={{ animationDelay: `${index * 0.8}s` }}
+                                    >
+                                        <span className="h-px flex-1 bg-linear-to-r from-transparent to-[#FFE082]" />
+                                        <span className="size-2 shrink-0 rounded-full bg-[#FFE082] shadow-[0_0_10px_3px_rgba(255,224,130,0.85)]" />
+                                    </span>
+                                </span>
+                            ) : null}
+                            {index === PRACTICES.length - 1 ? (
+                                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px" aria-hidden>
+                                    <span
+                                        className="practice-border-x absolute top-1/2 flex w-[22%] items-center"
+                                        style={{ animationDelay: `${(index + 1) * 0.8}s` }}
                                     >
                                         <span className="h-px flex-1 bg-linear-to-r from-transparent to-[#FFE082]" />
                                         <span className="size-2 shrink-0 rounded-full bg-[#FFE082] shadow-[0_0_10px_3px_rgba(255,224,130,0.85)]" />

@@ -105,7 +105,7 @@ const ResolveBusinessChallenge = () => {
                             <p className="font-display text-6xl leading-none font-semibold tracking-[-0.04em] text-[#E4C56A] sm:text-7xl">
                                 {step.number}
                             </p>
-                            <h3 className="mt-5 max-w-[14rem] text-lg leading-snug font-semibold">
+                            <h3 className="mt-5 max-w-56 text-lg leading-snug font-semibold">
                                 {step.title}
                             </h3>
                             <p className="mt-3 text-sm leading-relaxed text-white/65">{step.body}</p>
