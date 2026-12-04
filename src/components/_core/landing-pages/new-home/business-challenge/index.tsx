@@ -1,16 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
 const DISCUSS_HREF = "/contact";
 const CONSULTANT_HREF = "/internship";
 
+const dec = (filename: string) =>
+    `/images/pngs/home-dec-2026/${encodeURIComponent(filename)}`;
+
 const INDUSTRIES = [
     {
         label: "Healthcare & Health Technology",
         eyebrow: "Healthcare & Health Technology",
+        image: dec("healthcare & tech.png"),
+        imageAlt: "Medical tablet showing clinical diagrams, with pills, a thermometer and a stethoscope",
         title: "Making Healthcare Operations Smarter, More Efficient and More Secure.",
         body: "Healthcare organisations are increasingly investing in technology to improve patient experiences, operational efficiency, data management and service delivery.",
         discuss: "Discuss Your Healthcare Challenge",
@@ -34,6 +40,8 @@ const INDUSTRIES = [
     {
         label: "Construction & Infrastructure",
         eyebrow: "Construction & Infrastructure",
+        image: dec("consulting and insfrastructure.png"),
+        imageAlt: "Bridge under construction with cranes spanning a river",
         title: "Bringing Better Data, Technology and Control to Complex Projects.",
         body: "Construction and infrastructure businesses manage complex projects, multiple contractors, significant budgets and constantly changing operational requirements. Better technology and data can improve how these projects are delivered.",
         discuss: "Discuss Your Construction Challenge",
@@ -57,6 +65,8 @@ const INDUSTRIES = [
     {
         label: "Financial Services & Fintech",
         eyebrow: "Financial Services & Fintech",
+        image: dec("financial services and fintech.png"),
+        imageAlt: "Glass ring holding payment cards beside a security shield",
         title: "Building Smarter Financial Products and More Resilient Operations.",
         body: "Financial institutions and fintech businesses operate in highly competitive and regulated environments. They need reliable data, secure technology, efficient operations and products that respond to changing customer expectations.",
         discuss: "Discuss Your Fintech Challenge",
@@ -81,6 +91,8 @@ const INDUSTRIES = [
     {
         label: "Technology & SaaS",
         eyebrow: "Technology & SaaS",
+        image: dec("tech and SAAS.png"),
+        imageAlt: "Cloud platform connected to product and analytics panels",
         title: "Helping Technology Businesses Build, Improve and Scale Their Products.",
         discuss: "Discuss Your Technology Challenge",
         challenges: [
@@ -103,6 +115,8 @@ const INDUSTRIES = [
     {
         label: "Energy & Utilities",
         eyebrow: "Energy & Utilities",
+        image: dec("energy & utilities.png"),
+        imageAlt: "Solar panels and wind turbines at sunset",
         title: "Supporting the Technology Behind Essential Infrastructure.",
         discuss: "Discuss Your Energy Challenge",
         challenges: [
@@ -124,6 +138,8 @@ const INDUSTRIES = [
     {
         label: "Supply Chain & Logistics",
         eyebrow: "Supply Chain & Logistics",
+        image: dec("supply chain and logistics.png"),
+        imageAlt: "Packages moving along warehouse conveyor lines",
         title: "Creating More Connected, Visible and Efficient Operations.",
         discuss: "Discuss Your Operations Challenge",
         challenges: [
@@ -215,43 +231,49 @@ const BusinessChallenge = () => {
                     id="industry-panel"
                     aria-labelledby={`industry-tab-${active}`}
                     key={industry.label}
-                    className={
-                        sliding
-                            ? "industry-panel rounded-[28px] bg-white px-5 py-8 sm:px-8 lg:px-10 lg:py-12"
-                            : "rounded-[28px] bg-white px-5 py-8 sm:px-8 lg:px-10 lg:py-12"
-                    }
+                    className={sliding ? "industry-panel bg-white" : "bg-white"}
                 >
-                    <div className="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)_minmax(0,0.9fr)] lg:gap-12">
-                        <div>
-                            <p className="text-xs tracking-[0.14em] text-[#8E7449] uppercase">
-                                {industry.eyebrow}
-                            </p>
-                            <h3 className="mt-4 max-w-md font-display text-[1.7rem] leading-[1.12] font-semibold tracking-[-0.03em] sm:text-[2rem]">
-                                {industry.title}
-                            </h3>
-                            {"body" in industry ? (
-                                <p className="mt-4 max-w-md text-sm leading-relaxed text-[#5E6A78]">
-                                    {industry.body}
+                    <div className="grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)_minmax(0,0.95fr)]">
+                        <div className="relative flex min-h-[440px] flex-col justify-between overflow-hidden p-6 text-white sm:p-8 lg:min-h-full lg:p-9">
+                            <Image
+                                src={industry.image}
+                                alt={industry.imageAlt}
+                                fill
+                                sizes="(min-width: 1024px) 420px, 100vw"
+                                className="object-cover"
+                            />
+                            <div className="absolute inset-0 bg-[#041C22]/50" />
+                            <div className="relative">
+                                <p className="text-xs tracking-[0.14em] text-[#E4C56A] uppercase">
+                                    {industry.eyebrow}
                                 </p>
-                            ) : null}
-                            <div className="mt-8 flex flex-col items-start gap-3">
+                                <h3 className="mt-4 max-w-md font-display text-[1.2rem] leading-[1.12] font-semibold tracking-[-0.03em] text-[#F3D48A] sm:text-[1.6rem]">
+                                    {industry.title}
+                                </h3>
+                                {"body" in industry ? (
+                                    <p className="mt-4 max-w-md text-sm leading-relaxed text-white/80">
+                                        {industry.body}
+                                    </p>
+                                ) : null}
+                            </div>
+                            <div className="relative mt-8 flex flex-col items-start gap-3">
                                 <Link
                                     href={DISCUSS_HREF}
-                                    className="inline-flex items-center gap-2 rounded-full bg-[#092A31] px-5 py-2.5 text-sm text-white transition-colors hover:bg-[#0F4652]"
+                                    className="inline-flex items-center gap-2 rounded-full bg-[#12343C] px-5 py-2.5 text-sm text-white transition-colors hover:bg-[#0F4652]"
                                 >
                                     {industry.discuss}
                                     <ArrowRight className="size-4" />
                                 </Link>
                                 <Link
                                     href={CONSULTANT_HREF}
-                                    className="inline-flex items-center rounded-full border border-[#092A31] px-5 py-2.5 text-sm transition-colors hover:bg-[#092A31] hover:text-white"
+                                    className="inline-flex items-center rounded-full border border-white/80 px-5 py-2.5 text-sm text-white transition-colors hover:bg-white hover:text-[#092A31]"
                                 >
                                     Become a Consultant
                                 </Link>
                             </div>
                         </div>
 
-                        <div>
+                        <div className="px-5 py-8 sm:px-8 lg:py-10 lg:pr-6 lg:pl-10">
                             <p className="text-xs tracking-[0.14em] text-[#8E7449] uppercase">
                                 Common business challenges
                             </p>
@@ -265,7 +287,7 @@ const BusinessChallenge = () => {
                             </ul>
                         </div>
 
-                        <div>
+                        <div className="px-5 pt-2 pb-8 sm:px-8 lg:py-10 lg:pr-10 lg:pl-4">
                             <p className="text-xs tracking-[0.14em] text-[#8E7449] uppercase">
                                 How our consultants help
                             </p>
