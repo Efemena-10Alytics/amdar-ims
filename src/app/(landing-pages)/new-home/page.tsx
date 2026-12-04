@@ -9,7 +9,7 @@ const Page = () => {
       <Hero />
       <WhatWeDo />
       <BusinessChallenge />
-      <ResolveBusinessChallenge />
+      {/* <ResolveBusinessChallenge /> */}
     </>
   );
 };

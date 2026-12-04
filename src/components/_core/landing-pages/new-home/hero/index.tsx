@@ -28,7 +28,7 @@ const Hero = () => {
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover"
             />
             <div
-                className="pointer-events-none absolute inset-0 bg-[#092A31]/95"
+                className="pointer-events-none absolute inset-0 bg-[#092A31]/90"
                 aria-hidden
             />
             <Image

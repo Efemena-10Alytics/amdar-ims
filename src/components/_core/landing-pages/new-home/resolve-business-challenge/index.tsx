@@ -97,8 +97,8 @@ const ResolveBusinessChallenge = () => {
                                         className="step-border-y absolute left-1/2 flex h-2/5 flex-col items-center"
                                         style={{ animationDelay: `${index * 0.55}s` }}
                                     >
-                                        <span className="w-px flex-1 bg-linear-to-b from-transparent to-white" />
-                                        <span className="size-2 shrink-0 rounded-full bg-white shadow-[0_0_10px_3px_rgba(255,255,255,0.85)]" />
+                                        <span className="w-px flex-1 bg-linear-to-b from-transparent to-[#FFE082]" />
+                                        <span className="size-2 shrink-0 rounded-full bg-[#FFE082] shadow-[0_0_10px_3px_rgba(255,224,130,0.85)]" />
                                     </span>
                                 </span>
                             ) : null}
@@ -146,8 +146,8 @@ const ResolveBusinessChallenge = () => {
                                             className="step-border-x absolute top-1/2 flex w-[22%] items-center"
                                             style={{ animationDelay: `${index * 0.7}s` }}
                                         >
-                                            <span className="h-px flex-1 bg-linear-to-r from-transparent to-white" />
-                                            <span className="size-2 shrink-0 rounded-full bg-white shadow-[0_0_10px_3px_rgba(255,255,255,0.85)]" />
+                                            <span className="h-px flex-1 bg-linear-to-r from-transparent to-[#FFE082]" />
+                                            <span className="size-2 shrink-0 rounded-full bg-[#FFE082] shadow-[0_0_10px_3px_rgba(255,224,130,0.85)]" />
                                         </span>
                                     </span>
                                 ) : null}
