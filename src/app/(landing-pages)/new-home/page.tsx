@@ -2,6 +2,7 @@ import BusinessChallenge from "@/components/_core/landing-pages/new-home/busines
 import ClientImpact from "@/components/_core/landing-pages/new-home/client-impact";
 import Hero from "@/components/_core/landing-pages/new-home/hero";
 import ResolveBusinessChallenge from "@/components/_core/landing-pages/new-home/resolve-business-challenge";
+import Testimonial from "@/components/_core/landing-pages/new-home/testimonial";
 import WhatWeDo from "@/components/_core/landing-pages/new-home/what-we-do";
 
 const Page = () => {
@@ -12,6 +13,7 @@ const Page = () => {
       {/* <BusinessChallenge /> */}
       <ResolveBusinessChallenge />
       <ClientImpact />
+      <Testimonial />
     </>
   );
 };
