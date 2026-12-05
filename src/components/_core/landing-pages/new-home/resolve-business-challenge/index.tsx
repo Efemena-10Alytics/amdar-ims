@@ -90,7 +90,7 @@ const ResolveBusinessChallenge = () => {
                             className={
                                 index > 0
                                     ? "relative overflow-hidden pb-24 lg:border-l lg:border-white/10 lg:px-6 lg:pb-28"
-                                    : "relative overflow-hidden pb-24 lg:pr-6 lg:pb-28"
+                                    : "relative overflow-hidden pb-24 lg:px-6 lg:pb-28"
                             }
                         >
                             {index > 0 ? (

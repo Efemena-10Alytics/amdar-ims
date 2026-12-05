@@ -4,6 +4,7 @@ import Hero from "@/components/_core/landing-pages/new-home/hero";
 import Industries from "@/components/_core/landing-pages/new-home/industries";
 import OurNetwork from "@/components/_core/landing-pages/new-home/our-network";
 import ResolveBusinessChallenge from "@/components/_core/landing-pages/new-home/resolve-business-challenge";
+import SeeWhatIsPossible from "@/components/_core/landing-pages/new-home/see-what-is-posible";
 import Testimonial from "@/components/_core/landing-pages/new-home/testimonial";
 import WhatWeDo from "@/components/_core/landing-pages/new-home/what-we-do";
 import WhyAmdari from "@/components/_core/landing-pages/new-home/why-amdari";
@@ -15,6 +16,7 @@ const Page = () => {
       <WhatWeDo />
       <BusinessChallenge />
       <ResolveBusinessChallenge />
+      <SeeWhatIsPossible />
       <ClientImpact />
       <Testimonial />
       <OurNetwork />

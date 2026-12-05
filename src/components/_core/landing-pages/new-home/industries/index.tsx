@@ -314,7 +314,7 @@ const Industries = () => {
                             </h2>
                         </div>
                         <div className="flex items-center gap-5 lg:pb-1">
-                            <p className="max-w-[240px] text-sm leading-relaxed text-[#5E6A78]">
+                            <p className="max-w-60 text-sm leading-relaxed text-[#5E6A78]">
                                 Our consultants have worked inside these sectors, so we start from
                                 how your industry actually runs.
                             </p>
@@ -361,7 +361,7 @@ const Industries = () => {
                             key={`${copy}-${sector.title}`}
                             data-industry-card
                             aria-hidden={copy !== 1}
-                            className="relative h-[400px] w-[270px] shrink-0 overflow-hidden rounded-lg sm:h-[430px] sm:w-[320px]"
+                            className="relative h-100 w-67.5 shrink-0 overflow-hidden rounded-lg sm:h-107.5 sm:w-[320px]"
                         >
                             <Image
                                 src={sector.image}
@@ -377,7 +377,7 @@ const Industries = () => {
                                     {sector.title}
                                 </h3>
                                 <div className="flex items-end justify-between gap-3">
-                                    <p className="max-w-[15rem] text-[13px] leading-snug text-white/90">
+                                    <p className="max-w-60 text-[13px] leading-snug text-white/90">
                                         {sector.detail}
                                     </p>
                                     <Link
@@ -398,7 +398,7 @@ const Industries = () => {
             <div className="mx-auto w-full max-w-400 px-4 pt-8 pb-16 sm:pb-20 xl:px-16 lg:pb-24">
                     <div className="relative h-px bg-[#E4DFD4]">
                         <div
-                            className="absolute top-1/2 left-0 h-[3px] -translate-y-1/2 bg-[#12343C]"
+                            className="absolute top-1/2 left-0 h-0.75 -translate-y-1/2 bg-[#12343C]"
                             style={{ width: `${progress}%` }}
                         />
                     </div>
