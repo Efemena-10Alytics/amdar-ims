@@ -89,8 +89,7 @@ const INTERNS_WHATSAPP_GROUPS: Partial<
       "https://chat.whatsapp.com/EdxxU6mLGPzIO2HSjcwhMH?mode=gi_t",
     data_analytics:
       "https://chat.whatsapp.com/CgkkAfpDfAG4Wq0IMEEx06?mode=gi_t",
-    data_science:
-      "https://chat.whatsapp.com/J8mQ3lorwsmLIOpKzTSIw9?mode=gi_t",
+    data_science: "https://chat.whatsapp.com/J8mQ3lorwsmLIOpKzTSIw9?mode=gi_t",
     grc: "https://chat.whatsapp.com/GCX1uxh54prlxjXIL6WreH?mode=gi_t",
     project_management:
       "https://chat.whatsapp.com/Hc5qGi1JWOd4K0xnG0T5c4?mode=gi_t",
@@ -103,26 +102,34 @@ const INTERNS_WHATSAPP_GROUPS: Partial<
       "https://chat.whatsapp.com/KC6pMUYaM6p5sxf5lwEo8g?mode=gi_t",
     data_engineering:
       "https://chat.whatsapp.com/C1sdfiOzXRf3PSWtXg5esO?mode=gi_t",
-    data_science:
-      "https://chat.whatsapp.com/DDDBQk2Lx0vKQoHpa4Lc2H?mode=gi_t",
+    data_science: "https://chat.whatsapp.com/DDDBQk2Lx0vKQoHpa4Lc2H?mode=gi_t",
     grc: "https://chat.whatsapp.com/lnkLFAfgd3S94zHSBwNIFU?mode=gi_t",
     project_management:
       "https://chat.whatsapp.com/K2eoyVBoxusAS5VzKiuCLB?mode=gi_t",
     soc: "https://chat.whatsapp.com/KsnW816iUyX6IS5z1TcAhq?mode=gi_t",
   },
   november: {
-    business_analysis:
-      "https://chat.whatsapp.com/IFmxgWibUD7JGwpQkzIPIY",
-    data_analytics:
-      "https://chat.whatsapp.com/DmhR3DZrXAUJSqAEe7jaqm",
-    data_engineering:
-      "https://chat.whatsapp.com/GgCEGX1fJhWIFoFoojodYS",
-    data_science:
-      "https://chat.whatsapp.com/KXHF8zMowGDSX1LfqqqX45",
+    business_analysis: "https://chat.whatsapp.com/IFmxgWibUD7JGwpQkzIPIY",
+    data_analytics: "https://chat.whatsapp.com/DmhR3DZrXAUJSqAEe7jaqm",
+    data_engineering: "https://chat.whatsapp.com/GgCEGX1fJhWIFoFoojodYS",
+    data_science: "https://chat.whatsapp.com/KXHF8zMowGDSX1LfqqqX45",
     grc: "https://chat.whatsapp.com/BZ6rtR9DIsOAzz5aRVLtTp",
-    project_management:
-      "https://chat.whatsapp.com/CuLeLzL1yz8FgTMWBgvcEC",
+    project_management: "https://chat.whatsapp.com/CuLeLzL1yz8FgTMWBgvcEC",
     soc: "https://chat.whatsapp.com/LyPJFaXi3MeBEAYIBbm8AD",
+  },
+  december: {
+    business_analysis:
+      "https://chat.whatsapp.com/JG2LrAc7SN34EAp59InqLI?s=cl&p=i&mlu=4&ilr=4&iam=2",
+    data_analytics:
+      "https://chat.whatsapp.com/KW4Quh1kgCYKYePVZ9pv6x?s=cl&p=i&mlu=4&ilr=4&iam=2",
+    data_engineering:
+      "https://chat.whatsapp.com/F3940Fp83vwDXaXqDUyOmF?s=cl&p=i&mlu=4&ilr=4&iam=2",
+    data_science:
+      "https://chat.whatsapp.com/JxC7KYs1qFpFaG7AJhxb6G?s=cl&p=i&mlu=4&ilr=4&iam=2",
+    grc: "https://chat.whatsapp.com/Et3OPJfAMQK0bD3LipnsXR?s=cl&p=i&mlu=4&ilr=4&iam=2",
+    project_management:
+      "https://chat.whatsapp.com/Dgn38POAXFM13IxXDd0ykX?s=cl&p=i&mlu=4&ilr=4&iam=2",
+    soc: "https://chat.whatsapp.com/D7MIHpcTfQt2pPbEipJgSD?s=cl&p=i&mlu=4&ilr=4&iam=2",
   },
 };
 
