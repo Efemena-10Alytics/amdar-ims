@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -9,24 +10,28 @@ const STEPS = [
         title: "Understand Your Challenge",
         body: "We start by understanding your business, the problem you are trying to solve and the outcome you want to achieve.",
         deliverables: ["Stakeholder interviews", "Data & systems audit", "Constraint report"],
+        image: "/images/pngs/home-dec-2026/challenge.png",
     },
     {
         number: "02",
         title: "Match You With the Right Expertise",
         body: "We identify and connect you with consultants whose experience, technical capabilities and industry knowledge align with your requirements.",
         deliverables: ["Solution blueprint", "Roadmap & milestones", "Success metrics"],
+        image: "/images/pngs/business-testimonial/meeting.jpg",
     },
     {
         number: "03",
         title: "Develop the Solution",
         body: "Our consultants work with your team to define the approach, deliverables, timelines and practical solution.",
         deliverables: ["Weekly demos", "Build & implementation", "QA & security checks"],
+        image: "/images/pngs/home-dec-2026/solution.png",
     },
     {
         number: "04",
         title: "Deliver and Improve",
         body: "We support implementation, measure outcomes and help your business get lasting value from the engagement.",
         deliverables: ["Handover & docs", "Team training", "Ongoing support"],
+        image: "/images/pngs/home-dec-2026/improve.png",
     },
 ] as const;
 
@@ -84,8 +89,8 @@ const ResolveBusinessChallenge = () => {
                             data-aos-delay={index * 80}
                             className={
                                 index > 0
-                                    ? "relative lg:border-l lg:border-white/10 lg:px-6"
-                                    : "lg:pr-6"
+                                    ? "relative overflow-hidden pb-24 lg:border-l lg:border-white/10 lg:px-6 lg:pb-28"
+                                    : "relative overflow-hidden pb-24 lg:pr-6 lg:pb-28"
                             }
                         >
                             {index > 0 ? (
@@ -102,26 +107,44 @@ const ResolveBusinessChallenge = () => {
                                     </span>
                                 </span>
                             ) : null}
-                            <p className="font-display text-6xl leading-none font-semibold tracking-[-0.04em] text-[#E4C56A] sm:text-7xl">
-                                {step.number}
-                            </p>
-                            <h3 className="mt-5 max-w-56 text-lg leading-snug font-semibold">
-                                {step.title}
-                            </h3>
-                            <p className="mt-3 text-sm leading-relaxed text-white/65">{step.body}</p>
-                            <p className="mt-8 text-[11px] tracking-[0.14em] text-white/40 uppercase">
-                                Deliverables · Draft
-                            </p>
-                            <ul className="mt-3">
-                                {step.deliverables.map((item) => (
-                                    <li
-                                        key={item}
-                                        className="border-b border-white/10 py-2.5 text-sm text-white/85"
-                                    >
-                                        {item}
-                                    </li>
-                                ))}
-                            </ul>
+                            <div className="relative z-10">
+                                <p className="font-display text-6xl leading-none font-semibold tracking-[-0.04em] text-[#E4C56A] sm:text-7xl">
+                                    {step.number}
+                                </p>
+                                <h3 className="mt-5 max-w-56 text-lg leading-snug font-semibold">
+                                    {step.title}
+                                </h3>
+                                <p className="mt-3 text-sm leading-relaxed text-white/65">{step.body}</p>
+                                <p className="mt-8 text-[11px] tracking-[0.14em] text-white/40 uppercase">
+                                    Deliverables · Draft
+                                </p>
+                                <ul className="mt-3">
+                                    {step.deliverables.map((item) => (
+                                        <li
+                                            key={item}
+                                            className="border-b border-white/10 py-2.5 text-sm text-white/85"
+                                        >
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                            {"image" in step ? (
+                                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[68%]" aria-hidden>
+                                    <Image
+                                        src={step.image}
+                                        alt=""
+                                        fill
+                                        sizes="(min-width: 1024px) 320px, 50vw"
+                                        className={
+                                            step.number === "01"
+                                                ? "object-cover object-left"
+                                                : "object-cover object-[center_40%]"
+                                        }
+                                    />
+                                    <div className="absolute inset-0 bg-linear-to-b from-[#092A31] from-0% via-[#092A31]/72 via-30% to-[#092A31]/5" />
+                                </div>
+                            ) : null}
                         </article>
                     ))}
                 </div>
