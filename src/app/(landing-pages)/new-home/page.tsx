@@ -4,6 +4,7 @@ import BusinessChallenge from "@/components/_core/landing-pages/new-home/busines
 import ClientImpact from "@/components/_core/landing-pages/new-home/client-impact";
 import Hero from "@/components/_core/landing-pages/new-home/hero";
 import Industries from "@/components/_core/landing-pages/new-home/industries";
+import InsightAndPerspective from "@/components/_core/landing-pages/new-home/insight-and-perspective";
 import OurNetwork from "@/components/_core/landing-pages/new-home/our-network";
 import ResolveBusinessChallenge from "@/components/_core/landing-pages/new-home/resolve-business-challenge";
 import SeeWhatIsPossible from "@/components/_core/landing-pages/new-home/see-what-is-posible";
@@ -26,6 +27,7 @@ const Page = () => {
       <CompanyAndIndustriesPartners />
       <Industries />
       <WhyAmdari />
+      <InsightAndPerspective />
     </>
   );
 };
