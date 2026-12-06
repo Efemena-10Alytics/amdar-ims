@@ -6,6 +6,7 @@ import Aos from "aos";
 import Faq from "@/components/_core/landing-pages/home/faq";
 import Footer from "@/components/_core/landing-pages/shared/footer";
 import Navbar from "@/components/_core/landing-pages/shared/new-navbar";
+import NewHomeNavbar from "@/components/_core/landing-pages/shared/navbar";
 import ScrollToTopOnRoute from "@/components/_core/landing-pages/shared/scroll-to-top-on-route";
 
 const LandingPageLayout = ({
@@ -28,7 +29,7 @@ const LandingPageLayout = ({
   return (
     <div className="overflow-x-clip">
       <ScrollToTopOnRoute />
-      <Navbar />
+      {pathname === "/new-home" ? <NewHomeNavbar /> : <Navbar />}
       <div>{children}</div>
       {!hideFaq && <Faq />}
       <Footer />

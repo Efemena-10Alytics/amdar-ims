@@ -91,6 +91,21 @@ export const SpeakToExpertWidgetSvg = () => (
       </filter>
     </defs>
   </svg>
-
-
 );
+
+
+export const ArrowRightThin = ({ className }: { className?: string }) => (
+  <svg
+    width="12"
+    height="5"
+    viewBox="0 0 12 5"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    <path
+      d="M8.01831 4.02837C8.14631 3.72971 8.27965 3.45771 8.41831 3.21237C8.55698 2.96704 8.70098 2.74837 8.85031 2.55637H0.00231266V1.46837H8.85031C8.70098 1.27637 8.55698 1.05771 8.41831 0.812374C8.27965 0.556375 8.14631 0.284375 8.01831 -0.00362539H8.99431C9.65565 0.775042 10.3703 1.35637 11.1383 1.74037V2.28437C10.381 2.65771 9.66631 3.23904 8.99431 4.02837H8.01831Z"
+      fill="currentColor"
+    />
+  </svg>
+)
