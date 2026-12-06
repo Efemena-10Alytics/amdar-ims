@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRightThin } from "@/components/_core/landing-pages/home/svg";
 import { cn } from "@/lib/utils";
 import { MoreDropdown } from "./more-dropdown";
 
@@ -25,6 +26,12 @@ const MORE_LINKS = [
 ] as const;
 
 const JOIN_HREF = "/internship";
+const CONSULT_HREF = "/contact";
+
+const MOBILE_LINKS = [
+  ...NAV_LINKS,
+  { label: "About Us", href: "/about" },
+] as const;
 
 const BAR_BACKGROUND =
   "linear-gradient(90deg, #08191C 0%, #0A1B1E 24%, #0C1E22 42%, #0E2C34 60%, #10404B 78%, #114D5A 100%)";
@@ -115,50 +122,85 @@ const Navbar = () => {
         </div>
       </nav>
 
-      {mobileOpen ? (
-        <div className="fixed inset-0 top-[100px] z-120 lg:hidden">
-          <button
-            type="button"
-            className="absolute inset-0 bg-black/40"
-            aria-label="Close menu"
-            onClick={() => setMobileOpen(false)}
-          />
-          <div
-            className="relative max-h-[calc(100dvh-100px)] overflow-y-auto px-5 py-4 text-white"
-            style={{ background: "linear-gradient(180deg, #0A1B1E 0%, #114D5A 100%)" }}
-          >
-            <div className="flex flex-col">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  className="border-b border-white/10 py-3 text-sm"
-                  aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <p className="pt-4 pb-1 text-xs tracking-wide text-white/60 uppercase">More</p>
-              {MORE_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="py-2.5 text-sm"
-                  aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
-                >
-                  {link.label}
-                </Link>
-              ))}
+      <div
+        className={cn(
+          "fixed inset-0 z-[140] lg:hidden",
+          mobileOpen ? "pointer-events-auto" : "pointer-events-none",
+        )}
+      >
+        <button
+          type="button"
+          className={cn(
+            "absolute inset-0 bg-black/50 transition-opacity duration-300",
+            mobileOpen ? "opacity-100" : "opacity-0",
+          )}
+          aria-label="Close menu"
+          tabIndex={mobileOpen ? 0 : -1}
+          onClick={() => setMobileOpen(false)}
+        />
+        <div
+          role="dialog"
+          aria-modal={mobileOpen}
+          aria-label="Mobile menu"
+          inert={!mobileOpen}
+          className={cn(
+            "absolute inset-y-0 right-0 flex w-full flex-col overflow-y-auto bg-[#0F4A56] px-5 pt-6 pb-8 text-white shadow-2xl transition-transform duration-300 ease-out",
+            mobileOpen ? "translate-x-0" : "translate-x-full",
+          )}
+        >
+          <div className="flex items-center justify-between">
+            <Link
+              href="/new-home"
+              aria-label="Amdari home"
+              onClick={() => setMobileOpen(false)}
+            >
+              <Image
+                src="/logo-white.svg"
+                alt="Amdari"
+                width={157}
+                height={29}
+                className="h-6 w-auto"
+              />
+            </Link>
+            <button
+              type="button"
+              className="inline-flex size-9 items-center justify-center rounded-full border border-white/60"
+              aria-label="Close menu"
+              onClick={() => setMobileOpen(false)}
+            >
+              <X className="size-4" />
+            </button>
+          </div>
+
+          <nav className="mt-8">
+            {MOBILE_LINKS.map((link) => (
               <Link
-                href={JOIN_HREF}
-                className="mt-4 inline-flex h-11 items-center justify-center rounded-full bg-white px-5 text-sm font-medium text-[#0F4652]"
+                key={link.label}
+                href={link.href}
+                className="flex items-center justify-between border-b border-white/15 py-4 text-lg"
+                aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
               >
-                Join the consulting team
+                {link.label}
+                <ArrowRightThin className="h-auto w-4 shrink-0 text-[#FFE082]" />
               </Link>
-            </div>
+            ))}
+          </nav>
+
+          <div className="mt-auto pt-8">
+            <p className="text-[11px] tracking-[0.18em] text-white/70 uppercase">
+              UK · US · Canada
+            </p>
+            <Link
+              href={CONSULT_HREF}
+              onClick={() => setMobileOpen(false)}
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FFE082] px-5 py-3 text-sm font-medium text-[#12343C]"
+            >
+              Speak to a Consultant
+              <ArrowRight className="size-4" />
+            </Link>
           </div>
         </div>
-      ) : null}
+      </div>
     </header>
   );
 };
