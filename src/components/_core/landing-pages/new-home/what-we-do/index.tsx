@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import ServicesAccordion from "./services-accordion";
 
 const EXPLORE_HREF = "/about";
 
@@ -126,14 +127,14 @@ const WhatWeDo = () => {
                                 </h3>
                             </div>
 
-                            <div>
+                            <div className="max-[600px]:order-3">
                                 <h4 className="max-w-md font-display text-xl leading-snug font-semibold tracking-[-0.02em] sm:text-2xl">
                                     {practice.heading}
                                 </h4>
                                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/70">
                                     {practice.body}
                                 </p>
-                                <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+                                <ul className="mt-8 hidden gap-x-8 gap-y-6 min-[601px]:grid sm:grid-cols-2">
                                     {practice.items.map((item) => (
                                         <li key={item} className="text-sm leading-snug text-white/90">
                                             <span className="mb-2.5 block h-0.5 w-5 bg-amdari-yellow" aria-hidden />
@@ -141,16 +142,17 @@ const WhatWeDo = () => {
                                         </li>
                                     ))}
                                 </ul>
+                                <ServicesAccordion items={practice.items} defaultOpen={index === 0} />
                                 <Link
                                     href={EXPLORE_HREF}
-                                    className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#FFE082] px-5 py-2.5 text-sm font-medium text-[#12343C] transition-colors hover:bg-[#F6D56A]"
+                                    className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FFE082] px-5 py-2.5 text-sm font-medium text-[#12343C] transition-colors hover:bg-[#F6D56A] min-[601px]:w-auto min-[601px]:justify-start"
                                 >
                                     {practice.cta}
                                     <ArrowRight className="size-4" />
                                 </Link>
                             </div>
 
-                            <div className="relative aspect-4/3 overflow-hidden rounded-2xl lg:aspect-3/4">
+                            <div className="relative aspect-4/3 overflow-hidden rounded-2xl max-[600px]:order-2 lg:aspect-3/4">
                                 <Image
                                     src={practice.image}
                                     alt={practice.imageAlt}
