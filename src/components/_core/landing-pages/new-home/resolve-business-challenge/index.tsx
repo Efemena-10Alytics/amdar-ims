@@ -80,7 +80,7 @@ const ResolveBusinessChallenge = () => {
                     </p>
                 </div>
 
-                <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-0">
+                <div className="mt-10 grid gap-0 min-[601px]:mt-14 min-[601px]:gap-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-0">
                     {STEPS.map((step, index) => (
                         <article
                             key={step.number}
@@ -89,8 +89,8 @@ const ResolveBusinessChallenge = () => {
                             data-aos-delay={index * 80}
                             className={
                                 index > 0
-                                    ? "relative overflow-hidden pb-24 lg:border-l lg:border-white/10 lg:px-6 lg:pb-28"
-                                    : "relative overflow-hidden pb-24 lg:px-6 lg:pb-28"
+                                    ? "relative overflow-hidden border-b border-white/15 py-5 last:border-b-0 min-[601px]:border-b-0 min-[601px]:py-0 min-[601px]:pb-24 lg:border-l lg:border-white/10 lg:px-6 lg:pb-28"
+                                    : "relative overflow-hidden border-b border-white/15 py-5 last:border-b-0 min-[601px]:border-b-0 min-[601px]:py-0 min-[601px]:pb-24 lg:px-6 lg:pb-28"
                             }
                         >
                             {index > 0 ? (
@@ -107,18 +107,21 @@ const ResolveBusinessChallenge = () => {
                                     </span>
                                 </span>
                             ) : null}
-                            <div className="relative z-10">
-                                <p className="font-display text-6xl leading-none font-semibold tracking-[-0.04em] text-[#E4C56A] sm:text-7xl">
+                            <div className="relative z-10 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 min-[601px]:block">
+                                <p className="col-start-1 row-span-4 row-start-1 self-start pt-0.5 font-display text-xl leading-none font-semibold tracking-[-0.04em] text-[#E4C56A] min-[601px]:pt-0 min-[601px]:text-6xl sm:text-7xl">
                                     {step.number}
                                 </p>
-                                <h3 className="mt-5 max-w-56 text-lg leading-snug font-semibold">
+                                <h3 className="col-start-2 row-start-1 text-[15px] leading-snug font-semibold min-[601px]:mt-5 min-[601px]:max-w-56 min-[601px]:text-lg">
                                     {step.title}
                                 </h3>
-                                <p className="mt-3 text-sm leading-relaxed text-white/65">{step.body}</p>
-                                <p className="mt-8 text-[11px] tracking-[0.14em] text-white/40 uppercase">
+                                <p className="col-start-2 row-start-2 mt-2 text-sm leading-relaxed text-white/65 min-[601px]:mt-3">{step.body}</p>
+                                <p className="col-start-2 row-start-3 mt-4 text-[11px] tracking-[0.14em] text-white/40 uppercase min-[601px]:mt-8">
                                     Deliverables · Draft
                                 </p>
-                                <ul className="mt-3">
+                                <p className="col-start-2 row-start-4 mt-2 text-sm leading-relaxed text-white/85 min-[601px]:hidden">
+                                    {step.deliverables.join(" · ")}
+                                </p>
+                                <ul className="mt-3 hidden min-[601px]:block">
                                     {step.deliverables.map((item) => (
                                         <li
                                             key={item}
@@ -130,7 +133,7 @@ const ResolveBusinessChallenge = () => {
                                 </ul>
                             </div>
                             {"image" in step ? (
-                                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[68%]" aria-hidden>
+                                    <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[68%] min-[601px]:block" aria-hidden>
                                     <Image
                                         src={step.image}
                                         alt=""

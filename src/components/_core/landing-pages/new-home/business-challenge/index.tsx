@@ -200,7 +200,7 @@ const BusinessChallenge = () => {
                     data-aos-delay="120"
                     role="tablist"
                     aria-label="Industries"
-                    className="mt-10 flex flex-wrap gap-2.5"
+                    className="mt-10 flex gap-2.5 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
                     {INDUSTRIES.map((item, index) => {
                         const selected = index === active;
@@ -215,8 +215,8 @@ const BusinessChallenge = () => {
                                 onClick={() => selectIndustry(index)}
                                 className={
                                     selected
-                                        ? "inline-flex cursor-pointer items-center rounded-full bg-[#092A31] px-3.5 py-2 text-sm text-white"
-                                        : "inline-flex cursor-pointer items-center rounded-full border border-[#C5CDCE] px-3.5 py-2 text-sm text-[#092A31] transition-colors hover:border-[#092A31]"
+                                        ? "inline-flex shrink-0 cursor-pointer items-center rounded-full bg-[#092A31] px-3.5 py-2 text-sm whitespace-nowrap text-white"
+                                        : "inline-flex shrink-0 cursor-pointer items-center rounded-full border border-[#C5CDCE] px-3.5 py-2 text-sm whitespace-nowrap text-[#092A31] transition-colors hover:border-[#092A31]"
                                 }
                             >
                                 {item.label}
