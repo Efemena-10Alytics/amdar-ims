@@ -1,4 +1,5 @@
 import AvailableConsultant from "@/components/_core/landing-pages/new-home/available-consultant";
+import CompanyAndIndustriesPartners from "@/components/_core/landing-pages/new-home/company-and-industries-partners";
 import BusinessChallenge from "@/components/_core/landing-pages/new-home/business-challenge";
 import ClientImpact from "@/components/_core/landing-pages/new-home/client-impact";
 import Hero from "@/components/_core/landing-pages/new-home/hero";
@@ -22,6 +23,7 @@ const Page = () => {
       <Testimonial />
       <OurNetwork />
       <AvailableConsultant />
+      <CompanyAndIndustriesPartners />
       <Industries />
       <WhyAmdari />
     </>
