@@ -144,7 +144,7 @@ const Navbar = () => {
           aria-label="Mobile menu"
           inert={!mobileOpen}
           className={cn(
-            "absolute inset-y-0 right-0 flex w-full flex-col overflow-y-auto bg-[#0F4A56] px-5 pt-6 pb-8 text-white shadow-2xl transition-transform duration-300 ease-out",
+            "absolute inset-y-0 right-0 flex w-full flex-col overflow-y-auto bg-[#0F4A56] px-5 pt-6 pb-8 text-white shadow-2xl transition-transform duration-300 ease-out min-[601px]:w-[22.5rem]",
             mobileOpen ? "translate-x-0" : "translate-x-full",
           )}
         >
