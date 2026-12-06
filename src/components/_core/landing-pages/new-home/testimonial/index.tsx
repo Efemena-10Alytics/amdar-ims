@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Star } from "lucide-react";
 
@@ -64,6 +64,9 @@ const Stars = () => (
 
 const Testimonial = () => {
     const [active, setActive] = useState(0);
+    const [offset, setOffset] = useState(0);
+    const [settling, setSettling] = useState(true);
+    const pointer = useRef<{ id: number; x: number; y: number; axis: "x" | "y" | null } | null>(null);
     const story = FEATURED[active];
     const { person, location } = splitName(story.name);
     const total = String(FEATURED.length).padStart(2, "0");
@@ -73,10 +76,120 @@ const Testimonial = () => {
         setActive((index + count) % count);
     };
 
+    const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        pointer.current = { id: event.pointerId, x: event.clientX, y: event.clientY, axis: null };
+    };
+
+    const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+        const start = pointer.current;
+        if (!start || start.id !== event.pointerId) return;
+        const dx = event.clientX - start.x;
+        const dy = event.clientY - start.y;
+        if (!start.axis) {
+            if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+            start.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+            if (start.axis === "y") return;
+            try {
+                event.currentTarget.setPointerCapture(event.pointerId);
+            } catch {
+                // The pointer can already be gone if the gesture ends between events.
+            }
+        }
+        if (start.axis !== "x") return;
+        setSettling(false);
+        setOffset(dx);
+    };
+
+    const finishSwipe = (event: React.PointerEvent<HTMLDivElement>) => {
+        const start = pointer.current;
+        pointer.current = null;
+        if (!start || start.id !== event.pointerId || start.axis !== "x") return;
+        const dx = event.clientX - start.x;
+        setSettling(true);
+        setOffset(0);
+        if (dx <= -48) show(active + 1);
+        else if (dx >= 48) show(active - 1);
+    };
+
     return (
         <section className="bg-[#FBF4DC] text-[#092A31]">
             <div className="mx-auto w-full max-w-400 px-4 py-16 sm:py-20 xl:px-16 lg:py-24">
-                <div className="grid items-center gap-10 lg:grid-cols-[minmax(280px,420px)_minmax(0,1fr)] lg:gap-16">
+                <div className="min-[601px]:hidden">
+                    <p className="text-xs tracking-[0.16em] text-[#8E7449] uppercase">
+                        What clients say
+                    </p>
+                    <div
+                        className="mt-5 touch-pan-y overflow-hidden"
+                        onPointerDown={onPointerDown}
+                        onPointerMove={onPointerMove}
+                        onPointerUp={finishSwipe}
+                        onPointerCancel={finishSwipe}
+                    >
+                        <div
+                            className={settling ? "flex transition-transform duration-300 ease-out" : "flex"}
+                            style={{ transform: `translate3d(calc(-${active * 100}% + ${offset}px), 0, 0)` }}
+                        >
+                            {FEATURED.map((item) => {
+                                const author = splitName(item.name);
+                                return (
+                                    <div key={item.name} className="w-full shrink-0">
+                                        <div className="overflow-hidden rounded-[24px]">
+                                            <Image
+                                                src={item.image ?? ""}
+                                                alt={`Portrait of ${author.person}`}
+                                                width={640}
+                                                height={800}
+                                                draggable={false}
+                                                className="aspect-[5/4] w-full object-cover object-[center_20%]"
+                                            />
+                                        </div>
+                                        <div className="mt-5 flex items-center justify-between">
+                                            <p className="font-display text-6xl leading-none text-[#E4C56A]" aria-hidden>
+                                                “
+                                            </p>
+                                            <Stars />
+                                        </div>
+                                        <blockquote className="mt-1 font-display text-[1.35rem] leading-[1.2] font-semibold tracking-[-0.03em]">
+                                            {item.quote}
+                                        </blockquote>
+                                        <p className="mt-5 text-sm font-semibold">{author.person}</p>
+                                        <p className="mt-0.5 text-sm text-[#5E6A78]">
+                                            {item.role}
+                                            {author.location ? ` · ${author.location}` : ""}
+                                        </p>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                    <div className="mt-6 flex items-center justify-between">
+                        <div className="flex items-center gap-1.5">
+                            {FEATURED.map((item, index) => (
+                                <button
+                                    key={item.name}
+                                    type="button"
+                                    aria-label={`Show testimonial ${index + 1}`}
+                                    aria-current={index === active ? "true" : undefined}
+                                    onClick={() => show(index)}
+                                    className={
+                                        index === active
+                                            ? "size-2 rounded-full bg-[#12343C]"
+                                            : "size-2 rounded-full bg-[#D9D0B8]"
+                                    }
+                                />
+                            ))}
+                        </div>
+                        <p className="text-[13px] tracking-[0.04em] text-[#9AA3A8]">
+                            <span className="text-[#5C6B72]">
+                                {String(active + 1).padStart(2, "0")}
+                            </span>
+                            /{total}
+                        </p>
+                    </div>
+                </div>
+
+                <div className="hidden items-center gap-10 min-[601px]:grid lg:grid-cols-[minmax(280px,420px)_minmax(0,1fr)] lg:gap-16">
                     <div className="relative mx-auto w-full max-w-md lg:mx-0">
                         <div
                             className="absolute top-5 right-0 bottom-0 left-7 rounded-[28px] bg-[#F3D98A]"
@@ -162,10 +275,31 @@ const Testimonial = () => {
                     </div>
                 </div>
 
-                <p className="mt-16 text-xs tracking-[0.16em] text-[#8E7449] uppercase">
+                <p className="mt-12 text-xs tracking-[0.16em] text-[#8E7449] uppercase min-[601px]:mt-16">
                     More from our clients
                 </p>
-                <div className="mt-5 grid gap-4 lg:grid-cols-3">
+                <div className="-mx-4 mt-4 flex gap-3 overflow-x-auto px-4 [-ms-overflow-style:none] [scrollbar-width:none] min-[601px]:hidden [&::-webkit-scrollbar]:hidden">
+                    {MORE.map((item) => {
+                        const author = splitName(item.name);
+                        return (
+                            <article
+                                key={item.name}
+                                className="flex w-[82%] shrink-0 flex-col rounded-[20px] bg-white p-5"
+                            >
+                                <Stars />
+                                <p className="mt-3 text-sm leading-relaxed text-[#1C3A42]">
+                                    “{item.quote}”
+                                </p>
+                                <p className="mt-5 text-xs text-[#5E6A78]">
+                                    {item.role}
+                                    {author.location ? ` · ${author.location}` : ""}
+                                </p>
+                                <p className="mt-1 text-sm font-semibold">{author.person}</p>
+                            </article>
+                        );
+                    })}
+                </div>
+                <div className="mt-5 hidden gap-4 min-[601px]:grid lg:grid-cols-3">
                     {MORE.map((item) => {
                         const author = splitName(item.name);
                         return (
