@@ -87,7 +87,7 @@ const Navbar = () => {
               width={157}
               height={41}
               priority
-              className="h-8 w-auto"
+              className="h-8 w-auto -translate-y-[13%]"
             />
           </Link>
 
@@ -113,7 +113,7 @@ const Navbar = () => {
 
             <MoreDropdown
               isActive={moreActive}
-              className="[&_button]:text-white! [&_button:hover]:text-white/90! [&_button]:after:bg-white"
+              className="[&_button]:text-sm [&_button]:lg:text-base [&_button]:text-white! [&_button:hover]:text-white/90! [&_button]:after:bg-white"
             />
           </div>
 
@@ -174,7 +174,7 @@ const Navbar = () => {
                 alt="Amdari"
                 width={157}
                 height={41}
-                className="h-8 w-auto"
+                className="h-8 w-auto -translate-y-[13%]"
               />
             </Link>
             <button
