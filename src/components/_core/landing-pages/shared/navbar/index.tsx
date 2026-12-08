@@ -75,12 +75,12 @@ const Navbar = () => {
         <div className="mx-auto flex h-[100px] w-full max-w-400 items-center justify-between gap-3 lg:gap-10 px-4 xl:px-16">
           <Link href="/new-home" className="shrink-0" aria-label="Amdari home">
             <Image
-              src="/logo-white.svg"
+              src="/images/svgs/home-dec-2026/dec-logo2.svg"
               alt="Amdari"
               width={157}
-              height={29}
+              height={41}
               priority
-              className="h-6 w-auto"
+              className="h-8 w-auto"
             />
           </Link>
 
@@ -155,11 +155,11 @@ const Navbar = () => {
               onClick={() => setMobileOpen(false)}
             >
               <Image
-                src="/logo-white.svg"
+                src="/images/svgs/home-dec-2026/dec-logo2.svg"
                 alt="Amdari"
                 width={157}
-                height={29}
-                className="h-6 w-auto"
+                height={41}
+                className="h-8 w-auto"
               />
             </Link>
             <button
