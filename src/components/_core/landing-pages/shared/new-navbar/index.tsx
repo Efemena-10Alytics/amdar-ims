@@ -83,12 +83,10 @@ const Navbar = () => {
     : isHeroNavRoute
       ? useGlassNav && shouldStickNav
       : true;
-  const logoImg = shouldUseScrolledNavStyles
-    ? "/logo.svg"
-    : isHeroNavRoute
-      ? "/images/svgs/home-dec-2026/dec-logo2.svg"
-      : "/logo.svg";
-  const isLightHeroLogo = logoImg.endsWith("dec-logo2.svg");
+  const logoImg =
+    isHeroNavRoute && !shouldUseScrolledNavStyles
+      ? "/images/svgs/home-dec-2026/logo-white.svg"
+      : "/images/svgs/home-dec-2026/logo-dark.svg";
   const useWhiteNavLinkText = isHeroNavRoute && !shouldUseScrolledNavStyles;
   const isInternshipProgramRoute =
     pathname === "/internship" ||
@@ -227,10 +225,10 @@ const Navbar = () => {
               >
                 <Image
                   src={logoImg}
-                  height={isLightHeroLogo ? 41 : 26}
-                  width={isLightHeroLogo ? 157 : 182}
+                  height={70}
+                  width={173}
                   alt="Amdari"
-                  className={isLightHeroLogo ? "h-8 w-auto" : "h-6 w-auto"}
+                  className="h-12 w-auto lg:h-16"
                 />
               </Link>
 

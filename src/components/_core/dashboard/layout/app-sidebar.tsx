@@ -75,11 +75,11 @@ export function AppSidebar({
                   className="hidden size-7 group-data-[collapsible=icon]:block"
                 />
                 <Image
-                  src="/logo.svg"
-                  height={22}
-                  width={170}
+                  src="/images/svgs/home-dec-2026/logo-dark.svg"
+                  height={70}
+                  width={173}
                   alt="AMDARI"
-                  className="group-data-[collapsible=icon]:hidden"
+                  className="h-12 w-auto group-data-[collapsible=icon]:hidden"
                 />
               </Link>
             </SidebarMenuButton>
