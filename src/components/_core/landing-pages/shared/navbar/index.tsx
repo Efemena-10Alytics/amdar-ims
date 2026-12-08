@@ -10,11 +10,11 @@ import { cn } from "@/lib/utils";
 import { MoreDropdown } from "./more-dropdown";
 
 const NAV_LINKS = [
-  { label: "What We Do", href: "/about" },
-  { label: "Industries", href: "/home" },
+  { label: "What We Do", href: "#what-we-do" },
+  { label: "Industries", href: "#industries" },
   { label: "Our Projects", href: "/project-showcase" },
   { label: "Partner With Us", href: "/business-partners" },
-  { label: "Insights", href: "/blog" },
+  { label: "Insights", href: "#insights" },
 ] as const;
 
 const MORE_LINKS = [
@@ -37,8 +37,15 @@ const BAR_BACKGROUND =
   "linear-gradient(90deg, #08191C 0%, #0A1B1E 24%, #0C1E22 42%, #0E2C34 60%, #10404B 78%, #114D5A 100%)";
 
 function isCurrent(pathname: string, href: string) {
+  if (href.startsWith("#")) return false;
   if (href === "/home") return pathname === "/home";
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function scrollToSection(href: string) {
+  const id = href.slice(1);
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  window.history.pushState(null, "", href);
 }
 
 const Navbar = () => {
@@ -91,6 +98,14 @@ const Navbar = () => {
                 href={link.href}
                 className="text-sm lg:text-base text-white transition-opacity hover:opacity-80"
                 aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
+                onClick={
+                  link.href.startsWith("#")
+                    ? (event) => {
+                        event.preventDefault();
+                        scrollToSection(link.href);
+                      }
+                    : undefined
+                }
               >
                 {link.label}
               </Link>
@@ -179,6 +194,16 @@ const Navbar = () => {
                 href={link.href}
                 className="flex items-center justify-between border-b border-white/15 py-4 text-lg"
                 aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
+                onClick={
+                  link.href.startsWith("#")
+                    ? (event) => {
+                        event.preventDefault();
+                        document.body.style.overflow = "";
+                        setMobileOpen(false);
+                        scrollToSection(link.href);
+                      }
+                    : () => setMobileOpen(false)
+                }
               >
                 {link.label}
                 <ArrowRightThin className="h-auto w-4 shrink-0 text-[#FFE082]" />

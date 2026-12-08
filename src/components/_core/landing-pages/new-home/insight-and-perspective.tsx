@@ -32,7 +32,7 @@ const INSIGHTS = [
 
 const InsightAndPerspective = () => {
     return (
-        <section className="bg-[#092A31] text-white">
+        <section id="insights" className="bg-[#092A31] text-white" style={{ scrollMarginTop: 100 }}>
             <div className="mx-auto w-full max-w-400 px-4 py-16 sm:py-20 xl:px-16 lg:py-24">
                 <div data-aos="fade-up">
                     <p className="text-xs tracking-[0.16em] text-[#E4C56A] uppercase">

@@ -300,7 +300,7 @@ const Industries = () => {
     };
 
     return (
-        <section className="bg-[#F7F3E8] text-[#092A31]">
+        <section id="industries" className="bg-[#F7F3E8] text-[#092A31]" style={{ scrollMarginTop: 100 }}>
             <div className="mx-auto w-full max-w-400 pt-16 sm:pt-20 lg:pt-24">
                 <div data-aos="fade-up" className="px-4 xl:px-16">
                     <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
