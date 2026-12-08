@@ -21,6 +21,8 @@ export type GetUserEnrollmentParams = {
 export type UseGetUserEnrollmentOptions = {
   programId?: number | string | null;
   cohortId?: number | string | null;
+  /** Set false to wait (for example until the staff role is known). */
+  enabled?: boolean;
 };
 
 export async function getUserEnrollment(
@@ -79,6 +81,7 @@ export function useGetUserEnrollment(options?: UseGetUserEnrollmentOptions) {
           : undefined,
       ),
     enabled:
+      (options?.enabled ?? true) &&
       !!apiBaseURL &&
       isAuthReady &&
       isSelectionReady &&
