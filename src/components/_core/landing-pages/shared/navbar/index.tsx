@@ -25,7 +25,7 @@ const MORE_LINKS = [
   { label: "Faqs", href: "/faqs" },
 ] as const;
 
-const JOIN_HREF = "/internship";
+const JOIN_HREF = "/auth/sign-in";
 const CONSULT_HREF = "/contact";
 
 const MOBILE_LINKS = [

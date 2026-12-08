@@ -152,11 +152,8 @@ const Navbar = () => {
       const shouldStick = window.scrollY >= window.innerHeight;
       setIsNavSticky(shouldStick);
       if (shouldStick && navBarRef.current) {
-        const nav = navBarRef.current.querySelector("nav");
-        setNavSpacerHeight(
-          nav?.getBoundingClientRect().height ??
-            navBarRef.current.offsetHeight,
-        );
+        // The whole bar, offer banner included, leaves the flow when it sticks.
+        setNavSpacerHeight(navBarRef.current.offsetHeight);
       }
     };
 
@@ -180,6 +177,7 @@ const Navbar = () => {
     <>
       <div
         ref={navBarRef}
+        data-site-header
         className={cn(
           "top-0 left-0 right-0 z-120 isolate -mt-px",
           shouldStickNav ? "fixed" : "relative",

@@ -39,9 +39,9 @@ const InsightAndPerspective = () => {
                         Insights &amp; Perspectives
                     </p>
                     <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-                        <h2 className="max-w-3xl font-display text-[1.85rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl lg:text-[52px]">
-                            <span className="block">Ideas and Insights for Businesses</span>
-                            <span className="block">Building What&apos;s Next.</span>
+                        <h2 className="max-w-3xl font-display text-[1.85rem] leading-[1.1] font-semibold tracking-[-0.03em] sm:text-5xl lg:text-[52px]">
+                            <span className="block font-display">Ideas and Insights for Businesses</span>
+                            <span className="block font-display">Building What&apos;s Next.</span>
                         </h2>
                         <Link
                             href="/blog"

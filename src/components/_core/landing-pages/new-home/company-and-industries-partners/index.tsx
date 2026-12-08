@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
 const CONTACT_HREF = "/contact";
+const BECOME_PARTNER_HREF = "/business-partners#become-a-partner";
 
 const STEPS = [
     {
@@ -153,7 +154,7 @@ const CompanyAndIndustriesPartners = () => {
                 <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                         <Link
-                            href={CONTACT_HREF}
+                            href={BECOME_PARTNER_HREF}
                             className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FFE082] px-5 py-2.5 text-sm font-medium text-[#12343C] transition-colors hover:bg-[#F6D56A]"
                         >
                             Become an Industry Partner

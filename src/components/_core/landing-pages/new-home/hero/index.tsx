@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CountUpText, type CountPart } from "./count-up";
 import { ArrowRightThin } from "../../home/svg";
 
-const JOIN_HREF = "/internship";
+const JOIN_HREF = "/auth/sign-in";
 const CONSULT_HREF = "/contact";
 
 const STATS: {
@@ -59,7 +59,7 @@ const Hero = () => {
                     data-aos="fade-down"
                     data-aos-duration="700"
                     data-aos-offset="0"
-                    className="flex items-center justify-between pt-4 text-xs tracking-[0.16em] text-[#93B7BF] uppercase sm:pt-4"
+                    className="flex items-center justify-between pt-4 text-xs tracking-[0.16em] text-amdari-yellow uppercase sm:pt-4"
                 >
                     <p>Technology &amp; Business Consulting | UK · US · Canada</p>
                     <p className="hidden lg:block">UK · US · Canada</p>
@@ -80,10 +80,10 @@ const Hero = () => {
                             <h1 className="font-display text-[1.7rem] leading-[1.02] font-semibold tracking-[-0.03em] text-[#FBF2E9] sm:text-[2rem] lg:text-[82px] lg:leading-[0.92] 2xl:text-[92px]">
                                 <span className="block font-display">
                                     Senior Tech Expertise
-                                    <span className="lg:hidden"> for</span>
+                                    <span className="lg:hidden font-display"> for</span>
                                 </span>
                                 <span className="block font-display">
-                                    <span className="hidden lg:inline">for </span>
+                                    <span className="hidden lg:inline font-display">for </span>
                                     Companies That
                                 </span>
                                 <span className="relative block font-display">

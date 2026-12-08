@@ -130,7 +130,7 @@ export default function BecomeAPartner() {
   return (
     <>
       <section
-        className="relative scroll-mt-16 overflow-hidden bg-white py-14 text-[#092A31] sm:py-16 lg:py-20"
+        className="relative overflow-hidden bg-white py-14 text-[#092A31] sm:py-16 lg:py-20"
         aria-labelledby="become-partner-heading"
         id="become-a-partner"
       >
