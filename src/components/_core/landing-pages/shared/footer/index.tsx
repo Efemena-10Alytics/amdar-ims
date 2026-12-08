@@ -228,11 +228,11 @@ const Footer = () => {
           {/* Company Information & Newsletter */}
           <div data-aos="fade-down" className="lg:col-span-2 lg:max-w-[80%]">
             <Image
-              src="/logo-white.svg"
-              height={40}
-              width={180}
+              src="/images/svgs/home-dec-2026/dec-logo2.svg"
+              height={41}
+              width={157}
               alt="AMDARI"
-              className="mb-4"
+              className="mb-4 h-10 w-auto"
             />
             <p className="text-sm text-white/80 mb-6 leading-relaxed">
               At AMDARI, our goal is to get you closer to career success with
