@@ -83,12 +83,10 @@ const Navbar = () => {
     : isHeroNavRoute
       ? useGlassNav && shouldStickNav
       : true;
-  const logoImg = shouldUseScrolledNavStyles
-    ? "/logo.svg"
-    : isHeroNavRoute
-      ? "/images/svgs/home-dec-2026/dec-logo2.svg"
-      : "/logo.svg";
-  const isLightHeroLogo = logoImg.endsWith("dec-logo2.svg");
+  const logoImg =
+    isHeroNavRoute && !shouldUseScrolledNavStyles
+      ? "/images/svgs/home-dec-2026/logo-white.svg"
+      : "/images/svgs/home-dec-2026/logo-dark.svg";
   const useWhiteNavLinkText = isHeroNavRoute && !shouldUseScrolledNavStyles;
   const isInternshipProgramRoute =
     pathname === "/internship" ||
@@ -152,11 +150,8 @@ const Navbar = () => {
       const shouldStick = window.scrollY >= window.innerHeight;
       setIsNavSticky(shouldStick);
       if (shouldStick && navBarRef.current) {
-        const nav = navBarRef.current.querySelector("nav");
-        setNavSpacerHeight(
-          nav?.getBoundingClientRect().height ??
-            navBarRef.current.offsetHeight,
-        );
+        // The whole bar, offer banner included, leaves the flow when it sticks.
+        setNavSpacerHeight(navBarRef.current.offsetHeight);
       }
     };
 
@@ -180,6 +175,7 @@ const Navbar = () => {
     <>
       <div
         ref={navBarRef}
+        data-site-header
         className={cn(
           "top-0 left-0 right-0 z-120 isolate -mt-px",
           shouldStickNav ? "fixed" : "relative",
@@ -229,10 +225,10 @@ const Navbar = () => {
               >
                 <Image
                   src={logoImg}
-                  height={isLightHeroLogo ? 41 : 26}
-                  width={isLightHeroLogo ? 157 : 182}
+                  height={70}
+                  width={173}
                   alt="Amdari"
-                  className={isLightHeroLogo ? "h-8 w-auto" : "h-6 w-auto"}
+                  className="h-12 w-auto lg:h-16"
                 />
               </Link>
 

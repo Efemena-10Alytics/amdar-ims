@@ -10,11 +10,11 @@ import { cn } from "@/lib/utils";
 import { MoreDropdown } from "./more-dropdown";
 
 const NAV_LINKS = [
-  { label: "What We Do", href: "/about" },
-  { label: "Industries", href: "/home" },
+  { label: "What We Do", href: "#what-we-do" },
+  { label: "Industries", href: "#industries" },
   { label: "Our Projects", href: "/project-showcase" },
   { label: "Partner With Us", href: "/business-partners" },
-  { label: "Insights", href: "/blog" },
+  { label: "Insights", href: "#insights" },
 ] as const;
 
 const MORE_LINKS = [
@@ -25,7 +25,7 @@ const MORE_LINKS = [
   { label: "Faqs", href: "/faqs" },
 ] as const;
 
-const JOIN_HREF = "/internship";
+const JOIN_HREF = "/auth/sign-in";
 const CONSULT_HREF = "/contact";
 
 const MOBILE_LINKS = [
@@ -37,8 +37,15 @@ const BAR_BACKGROUND =
   "linear-gradient(90deg, #08191C 0%, #0A1B1E 24%, #0C1E22 42%, #0E2C34 60%, #10404B 78%, #114D5A 100%)";
 
 function isCurrent(pathname: string, href: string) {
+  if (href.startsWith("#")) return false;
   if (href === "/home") return pathname === "/home";
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function scrollToSection(href: string) {
+  const id = href.slice(1);
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  window.history.pushState(null, "", href);
 }
 
 const Navbar = () => {
@@ -75,12 +82,12 @@ const Navbar = () => {
         <div className="mx-auto flex h-[100px] w-full max-w-400 items-center justify-between gap-3 lg:gap-10 px-4 xl:px-16">
           <Link href="/new-home" className="shrink-0" aria-label="Amdari home">
             <Image
-              src="/images/svgs/home-dec-2026/dec-logo2.svg"
+              src="/images/svgs/home-dec-2026/logo-white.svg"
               alt="Amdari"
-              width={157}
-              height={41}
+              width={173}
+              height={70}
               priority
-              className="h-8 w-auto"
+              className="h-16 w-auto"
             />
           </Link>
 
@@ -91,6 +98,14 @@ const Navbar = () => {
                 href={link.href}
                 className="text-sm lg:text-base text-white transition-opacity hover:opacity-80"
                 aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
+                onClick={
+                  link.href.startsWith("#")
+                    ? (event) => {
+                        event.preventDefault();
+                        scrollToSection(link.href);
+                      }
+                    : undefined
+                }
               >
                 {link.label}
               </Link>
@@ -98,7 +113,7 @@ const Navbar = () => {
 
             <MoreDropdown
               isActive={moreActive}
-              className="[&_button]:text-white! [&_button:hover]:text-white/90! [&_button]:after:bg-white"
+              className="[&_button]:text-sm [&_button]:lg:text-base [&_button]:text-white! [&_button:hover]:text-white/90! [&_button]:after:bg-white"
             />
           </div>
 
@@ -155,11 +170,11 @@ const Navbar = () => {
               onClick={() => setMobileOpen(false)}
             >
               <Image
-                src="/images/svgs/home-dec-2026/dec-logo2.svg"
+                src="/images/svgs/home-dec-2026/logo-white.svg"
                 alt="Amdari"
-                width={157}
-                height={41}
-                className="h-8 w-auto"
+                width={173}
+                height={70}
+                className="h-14 w-auto"
               />
             </Link>
             <button
@@ -179,6 +194,16 @@ const Navbar = () => {
                 href={link.href}
                 className="flex items-center justify-between border-b border-white/15 py-4 text-lg"
                 aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
+                onClick={
+                  link.href.startsWith("#")
+                    ? (event) => {
+                        event.preventDefault();
+                        document.body.style.overflow = "";
+                        setMobileOpen(false);
+                        scrollToSection(link.href);
+                      }
+                    : () => setMobileOpen(false)
+                }
               >
                 {link.label}
                 <ArrowRightThin className="h-auto w-4 shrink-0 text-[#FFE082]" />

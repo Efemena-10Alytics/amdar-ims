@@ -15,36 +15,42 @@ const STATS: { parts: readonly CountPart[]; detail: string }[] = [
     { parts: [{ value: 7, suffix: "+ yrs" }], detail: "average consultant experience" },
 ];
 
-const CASES = [
+const CASES: {
+    badge: string;
+    parts: readonly CountPart[];
+    detail: string;
+    image: string;
+    imageAlt: string;
+}[] = [
     {
         badge: "Fintech · Data & AI",
-        metric: "70%",
+        parts: [{ value: 70, suffix: "%" }],
         detail: "less time on monthly reporting",
         image: imageSrc("FINTECH · DATA & AI.png"),
         imageAlt: "Analyst reviewing financial charts on a desktop monitor",
     },
     {
         badge: "SaaS · Cybersecurity",
-        metric: "SOC 2",
+        parts: [{ text: "SOC 2" }],
         detail: "audit-ready in 4 months, with AI-automated evidence",
         image: imageSrc("SAAS · CYBERSECURITY.png"),
         imageAlt: "Team reviewing security documents together",
     },
     {
         badge: "Healthtech · Product",
-        metric: "12 weeks",
+        parts: [{ value: 12, suffix: " weeks" }],
         detail: "from idea to launched MVP",
         image: imageSrc("HEALTHTECH · PRODUCT.png"),
         imageAlt: "Product team in discussion around a table",
     },
     {
         badge: "Logistics · Data & AI",
-        metric: "40 hrs/wk",
+        parts: [{ value: 40, suffix: " hrs/wk" }],
         detail: "of manual work automated",
         image: imageSrc("LOGISTICS · DATA & AI.png"),
         imageAlt: "Warehouse operator scanning a package",
     },
-] as const;
+];
 
 const ClientImpact = () => {
     return (
@@ -113,9 +119,10 @@ const ClientImpact = () => {
                                     {item.badge}
                                 </span>
                                 <div>
-                                    <p className="font-display text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
-                                        {item.metric}
-                                    </p>
+                                    <CountUpText
+                                        parts={item.parts}
+                                        className="font-display text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl"
+                                    />
                                     <p className="mt-1 max-w-[16rem] text-sm leading-snug text-white/80">
                                         {item.detail}
                                     </p>

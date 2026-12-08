@@ -144,8 +144,7 @@ const OurNetwork = () => {
                             </article>
                         ))}
                     </div>
-                    {/* [-ms-overflow-style:none] [scrollbar-width:none] min-[601px]:hidden [&::-webkit-scrollbar]:hidden */}
-                    <div className="-mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pb-4">
+                    <div className="-mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] min-[601px]:hidden [&::-webkit-scrollbar]:hidden">
                         {PHOTOS.map((photo) => (
                             <article key={photo.label} className="w-[10.25rem] shrink-0">
                                 <div className="relative overflow-hidden rounded-[22px]">

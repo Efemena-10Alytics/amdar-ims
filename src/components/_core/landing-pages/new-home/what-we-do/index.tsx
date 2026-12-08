@@ -62,7 +62,7 @@ const PRACTICES = [
 
 const WhatWeDo = () => {
     return (
-        <section className="bg-[#092A31] text-white">
+        <section id="what-we-do" className="bg-[#092A31] text-white" style={{ scrollMarginTop: 100 }}>
             <div className="mx-auto w-full max-w-400 px-4 py-16 sm:py-20 xl:px-16 lg:py-24">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
                     <div data-aos="fade-up" data-aos-offset="0" className="max-w-3xl">
