@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CountUpText, type CountPart } from "./count-up";
 import { ArrowRightThin } from "../../home/svg";
 
-const JOIN_HREF = "/auth/sign-in";
+const JOIN_HREF = "/internship";
 const CONSULT_HREF = "/contact";
 
 const STATS: {
