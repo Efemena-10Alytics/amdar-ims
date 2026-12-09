@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-const CONTACT_HREF = "/contact";
+const BECOME_PARTNER_HREF = "/business-partners#become-a-partner";
 
 const photoSrc = (filename: string) =>
     `/images/pngs/home-dec-2026/${encodeURIComponent(filename)}`;
@@ -199,7 +199,7 @@ const OurNetwork = () => {
                 </ul>
 
                 <Link
-                    href={CONTACT_HREF}
+                    href={BECOME_PARTNER_HREF}
                     className="mt-8 hidden items-center gap-2 rounded-xl bg-[#12343C] px-5 py-3 text-sm font-medium text-white transition-opacity hover:opacity-85 min-[601px]:inline-flex"
                 >
                     Meet the right specialist

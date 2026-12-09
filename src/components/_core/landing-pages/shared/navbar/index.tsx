@@ -6,7 +6,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { ArrowRightThin } from "@/components/_core/landing-pages/home/svg";
+import { ConfirmLogout } from "@/components/_core/landing-pages/shared/new-navbar/confirm-logout";
+import {
+  getAvatarUrlFromUser,
+  useGetUserInfo,
+} from "@/features/auth/use-get-user-info";
 import { cn } from "@/lib/utils";
+import { useAuthStore } from "@/store/auth-store";
+import { AccountActions } from "./account-actions";
 import { MoreDropdown } from "./more-dropdown";
 
 const NAV_LINKS = [
@@ -52,6 +59,11 @@ const Navbar = () => {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [confirmLogoutOpen, setConfirmLogoutOpen] = useState(false);
+  const { user, logout } = useAuthStore();
+  const { data: userInfo } = useGetUserInfo();
+  const avatarUrl = getAvatarUrlFromUser(userInfo ?? user);
+  const isLoggedIn = user != null;
 
   useEffect(() => {
     setMobileOpen(false);
@@ -91,7 +103,7 @@ const Navbar = () => {
             />
           </Link>
 
-          <div className="hidden min-w-0 flex-1 items-center justify-between lg:flex">
+          <div className="hidden items-center gap-6 lg:flex xl:gap-10">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.label}
@@ -118,12 +130,19 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <Link
-              href={JOIN_HREF}
-              className="hidden h-12 items-center rounded-full bg-white px-4 text-sm font-medium text-[#156374] transition-colors hover:bg-white/90 xl:px-5 lg:inline-flex"
-            >
-              Join the consulting team
-            </Link>
+            {isLoggedIn ? (
+              <AccountActions
+                avatarUrl={avatarUrl}
+                onLogout={() => setConfirmLogoutOpen(true)}
+              />
+            ) : (
+              <Link
+                href={JOIN_HREF}
+                className="hidden h-12 items-center rounded-full bg-white px-4 text-sm font-medium text-[#156374] transition-colors hover:bg-white/90 xl:px-5 lg:inline-flex"
+              >
+                Join the consulting team
+              </Link>
+            )}
             <button
               type="button"
               className="inline-flex size-10 items-center justify-center text-white lg:hidden"
@@ -226,6 +245,12 @@ const Navbar = () => {
           </div>
         </div>
       </div>
+
+      <ConfirmLogout
+        open={confirmLogoutOpen}
+        onOpenChange={setConfirmLogoutOpen}
+        onConfirm={logout}
+      />
     </header>
   );
 };

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-const CONTACT_HREF = "/contact";
+const BECOME_PARTNER_HREF = "/business-partners#become-a-partner";
 
 const STEPS = [
     {
@@ -188,7 +188,7 @@ const ResolveBusinessChallenge = () => {
                                     <p className="mt-1 text-xs text-white/45">{engagement.note}</p>
                                 </div>
                                 <Link
-                                    href={CONTACT_HREF}
+                                    href={BECOME_PARTNER_HREF}
                                     className="inline-flex items-center gap-1.5 text-sm text-[#E4C56A] transition-opacity hover:opacity-70"
                                 >
                                     Talk to us
@@ -200,7 +200,7 @@ const ResolveBusinessChallenge = () => {
                 </div>
 
                 <Link
-                    href={CONTACT_HREF}
+                    href={BECOME_PARTNER_HREF}
                     className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#FFE082] px-5 py-3 text-sm font-medium text-[#12343C] transition-colors hover:bg-[#F6D56A]"
                 >
                     Speak to a Consultant
