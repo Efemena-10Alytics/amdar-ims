@@ -57,8 +57,10 @@ const MobileDrawer = ({
           <div className="flex-1 flex flex-col justify-between overflow-y-auto p-4">
             <nav className="flex flex-col gap-4">
               {navLinks.map((link) => {
+                const path = link.href.split("#")[0];
                 const isActive =
-                  link.href !== "#" && pathname.startsWith(link.href);
+                  path !== "/home" &&
+                  (pathname === path || pathname.startsWith(`${path}/`));
                 return (
                   <Link
                     key={link.label}
@@ -141,6 +143,18 @@ const MobileDrawer = ({
                       onClick={onClose}
                     >
                       <h2>Chat With Us</h2>
+                    </Link>
+                  </div>
+                  <div>
+                    <Link
+                      className={cn(
+                        "text-base font-medium transition-colors py-2 relative",
+                        "text-primary hover:text-[#0f4d5a]",
+                      )}
+                      href="/faqs"
+                      onClick={onClose}
+                    >
+                      <h2>Faqs</h2>
                     </Link>
                   </div>
                 </div>

@@ -92,7 +92,7 @@ const Navbar = () => {
         style={{ background: scrolled ? BAR_BACKGROUND : "transparent" }}
       >
         <div className="mx-auto flex h-[100px] w-full max-w-400 items-center justify-between gap-3 lg:gap-10 px-4 xl:px-16">
-          <Link href="/new-home" className="shrink-0" aria-label="Amdari home">
+          <Link href="/home" className="shrink-0" aria-label="Amdari home">
             <Image
               src="/images/svgs/home-dec-2026/logo-white.svg"
               alt="Amdari"
@@ -184,7 +184,7 @@ const Navbar = () => {
         >
           <div className="flex items-center justify-between">
             <Link
-              href="/new-home"
+              href="/home"
               aria-label="Amdari home"
               onClick={() => setMobileOpen(false)}
             >
