@@ -8,9 +8,6 @@ import {
   Sidebar,
   SidebarContent,
   SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
 import {
@@ -54,37 +51,27 @@ export function AppSidebar({
 
   return (
     <Sidebar collapsible="icon" className={cn("z-40", className)} {...props}>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              tooltip="AMDARI"
-              className="data-[slot=sidebar-menu-button]:p-1.5! group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:p-1!"
-            >
-              <Link
-                href="/home"
-                onClick={closeMobileDrawer}
-                className="flex items-center gap-2"
-              >
-                <Image
-                  src="/favicon.svg"
-                  height={28}
-                  width={28}
-                  alt="AMDARI"
-                  className="hidden size-7 group-data-[collapsible=icon]:block"
-                />
-                <Image
-                  src="/images/svgs/home-dec-2026/logo-dark.svg"
-                  height={70}
-                  width={173}
-                  alt="AMDARI"
-                  className="h-12 w-auto group-data-[collapsible=icon]:hidden"
-                />
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
+      <SidebarHeader className="px-3 py-4 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:px-2 group-data-[collapsible=icon]:py-3">
+        <Link
+          href="/home"
+          onClick={closeMobileDrawer}
+          className="flex h-16 items-center group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:justify-center"
+        >
+          <Image
+            src="/favicon.svg"
+            height={28}
+            width={28}
+            alt="AMDARI"
+            className="hidden size-7 group-data-[collapsible=icon]:block"
+          />
+          <Image
+            src="/images/svgs/home-dec-2026/logo-dark.svg"
+            height={70}
+            width={173}
+            alt="AMDARI"
+            className="h-16 w-auto max-w-full group-data-[collapsible=icon]:hidden"
+          />
+        </Link>
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={navMain} />
