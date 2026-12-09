@@ -43,13 +43,13 @@ const InsightAndPerspective = () => {
                             <span className="block font-display">Ideas and Insights for Businesses</span>
                             <span className="block font-display">Building What&apos;s Next.</span>
                         </h2>
-                        <Link
+                        {/* <Link
                             href="/blog"
                             className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-[#FFE082] px-5 py-2.5 text-sm font-medium text-[#12343C] transition-colors hover:bg-[#F6D56A] lg:mt-2"
                         >
                             Explore All Insights
                             <ArrowRight className="size-4" />
-                        </Link>
+                        </Link> */}
                     </div>
                     <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/70">
                         Explore perspectives on technology, business transformation, AI,

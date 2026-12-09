@@ -88,11 +88,6 @@ const Navbar = () => {
       ? "/images/svgs/home-dec-2026/logo-white.svg"
       : "/images/svgs/home-dec-2026/logo-dark.svg";
   const useWhiteNavLinkText = isHeroNavRoute && !shouldUseScrolledNavStyles;
-  const isInternshipProgramRoute =
-    pathname === "/internship" ||
-    pathname.startsWith("/payment") ||
-    pathname.startsWith("/internship");
-  const isAboutRoute = pathname === "/about" || pathname.startsWith("/about/");
   const isMoreProgramRoute =
     pathname.startsWith("/blog") ||
     pathname.startsWith("/testimonial") ||
@@ -165,8 +160,11 @@ const Navbar = () => {
   }, [pathname]);
 
   const navLinks: { label: string; href: string }[] = [
-    { label: "Become a Consultant", href: "/internship" },
-    { label: "Projects Showcase", href: "/project-showcase" },
+    { label: "What We Do", href: "/home#what-we-do" },
+    { label: "Industries", href: "/home#industries" },
+    { label: "Our Projects", href: "/project-showcase" },
+    { label: "Partner With Us", href: "/business-partners" },
+    { label: "Insights", href: "/home#insights" },
   ];
 
   const closeDrawer = () => setIsDrawerOpen(false);
@@ -233,17 +231,11 @@ const Navbar = () => {
               </Link>
 
               <div className="hidden items-center gap-6 lg:flex xl:gap-10">
-                <Link
-                  href="/about"
-                  className={linkClass(isAboutRoute, useWhiteNavLinkText)}
-                >
-                  About Us
-                </Link>
                 {navLinks.map((link) => {
+                  const path = link.href.split("#")[0];
                   const isActive =
-                    link.href === "/internship"
-                      ? isInternshipProgramRoute
-                      : link.href !== "#" && pathname.startsWith(link.href);
+                    path !== "/home" &&
+                    (pathname === path || pathname.startsWith(`${path}/`));
                   return (
                     <Link
                       key={link.label}
@@ -360,7 +352,7 @@ const Navbar = () => {
       <MobileDrawer
         isDrawerOpen={isDrawerOpen}
         onClose={closeDrawer}
-        navLinks={[{ label: "About Us", href: "/about" }, ...navLinks]}
+        navLinks={navLinks}
         isLoggedIn={isLoggedIn}
         onLogoutClick={() => {
           closeDrawer();

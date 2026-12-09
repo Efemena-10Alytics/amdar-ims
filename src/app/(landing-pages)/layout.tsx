@@ -29,7 +29,7 @@ const LandingPageLayout = ({
   return (
     <div className="overflow-x-clip">
       <ScrollToTopOnRoute />
-      {pathname === "/new-home" ? <NewHomeNavbar /> : <Navbar />}
+      {pathname === "/home" ? <NewHomeNavbar /> : <Navbar />}
       <div>{children}</div>
       {!hideFaq && <Faq />}
       <Footer />

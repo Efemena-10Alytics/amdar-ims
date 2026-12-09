@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ServicesAccordion from "./services-accordion";
 
-const EXPLORE_HREF = "/about";
+const EXPLORE_HREF = "/internship";
 
 const PRACTICES = [
     {
