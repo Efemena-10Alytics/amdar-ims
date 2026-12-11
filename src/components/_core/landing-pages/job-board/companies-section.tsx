@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "../shared/reveal";
+import { getSiteUrl } from "@/lib/site-url";
 
 /** Lands on the business partners page with its sign-up form already in view. */
-const BECOME_A_PARTNER_URL = "https://www.amdari.io/business-partners#become-a-partner";
+const BECOME_A_PARTNER_URL = `${getSiteUrl()}/business-partners#become-a-partner`;
 
 /* ------------------------------------------------------------------ */
 /* Arrow icon (reused button style from hero CTA)                      */

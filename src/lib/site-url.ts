@@ -18,3 +18,30 @@ export function getSiteUrl(): string {
 
   return "https://amdari.io";
 }
+
+/**
+ * Legacy Vite app origin (no trailing slash) for cross-app redirects and deep links.
+ */
+export function getRedirectUrl(): string {
+  const explicit =
+    process.env.NEXT_PUBLIC_REDIRECT_URL?.trim() ||
+    process.env.NEXT_PUBLIC_OLD_APP_URL?.trim();
+  if (explicit) return stripTrailingSlashes(explicit);
+
+  return "https://app.amdari.io";
+}
+
+/**
+ * Backend API / asset origin (no trailing slash, without `/api` suffix).
+ */
+export function getApiOrigin(): string {
+  const explicit = process.env.NEXT_PUBLIC_REACT_IMAGE_URL_ALT?.trim();
+  if (explicit) return stripTrailingSlashes(explicit);
+
+  const apiUrl = process.env.NEXT_PUBLIC_REACT_APP_API_URL?.trim();
+  if (apiUrl) {
+    return stripTrailingSlashes(apiUrl.replace(/\/api\/?$/, ""));
+  }
+
+  return "https://api.amdari.io";
+}

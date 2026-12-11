@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useVerifyStripeSession } from "@/features/payment/use-verify-stripe-session";
+import { getSiteUrl } from "@/lib/site-url";
 import type { PaymentStepId } from "./side-nav";
 
 export type PaymentSuccessPhase = "processing" | "success" | "error";
@@ -150,7 +151,7 @@ export function PaymentSuccessModal({
                   className="w-full h-10 hover:bg-[#092A31]/90"
                   onClick={() => onOpenChange?.(false)}
                 >
-                  <Link href="https://www.amdari.io/dashboard/internship-program">
+                  <Link href={`${getSiteUrl()}/dashboard/internship-program`}>
                     Proceed to dashboard
                   </Link>
                 </Button>

@@ -6,14 +6,15 @@
  * cohort they are looking at.
  */
 
+import { getRedirectUrl } from "@/lib/site-url";
+
 /** Internship dashboard on the legacy app. */
 export const LEGACY_INTERNSHIP_PATH = "/dashboard/internship";
 
 /** Internship dashboard here. */
 export const INTERNSHIP_PROGRAM_PATH = "/dashboard/internship-program";
 
-const legacyBase =
-  process.env.NEXT_PUBLIC_REDIRECT_URL || "https://app.amdari.io";
+const legacyBase = getRedirectUrl();
 
 /**
  * Cohorts starting on or after this date belong to this platform; earlier ones

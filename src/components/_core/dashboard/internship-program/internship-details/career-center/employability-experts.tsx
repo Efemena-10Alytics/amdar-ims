@@ -6,6 +6,7 @@ import { CalendarCheck, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { InfoToastBanner } from "@/components/ui/info-toast-banner";
 import { cn } from "@/lib/utils";
+import { getSiteUrl } from "@/lib/site-url";
 import { formatGmtPlus1Range } from "@/lib/timezone";
 import EmployabilitySessionDrawer from "@/components/_core/dashboard/internship-program/internship-details/career-center/drawers/employability-session";
 
@@ -80,7 +81,7 @@ const EmployabilityExperts = () => {
             </div>
 
             <a
-              href="https://www.amdari.io/cv-review"
+              href={`${getSiteUrl()}/cv-review`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-semibold text-[#1A6B8A] underline underline-offset-2 hover:text-[#0E6174]"

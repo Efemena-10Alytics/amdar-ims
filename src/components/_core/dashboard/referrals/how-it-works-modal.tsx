@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useGetReferralCode } from "@/features/referral/use-get-referral-code";
 import { toAmount } from "@/features/referral/locale";
+import { getSiteUrl } from "@/lib/site-url";
 import type { ReferralRewardTier } from "@/features/referral/referral-api.types";
 import {
   EarnWhileYouLearnIcon,
@@ -12,7 +13,7 @@ import {
   ReferralWhatsappIcon,
 } from "./icons";
 
-const PROGRAMMES_URL = "https://www.amdari.io/internship";
+const PROGRAMMES_URL = `${getSiteUrl()}/internship`;
 const PROGRAMME_INFO_URL = "https://tinyurl.com/Amdari-Referral-Program";
 const SUPPORT_PHONE = "+2348160395002";
 /** wa.me takes the number in full international form, without the +. */

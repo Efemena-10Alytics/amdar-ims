@@ -5,6 +5,7 @@ import { ArrowUpRight, Star } from "lucide-react";
 import type { Learn } from "@/features/learn/learn.types";
 import { useGetLearns } from "@/features/learn/use-get-learn";
 import { baseUrl, stripHtml } from "@/lib/utils";
+import { getRedirectUrl } from "@/lib/site-url";
 
 const FALLBACK_COURSE_IMAGE = "/images/pngs/laptop.png";
 const RECOMMENDED_COURSE_COUNT = 4;
@@ -13,7 +14,7 @@ type CourseLevel = "Beginner" | "Intermediate";
 
 const HARDCODED_COURSE_LEVELS: CourseLevel[] = ["Beginner", "Intermediate"];
 const DISPLAY_RATING = 4.5;
-const LEGACY_LEARN_WATCH_URL = "https://app.amdari.io/learn/watch";
+const LEGACY_LEARN_WATCH_URL = `${getRedirectUrl()}/learn/watch`;
 
 function getLegacyWatchHref(course: Learn): string {
   const params = new URLSearchParams({

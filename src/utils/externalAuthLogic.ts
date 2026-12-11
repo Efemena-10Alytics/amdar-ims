@@ -1,7 +1,7 @@
-const externalRedirect =
-  process.env.NEXT_PUBLIC_REDIRECT_URL ||
-  process.env.NEXT_PUBLIC_OLD_APP_URL ||
-  "https://app.amdari.io";
+import { getRedirectUrl } from "@/lib/site-url";
+
+const externalRedirect = getRedirectUrl();
+
 const redirectAllowlist = (process.env.NEXT_PUBLIC_REDIRECT_ALLOWLIST || "")
   .split(",")
   .map((host) => host.trim().toLowerCase())

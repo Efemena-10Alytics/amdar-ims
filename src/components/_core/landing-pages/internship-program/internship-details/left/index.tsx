@@ -5,6 +5,7 @@ import { useCarriedCheckoutQuery } from "@/features/payment/default-promo";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { getApiOrigin } from "@/lib/site-url";
 import Image from "next/image";
 import Overview from "./overview";
 import InternsProject from "./interns-project";
@@ -17,7 +18,7 @@ import Link from "next/link";
 import type { InternshipProgram } from "@/types/internship-program";
 import IWDPayment from "../../../shared/iwd-banner/iwd-payment";
 
-const TOOLS_ICON_BASE = "https://api.amdari.io/tools/";
+const TOOLS_ICON_BASE = `${getApiOrigin()}/tools/`;
 
 interface LeftProps {
   program?: InternshipProgram;

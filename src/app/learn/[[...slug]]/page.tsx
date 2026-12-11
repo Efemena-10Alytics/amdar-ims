@@ -1,4 +1,5 @@
 import { permanentRedirect } from "next/navigation";
+import { getRedirectUrl } from "@/lib/site-url";
 
 export default async function LearnRedirectPage({
   params,
@@ -7,5 +8,5 @@ export default async function LearnRedirectPage({
 }) {
   const { slug } = await params;
   const slugPath = slug ? `/${slug.join("/")}` : "";
-  permanentRedirect(`https://app.amdari.io/learn${slugPath}`);
+  permanentRedirect(`${getRedirectUrl()}/learn${slugPath}`);
 }
