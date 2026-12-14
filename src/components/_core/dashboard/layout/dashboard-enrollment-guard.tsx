@@ -1,9 +1,17 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { PresencePing } from "@/components/_core/presence/presence-ping";
+import { TermsConditionDialog } from "@/components/_core/payment/terms-&-conditions";
 import { useIsInternshipSpecialist } from "@/features/auth/staff-roles";
+import {
+  USER_INFO_QUERY_KEY,
+  useGetUserInfo,
+} from "@/features/auth/use-get-user-info";
+import { ALL_AGREEMENTS_ACCEPTED } from "@/features/user/use-agree-to-terms";
+import { hasUnsignedAgreement, type UserInfo } from "@/types/user/user-info";
 import { useGetUserEnrollment } from "@/features/internship/use-get-user-enrollment";
 import {
   enrollmentSelectionsMatch,
@@ -20,6 +28,11 @@ function DashboardEnrollmentGuard({
 }) {
   const router = useRouter();
   const pathname = usePathname();
+  const queryClient = useQueryClient();
+  const { data: userInfo } = useGetUserInfo();
+  const [termsOpen, setTermsOpen] = useState(false);
+  const needsAgreement =
+    userInfo != null && hasUnsignedAgreement(userInfo.agreements);
   const { isInternshipSpecialist, isRoleReady } = useIsInternshipSpecialist();
   const enrollmentId = useEnrollmentSelectionStore((s) => s.enrollmentId);
   const programId = useEnrollmentSelectionStore((s) => s.programId);
@@ -56,6 +69,11 @@ function DashboardEnrollmentGuard({
   const redirectHref = enrollment
     ? resolveEnrollmentJourneyRedirect(enrollment)
     : null;
+
+  useEffect(() => {
+    if (!needsAgreement) return;
+    setTermsOpen(true);
+  }, [needsAgreement]);
 
   useEffect(() => {
     if (
@@ -96,10 +114,26 @@ function DashboardEnrollmentGuard({
     );
   }
 
+  const handleAgreementsAccepted = () => {
+    if (!userInfo) return;
+    queryClient.setQueryData<UserInfo>(
+      USER_INFO_QUERY_KEY(userInfo.id),
+      (current) =>
+        current
+          ? { ...current, agreements: ALL_AGREEMENTS_ACCEPTED.agreements }
+          : current,
+    );
+  };
+
   return (
     <>
       <PresencePing />
       {content}
+      <TermsConditionDialog
+        open={termsOpen && needsAgreement}
+        onOpenChange={setTermsOpen}
+        onAgree={handleAgreementsAccepted}
+      />
     </>
   );
 }
