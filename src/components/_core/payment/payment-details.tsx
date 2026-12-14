@@ -195,9 +195,7 @@ const PaymentDetails = ({
   const [editDataOpen, setEditDataOpen] = useState(false);
   const [termsDialogOpen, setTermsDialogOpen] = useState(false);
   const termsAccepted = confirmTerms || hasPendingTerms;
-  const canPay =
-    !isProcessingPayment &&
-    (hasPendingTerms || (confirmInfo && confirmTerms));
+  const canPay = !isProcessingPayment && confirmInfo && termsAccepted;
   const cohortStartDate = checkoutSelections?.cohort?.start_date;
 
   const [localNextPaymentDateYmd, setLocalNextPaymentDateYmd] = useState(() =>
