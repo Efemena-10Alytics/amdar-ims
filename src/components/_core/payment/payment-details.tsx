@@ -19,7 +19,7 @@ import {
   stripCountryCodeFromPhone,
   type PersonalDataForm,
 } from "./edit-user-data";
-import { TermsConditionDialog } from "./terms-condition-dialog";
+import { TermsConditionDialog } from "./terms-&-conditions";
 
 const PERSONAL_DATA_KEYS: Array<{
   key: keyof Record<string, unknown>;
