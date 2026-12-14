@@ -60,6 +60,29 @@ export type UserInfoPortfolio = {
   project: UserInfoPortfolioProject | null;
 };
 
+/** Policy flags returned on `GET get-user-info/:id` and sent to `PATCH /api/v3/user/agreements`. */
+export type UserAgreements = {
+  terms_and_conditions: boolean;
+  program_switching_policy: boolean;
+  auto_debit_policy: boolean;
+  refund_policy: boolean;
+};
+
+const AGREEMENT_KEYS = [
+  "terms_and_conditions",
+  "program_switching_policy",
+  "auto_debit_policy",
+  "refund_policy",
+] as const satisfies readonly (keyof UserAgreements)[];
+
+/** True when any policy flag is missing or not accepted. */
+export function hasUnsignedAgreement(
+  agreements: UserAgreements | null | undefined,
+): boolean {
+  if (!agreements) return true;
+  return AGREEMENT_KEYS.some((key) => agreements[key] !== true);
+}
+
 /**
  * Shape of `GET get-user-info/:id` → `data`.
  * Matches the API payload (flat user object, not nested under `user`).
@@ -102,9 +125,16 @@ export type UserInfo = {
   /** ISO timestamp of last activity; used for Active / Inactive UI. */
   last_seen: string | null;
   main_challenge: string | null;
+  referral_code: string | null;
+  referred_by_user_id: number | null;
+  referral_blocked_at: string | null;
+  referral_blocked_reason: string | null;
+  agreements: UserAgreements;
   portfolios: UserInfoPortfolio[];
 };
 
 export type UserInfoApiResponse = {
+  success: boolean;
+  message: string;
   data: UserInfo;
 };

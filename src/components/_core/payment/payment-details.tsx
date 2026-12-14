@@ -19,6 +19,7 @@ import {
   stripCountryCodeFromPhone,
   type PersonalDataForm,
 } from "./edit-user-data";
+import { hasPendingAgreements } from "@/features/user/use-agree-to-terms";
 import { TermsConditionDialog } from "./terms-&-conditions";
 
 const PERSONAL_DATA_KEYS: Array<{
@@ -190,8 +191,11 @@ const PaymentDetails = ({
 }: PaymentDetailsProps) => {
   const [confirmInfo, setConfirmInfo] = useState(false);
   const [confirmTerms, setConfirmTerms] = useState(false);
+  const [hasPendingTerms, setHasPendingTerms] = useState(false);
   const [editDataOpen, setEditDataOpen] = useState(false);
   const [termsDialogOpen, setTermsDialogOpen] = useState(false);
+  const termsAccepted = confirmTerms || hasPendingTerms;
+  const canPay = !isProcessingPayment && confirmInfo && termsAccepted;
   const cohortStartDate = checkoutSelections?.cohort?.start_date;
 
   const [localNextPaymentDateYmd, setLocalNextPaymentDateYmd] = useState(() =>
@@ -203,6 +207,10 @@ const PaymentDetails = ({
       getDefaultNextPaymentDateYmd(checkoutSelections?.planId, cohortStartDate),
     );
   }, [checkoutSelections?.planId, cohortStartDate]);
+
+  useEffect(() => {
+    setHasPendingTerms(hasPendingAgreements());
+  }, [confirmTerms, termsDialogOpen]);
 
   const nextPaymentDateYmd = nextPaymentDateYmdProp ?? localNextPaymentDateYmd;
   const setNextPaymentDateYmd =
@@ -618,7 +626,7 @@ const PaymentDetails = ({
           </label>
           <div className="flex items-start gap-3 text-sm">
             <Checkbox
-              checked={confirmTerms}
+              checked={termsAccepted}
               onCheckedChange={() => setTermsDialogOpen(true)}
               className="mt-0.5"
             />
@@ -645,11 +653,10 @@ const PaymentDetails = ({
         <Button
           className={cn(
             "w-full h-12 text-base font-semibold hidden lg:block",
-            (!confirmInfo || !confirmTerms || isProcessingPayment) &&
-            "pointer-events-none opacity-60",
+            !canPay && "pointer-events-none opacity-60",
           )}
           size="lg"
-          disabled={!confirmInfo || !confirmTerms || isProcessingPayment}
+          disabled={!canPay}
           onClick={onProceed}
         >
           {isProcessingPayment ? "Processing…" : "Pay now"}
@@ -659,11 +666,10 @@ const PaymentDetails = ({
       <Button
         className={cn(
           "w-full py-6 text-base font-semibold lg:hidden",
-          (!confirmInfo || !confirmTerms || isProcessingPayment) &&
-          "pointer-events-none opacity-60",
+          !canPay && "pointer-events-none opacity-60",
         )}
         size="lg"
-        disabled={!confirmInfo || !confirmTerms || isProcessingPayment}
+        disabled={!canPay}
         onClick={onProceed}
       >
         {isProcessingPayment ? "Processing…" : "Pay now"}
