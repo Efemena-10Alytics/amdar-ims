@@ -51,6 +51,7 @@ export function TermsConditionDialog({
   onDecline,
 }: TermsConditionDialogProps) {
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const navListRef = useRef<HTMLUListElement | null>(null);
   const sectionRefs = useRef<Partial<Record<NavItemId, HTMLElement>>>({});
   const reachedEndRef = useRef(false);
   const [activeId, setActiveId] = useState<NavItemId>("terms-and-conditions");
@@ -117,6 +118,18 @@ export function TermsConditionDialog({
     };
   }, [open, syncFromScroll]);
 
+  useEffect(() => {
+    const list = navListRef.current;
+    const button = list?.querySelector<HTMLButtonElement>(
+      `[data-nav-id="${activeId}"]`,
+    );
+    if (!list || !button || list.scrollWidth <= list.clientWidth) return;
+
+    const left =
+      button.offsetLeft - list.clientWidth / 2 + button.offsetWidth / 2;
+    list.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }, [activeId]);
+
   const scrollToSection = (id: NavItemId) => {
     const container = scrollContainerRef.current;
     const section = sectionRefs.current[id];
@@ -160,17 +173,21 @@ export function TermsConditionDialog({
 
         <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-4 p-4 sm:p-5 md:grid-cols-[200px_minmax(0,1fr)] md:grid-rows-1 md:gap-6 md:p-6 xl:grid-cols-[320px_minmax(0,1fr)] xl:gap-8 xl:p-8">
           <nav className="h-fit min-w-0 rounded-2xl bg-[#F8FAFC] p-2 xl:p-3">
-            <ul className="space-y-0.5">
+            <ul
+              ref={navListRef}
+              className="flex gap-1 overflow-x-auto md:block md:space-y-0.5 md:overflow-visible"
+            >
               {NAV_ITEMS.map((item, index) => {
                 const passed = index < activeIndex;
                 const selected = index === activeIndex;
                 return (
-                  <li key={item.id}>
+                  <li key={item.id} className="shrink-0 md:shrink">
                     <button
                       type="button"
+                      data-nav-id={item.id}
                       onClick={() => scrollToSection(item.id)}
                       className={cn(
-                        "flex w-full items-center gap-2 rounded-xl px-2 py-2 text-left text-xs leading-4 whitespace-normal transition-colors xl:gap-3 xl:px-3 xl:py-2.5 xl:text-sm xl:leading-5 xl:whitespace-nowrap",
+                        "flex items-center gap-2 rounded-xl px-2 py-2 text-left text-xs leading-4 whitespace-nowrap transition-colors md:w-full md:whitespace-normal xl:gap-3 xl:px-3 xl:py-2.5 xl:text-sm xl:leading-5 xl:whitespace-nowrap",
                         selected && "font-semibold text-[#092A31]",
                         passed && "font-medium text-[#092A31]",
                         !selected &&
