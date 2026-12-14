@@ -13,6 +13,7 @@ import type { CheckoutData } from "@/features/payment/use-get-checkout-data";
 import { usePayNow } from "@/features/payment/use-pay-now";
 import { useCheckoutSelectionsStorage } from "@/features/payment/use-checkout-storage";
 import { resolvePromoCode } from "@/features/payment/default-promo";
+import { flushPendingAgreements } from "@/features/user/use-agree-to-terms";
 import { useAuthStore } from "@/store/auth-store";
 import { cn } from "@/lib/utils";
 import { PaymentSuccessModal } from "./payment-success-modal";
@@ -106,6 +107,16 @@ const PaymentMain = ({
   }, [checkoutSelections?.planId]);
 
   console.log("checkoutData", checkoutData);
+
+  const authToken =
+    user && typeof user.token === "string" ? user.token : "";
+
+  // A new user can accept the policies before an account exists. Send that
+  // acceptance as soon as this page has a session.
+  useEffect(() => {
+    if (!authToken) return;
+    void flushPendingAgreements().catch(() => {});
+  }, [authToken]);
 
   // When 401 on payment page, open sign-in modal
   useEffect(() => {

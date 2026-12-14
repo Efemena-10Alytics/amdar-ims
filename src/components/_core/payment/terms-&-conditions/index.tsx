@@ -12,6 +12,9 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
   ALL_AGREEMENTS_ACCEPTED,
+  clearPendingAgreements,
+  hasSignedInUser,
+  savePendingAgreements,
   useAgreeToTerms,
 } from "@/features/user/use-agree-to-terms";
 import { AutoDebitPolicy } from "./auto-debting-policy";
@@ -144,12 +147,21 @@ export function TermsConditionDialog({
   };
 
   const handleDecline = () => {
+    clearPendingAgreements();
     onDecline?.();
     onOpenChange(false);
   };
 
   const handleAgree = async () => {
     if (isAgreeing) return;
+
+    if (!hasSignedInUser()) {
+      savePendingAgreements(ALL_AGREEMENTS_ACCEPTED);
+      onAgree?.();
+      onOpenChange(false);
+      return;
+    }
+
     try {
       await submitAgreements(ALL_AGREEMENTS_ACCEPTED);
       onAgree?.();

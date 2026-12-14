@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { axiosInstance } from "@/lib/axios-instance";
+import { flushPendingAgreements } from "@/features/user/use-agree-to-terms";
 import { useAuthStore, type AuthUser } from "../../store/auth-store";
 import { openOldAppLoginTab } from "@/utils/externalAuthLogic";
 
@@ -41,6 +42,11 @@ const login = async (
     const res = await axiosInstance.post<{ data: AuthUser }>("login", user);
     if (res.status === 200 && res.data?.data) {
       useAuthStore.getState().setUser(res.data.data);
+      try {
+        await flushPendingAgreements();
+      } catch {
+        // Sign-in succeeded. A stored acceptance stays queued for the next signed-in page.
+      }
       if (typeof window !== "undefined" && !skipRedirect) {
         const destination = redirectURL ?? "/dashboard";
         const token =

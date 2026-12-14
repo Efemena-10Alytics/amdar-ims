@@ -10,7 +10,10 @@ import {
   USER_INFO_QUERY_KEY,
   useGetUserInfo,
 } from "@/features/auth/use-get-user-info";
-import { ALL_AGREEMENTS_ACCEPTED } from "@/features/user/use-agree-to-terms";
+import {
+  ALL_AGREEMENTS_ACCEPTED,
+  flushPendingAgreements,
+} from "@/features/user/use-agree-to-terms";
 import { hasUnsignedAgreement, type UserInfo } from "@/types/user/user-info";
 import { useGetUserEnrollment } from "@/features/internship/use-get-user-enrollment";
 import {
@@ -31,8 +34,10 @@ function DashboardEnrollmentGuard({
   const queryClient = useQueryClient();
   const { data: userInfo } = useGetUserInfo();
   const [termsOpen, setTermsOpen] = useState(false);
+  const [agreementSyncReady, setAgreementSyncReady] = useState(false);
   const needsAgreement =
     userInfo != null && hasUnsignedAgreement(userInfo.agreements);
+  const userId = userInfo?.id;
   const { isInternshipSpecialist, isRoleReady } = useIsInternshipSpecialist();
   const enrollmentId = useEnrollmentSelectionStore((s) => s.enrollmentId);
   const programId = useEnrollmentSelectionStore((s) => s.programId);
@@ -71,9 +76,41 @@ function DashboardEnrollmentGuard({
     : null;
 
   useEffect(() => {
-    if (!needsAgreement) return;
+    if (userId == null) return;
+    let cancelled = false;
+    setAgreementSyncReady(false);
+
+    void (async () => {
+      try {
+        const saved = await flushPendingAgreements();
+        if (!cancelled && saved) {
+          queryClient.setQueryData<UserInfo>(
+            USER_INFO_QUERY_KEY(userId),
+            (current) =>
+              current
+                ? {
+                    ...current,
+                    agreements: ALL_AGREEMENTS_ACCEPTED.agreements,
+                  }
+                : current,
+          );
+        }
+      } catch {
+        // The stored acceptance stays queued, and the dialog can collect it again.
+      } finally {
+        if (!cancelled) setAgreementSyncReady(true);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [queryClient, userId]);
+
+  useEffect(() => {
+    if (!agreementSyncReady || !needsAgreement) return;
     setTermsOpen(true);
-  }, [needsAgreement]);
+  }, [agreementSyncReady, needsAgreement]);
 
   useEffect(() => {
     if (

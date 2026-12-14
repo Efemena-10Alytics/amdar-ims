@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { flushPendingAgreements } from "@/features/user/use-agree-to-terms";
 import { axiosInstance } from "@/lib/axios-instance";
 import { useAuthStore, type AuthUser } from "@/store/auth-store";
 import {
@@ -74,6 +75,11 @@ export function ExternalAuthBootstrap({
         const authUser = await buildAuthUserFromToken(handoff.token);
         if (cancelled) return;
         useAuthStore.getState().setUser(authUser);
+        try {
+          await flushPendingAgreements();
+        } catch {
+          // The session is valid. A stored acceptance stays queued.
+        }
       } catch {
         // Token decrypted but the API rejected it — treat as signed out.
         if (cancelled) return;

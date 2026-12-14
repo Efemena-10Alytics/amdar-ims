@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { axiosInstance } from "@/lib/axios-instance";
+import { flushPendingAgreements } from "@/features/user/use-agree-to-terms";
 import { useAuthStore, type AuthUser } from "../../store/auth-store";
 
 export type SignUpCredentials = {
@@ -36,6 +37,11 @@ const signUp = async (
     const res = await axiosInstance.post<{ data: AuthUser }>("register", data);
     if (res.status === 200 && res.data?.data) {
       useAuthStore.getState().setUser(res.data.data);
+      try {
+        await flushPendingAgreements();
+      } catch {
+        // Sign-up succeeded. A stored acceptance stays queued for the next signed-in page.
+      }
       if (options?.skipRedirect) return;
       if (typeof window !== "undefined") {
         const params = new URLSearchParams();
