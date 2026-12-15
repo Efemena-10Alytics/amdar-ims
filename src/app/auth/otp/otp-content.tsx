@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
   InputOTP,
@@ -15,6 +15,8 @@ import {
   useResendOtp,
   RESEND_COOLDOWN_SECONDS,
 } from "@/features/auth/use-resend-otp";
+import { useForgotPassword } from "@/features/auth/use-forgot-password";
+import { consumeResetOtpError, saveVerifiedResetOtp } from "@/features/auth/reset-otp-session";
 import { useVerifyEmail } from "@/features/auth/use-verify-otp";
 import { cn } from "@/lib/utils";
 
@@ -25,15 +27,18 @@ function formatTime(seconds: number) {
 }
 
 export default function OtpContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const emailParam = searchParams.get("email") ?? "";
   const redirectParam = searchParams.get("redirect") ?? "";
   const programParam = searchParams.get("program") ?? "";
+  const isPasswordReset = searchParams.get("flow") === "reset";
 
   const [otp, setOtp] = useState("");
   const [email, setEmail] = useState(emailParam || "");
   const [changeEmailOpen, setChangeEmailOpen] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(RESEND_COOLDOWN_SECONDS);
+  const [storedError, setStoredError] = useState("");
 
   const displayEmail = email || "your email";
 
@@ -41,10 +46,21 @@ export default function OtpContent() {
   const { resend, isResending, resendErrorMessage } = useResendOtp({
     onResendSuccess: () => setSecondsLeft(RESEND_COOLDOWN_SECONDS),
   });
+  const {
+    submit: resendResetCode,
+    isLoading: isResendingReset,
+    errorMessage: resetResendError,
+  } = useForgotPassword();
 
   useEffect(() => {
     if (emailParam) setEmail(emailParam);
   }, [emailParam]);
+
+  useEffect(() => {
+    if (!isPasswordReset) return;
+    const message = consumeResetOtpError();
+    if (message) setStoredError(message);
+  }, [isPasswordReset]);
 
   useEffect(() => {
     if (secondsLeft <= 0) return;
@@ -56,16 +72,42 @@ export default function OtpContent() {
   const canResend = secondsLeft <= 0;
 
   const handleResend = () => {
-    if (!canResend || isResending) return;
-    resend();
+    if (!canResend || isResending || isResendingReset) return;
+    if (isPasswordReset) {
+      if (!email) return;
+      void resendResetCode(email, { skipRedirect: true })
+        .then(() => {
+          setOtp("");
+          setSecondsLeft(RESEND_COOLDOWN_SECONDS);
+        })
+        .catch(() => {});
+      return;
+    }
+    void resend().catch(() => {});
   };
 
   const handleVerify = async () => {
     if (!canVerify) return;
-    await verify(otp, {
-      redirect: redirectParam || undefined,
-      program: programParam || undefined,
-    });
+    if (isPasswordReset) {
+      try {
+        await verify(otp, { skipRedirect: true });
+        saveVerifiedResetOtp({ email, token: otp });
+        const params = new URLSearchParams();
+        if (email) params.set("email", email);
+        router.push(`/auth/reset-password?${params.toString()}`);
+      } catch {
+        // errorMessage is set by the hook
+      }
+      return;
+    }
+    try {
+      await verify(otp, {
+        redirect: redirectParam || undefined,
+        program: programParam || undefined,
+      });
+    } catch {
+      // errorMessage is set by the hook
+    }
   };
 
   // const signInHref = programParam
@@ -83,9 +125,14 @@ export default function OtpContent() {
             <h1 className="text-xl font-semibold text-[#092A31]">
               Email verification
             </h1>
-            {(errorMessage || resendErrorMessage) && (
+            {(errorMessage || resendErrorMessage || resetResendError || storedError) && (
               <ErrorAlert
-                error={errorMessage || resendErrorMessage || ""}
+                error={
+                  errorMessage ||
+                  resendErrorMessage ||
+                  resetResendError ||
+                  storedError
+                }
               />
             )}
           </div>
@@ -127,7 +174,7 @@ export default function OtpContent() {
 
           <Button
             type="button"
-            disabled={!canVerify || isVerifying}
+            disabled={!canVerify || isVerifying || isResendingReset}
             onClick={handleVerify}
             className="mt-6 w-full rounded-lg bg-[#0F4652] hover:bg-[#0d3d47] text-white h-11 text-base font-medium disabled:opacity-50 disabled:pointer-events-none"
           >
@@ -139,11 +186,11 @@ export default function OtpContent() {
             {canResend ? (
               <button
                 type="button"
-                disabled={isResending}
+                disabled={isResending || isResendingReset}
                 onClick={handleResend}
                 className="text-[#156374] font-medium hover:underline disabled:opacity-50"
               >
-                {isResending ? "Sending…" : "Resend code"}
+                {isResending || isResendingReset ? "Sending…" : "Resend code"}
               </button>
             ) : (
               <span className="text-[#156374] font-medium">
