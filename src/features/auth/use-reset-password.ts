@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { axiosInstance } from "@/lib/axios-instance";
 
 export type ResetPasswordPayload = {
-  token: string; // OTP
+  email: string;
   password: string;
   password_confirmation: string;
 };

@@ -19,18 +19,18 @@ export function useForgotPassword(options: UseForgotPasswordOptions = {}) {
   const [errorMessage, setErrorMessage] = useState("");
 
   const submit = useCallback(
-    async (email: string) => {
+    async (email: string, submitOptions?: { skipRedirect?: boolean }) => {
       setIsLoading(true);
       setErrorMessage("");
 
       try {
         await axiosInstance.post("forgot-password", { email });
         options.onSuccess?.();
-        if (typeof window !== "undefined") {
-          const params = new URLSearchParams();
-          params.set("email", email);
-          window.location.replace(`/auth/reset-password?${params.toString()}`);
-        }
+        if (submitOptions?.skipRedirect || typeof window === "undefined") return;
+        const params = new URLSearchParams();
+        params.set("email", email);
+        params.set("flow", "reset");
+        window.location.replace(`/auth/otp?${params.toString()}`);
       } catch (error) {
         const message = getForgotPasswordErrorMessage(error);
         setErrorMessage(message);
