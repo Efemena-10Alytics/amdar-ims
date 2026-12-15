@@ -14,6 +14,7 @@ export type VerifyEmailOptions = {
 
 type VerifyEmailResponse = {
   success?: boolean;
+  message?: string;
   data?: unknown;
 };
 
@@ -41,8 +42,8 @@ export function useVerifyEmail() {
           { token: otp }
         );
 
-        if (res?.data?.success === true && typeof window !== "undefined") {
-          if (options.skipRedirect) return;
+        if (res?.data?.success === true) {
+          if (options.skipRedirect || typeof window === "undefined") return true;
           const { redirect, newUser, program } = options;
           const params = new URLSearchParams();
           if (redirect) params.set("redirect", redirect);
@@ -53,7 +54,12 @@ export function useVerifyEmail() {
             ? `/auth/success?${query}`
             : "/auth/success";
           window.location.replace(successUrl);
+          return true;
         }
+
+        const message = res?.data?.message || "Verification failed";
+        setErrorMessage(message);
+        throw new Error(message);
       } catch (error) {
         const message = getVerifyErrorMessage(error);
         setErrorMessage(message);
