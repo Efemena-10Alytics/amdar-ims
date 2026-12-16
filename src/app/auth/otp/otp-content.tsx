@@ -89,25 +89,19 @@ export default function OtpContent() {
   const handleVerify = async () => {
     if (!canVerify) return;
     if (isPasswordReset) {
-      try {
-        await verify(otp, { skipRedirect: true });
-        saveVerifiedResetOtp({ email, token: otp });
-        const params = new URLSearchParams();
-        if (email) params.set("email", email);
-        router.push(`/auth/reset-password?${params.toString()}`);
-      } catch {
-        // errorMessage is set by the hook
-      }
+      const verified = await verify(otp, { skipRedirect: true });
+      if (verified !== true) return;
+      saveVerifiedResetOtp({ email, token: otp });
+      const params = new URLSearchParams();
+      if (email) params.set("email", email);
+      router.push(`/auth/reset-password?${params.toString()}`);
       return;
     }
-    try {
-      await verify(otp, {
-        redirect: redirectParam || undefined,
-        program: programParam || undefined,
-      });
-    } catch {
-      // errorMessage is set by the hook
-    }
+    const verified = await verify(otp, {
+      redirect: redirectParam || undefined,
+      program: programParam || undefined,
+    });
+    if (verified !== true) return;
   };
 
   // const signInHref = programParam

@@ -84,19 +84,16 @@ export function OtpModal({
   };
 
   const handleVerify = async () => {
-    if (!canVerify) return;
-    try {
-      await verify(otp, {
-        redirect: redirect || undefined,
-        program: program || undefined,
-        skipRedirect,
-      });
-      if (skipRedirect) {
-        onVerifySuccess?.();
-        onOpenChange(false);
-      }
-    } catch {
-      // errorMessage set by hook
+    if (!canVerify || isVerifying) return;
+    const verified = await verify(otp, {
+      redirect: redirect || undefined,
+      program: program || undefined,
+      skipRedirect,
+    });
+    if (verified !== true) return;
+    if (skipRedirect) {
+      onVerifySuccess?.();
+      onOpenChange(false);
     }
   };
 
