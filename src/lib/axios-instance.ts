@@ -86,7 +86,10 @@ axiosInstance.interceptors.request.use(
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    const requestUrl = String(error.config?.url ?? "");
+    // A wrong email code is a 401 from verify-email. Logging out here
+    // closes the OTP step and opens sign-in.
+    if (error.response?.status === 401 && !requestUrl.includes("verify-email")) {
       handle401();
     }
     return Promise.reject(error);

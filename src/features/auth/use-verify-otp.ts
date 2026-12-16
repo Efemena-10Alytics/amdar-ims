@@ -42,28 +42,28 @@ export function useVerifyEmail() {
           { token: otp }
         );
 
-        if (res?.data?.success === true) {
-          if (options.skipRedirect || typeof window === "undefined") return true;
-          const { redirect, newUser, program } = options;
-          const params = new URLSearchParams();
-          if (redirect) params.set("redirect", redirect);
-          if (newUser) params.set("u-status", "new");
-          if (program) params.set("program", program);
-          const query = params.toString();
-          const successUrl = query
-            ? `/auth/success?${query}`
-            : "/auth/success";
-          window.location.replace(successUrl);
-          return true;
+        if (res?.data?.success !== true) {
+          const message = res?.data?.message || "Verification failed";
+          setErrorMessage(message);
+          return false;
         }
 
-        const message = res?.data?.message || "Verification failed";
-        setErrorMessage(message);
-        throw new Error(message);
+        if (options.skipRedirect || typeof window === "undefined") return true;
+        const { redirect, newUser, program } = options;
+        const params = new URLSearchParams();
+        if (redirect) params.set("redirect", redirect);
+        if (newUser) params.set("u-status", "new");
+        if (program) params.set("program", program);
+        const query = params.toString();
+        const successUrl = query
+          ? `/auth/success?${query}`
+          : "/auth/success";
+        window.location.replace(successUrl);
+        return true;
       } catch (error) {
         const message = getVerifyErrorMessage(error);
         setErrorMessage(message);
-        throw new Error(message);
+        return false;
       } finally {
         setIsVerifying(false);
       }
