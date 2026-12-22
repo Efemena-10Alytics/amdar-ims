@@ -1,16 +1,11 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useRef } from "react";
+import { Suspense, useCallback, useRef } from "react";
 import { SkipForward } from "lucide-react";
-import { useRouter } from "next/navigation";
 import Aside from "@/components/_core/pre-diagnostic-test/aside";
 import { JourneyLayoutHeader } from "@/components/_core/onboarding/journey-layout-header";
 import { PreDiagnosticProvider } from "@/components/_core/pre-diagnostic-test/pre-diagnostic-context";
 import { useIsStaff } from "@/features/auth/staff-roles";
-import {
-  isEnrollmentWhatsappVerified,
-  buildWhatsappRequiredOnboardingHref,
-} from "@/features/internship/resolve-enrollment-journey";
 import { useSkipEntrySetup } from "@/features/internship/use-skip-entry-setup";
 import { useGetPreDiagnostic } from "@/features/pre-diagnostic/use-get-pre-diagnostic";
 import { useRequireUserId } from "@/hooks/use-require-user-id";
@@ -21,7 +16,6 @@ function PreDiagnosticShellContent({
 }: {
   children: React.ReactNode;
 }) {
-  const router = useRouter();
   const { isAuthReady } = useRequireUserId();
   const { isStaff } = useIsStaff();
   const {
@@ -47,14 +41,6 @@ function PreDiagnosticShellContent({
     enrollmentError,
     refetchEnrollment,
   } = useGetPreDiagnostic();
-
-  useEffect(() => {
-    if (isSkipRedirectingRef.current) return;
-    if (isEnrollmentLoading || !enrollment) return;
-    if (!isEnrollmentWhatsappVerified(enrollment)) {
-      router.replace(buildWhatsappRequiredOnboardingHref());
-    }
-  }, [enrollment, isEnrollmentLoading, router]);
 
   const handleSkipOnboarding = useCallback(async () => {
     if (programId == null || cohortId == null) return;

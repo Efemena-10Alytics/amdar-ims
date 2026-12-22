@@ -172,13 +172,6 @@ export function isEnrollmentWhatsappVerified(
   return enrollment?.isVerifiedWhatsapp === true;
 }
 
-export const WHATSAPP_COMMUNITY_TOAST_MESSAGE =
-  "Please click Join Our community in the sidebar to continue to pre-diagnostic.";
-
-export function buildWhatsappRequiredOnboardingHref(): string {
-  return `${buildOnboardingStepHref("readiness-test")}&whatsapp=required`;
-}
-
 /** Whether this enrollment is a specialist looking at someone else's cohort. */
 export function isSpecialistPreviewEnrollment(
   enrollment: Pick<UserEnrollment, "is_specialist_preview"> | null | undefined,
@@ -211,10 +204,6 @@ export function resolveEnrollmentJourneyRedirect(
     enrollment.isOnboardingStepsCompleted,
   );
   if (onboardingHref) return onboardingHref;
-
-  if (!isEnrollmentWhatsappVerified(enrollment)) {
-    return buildWhatsappRequiredOnboardingHref();
-  }
 
   const preDiagnosticHref = getFirstPendingPreDiagnosticHref(
     enrollment.isPreDiagnosticStepsCompleted,

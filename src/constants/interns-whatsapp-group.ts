@@ -4,6 +4,7 @@ type ProgramKey =
   | "data_engineering"
   | "data_science"
   | "devops"
+  | "ethical_hacking"
   | "grc"
   | "project_management"
   | "soc";
@@ -126,6 +127,8 @@ const INTERNS_WHATSAPP_GROUPS: Partial<
       "https://chat.whatsapp.com/F3940Fp83vwDXaXqDUyOmF?s=cl&p=i&mlu=4&ilr=4&iam=2",
     data_science:
       "https://chat.whatsapp.com/JxC7KYs1qFpFaG7AJhxb6G?s=cl&p=i&mlu=4&ilr=4&iam=2",
+    ethical_hacking:
+      "https://chat.whatsapp.com/GvFWGlqxBLc232JknwdC4h?s=cl&p=i&iam=2",
     grc: "https://chat.whatsapp.com/Et3OPJfAMQK0bD3LipnsXR?s=cl&p=i&mlu=4&ilr=4&iam=2",
     project_management:
       "https://chat.whatsapp.com/Dgn38POAXFM13IxXDd0ykX?s=cl&p=i&mlu=4&ilr=4&iam=2",
@@ -208,6 +211,14 @@ function resolveProgramKey(program?: ProgramRef | null): ProgramKey | null {
 
   if (haystack.includes("devops") || haystack.includes("dev ops")) {
     return "devops";
+  }
+
+  if (
+    haystack.includes("ethical hacking") ||
+    haystack.includes("ethical hacker") ||
+    haystack.includes("penetration testing")
+  ) {
+    return "ethical_hacking";
   }
 
   if (haystack.includes("grc")) {
