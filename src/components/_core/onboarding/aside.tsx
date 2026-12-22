@@ -12,7 +12,6 @@ import { ONBOARDING_CHECKLIST_ITEMS } from "@/features/onboarding/types";
 import { useGetUserEnrollment } from "@/features/internship/use-get-user-enrollment";
 import { isOnboardingEnrollmentStepComplete } from "@/features/internship/use-update-completed-onboarding-step";
 import { useUpdateWhatsappVerification } from "@/features/internship/use-update-whatsapp-verification";
-import { isEnrollmentWhatsappVerified } from "@/features/internship/resolve-enrollment-journey";
 import { getInternsWhatsappGroupUrl } from "@/constants/interns-whatsapp-group";
 import Flag from "../landing-pages/home/legacy-files/hero/flag";
 import { Button } from "@/components/ui/button";
@@ -33,8 +32,6 @@ const Aside = () => {
     enrollment?.program,
     enrollment?.cohort,
   );
-  const isWhatsappVerified = isEnrollmentWhatsappVerified(enrollment);
-
   useEffect(() => {
     if (!enrollment?.program) return;
 
@@ -185,11 +182,6 @@ const Aside = () => {
             <WhatsappSVG />
             <span className={cn(isCollapsed && "sr-only")}>Join Our community</span>
           </Button>
-          {!isWhatsappVerified && !isCollapsed ? (
-            <p className="text-center text-xs text-[#C4DEE3]">
-              Join the community to continue to pre-diagnostic.
-            </p>
-          ) : null}
         </div>
       ) : (
         <Button
