@@ -1,0 +1,274 @@
+/* Scoped styles for the Tech Career landing page (/portfolio-session).
+   All tokens and classes are prefixed with `tc-` so nothing leaks into the rest of amdari.io. */
+
+@property --tc-ang {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes tc-spin-border {
+  to {
+    --tc-ang: 360deg;
+  }
+}
+
+@keyframes tc-drift {
+  to {
+    transform: translate(80px, 60px) scale(1.1);
+  }
+}
+
+@keyframes tc-live {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(255, 77, 77, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 77, 0);
+  }
+}
+
+@keyframes tc-sheen {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes tc-alert {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 160, 32, 0.6);
+  }
+  60% {
+    box-shadow: 0 0 0 12px rgba(232, 160, 32, 0);
+  }
+}
+
+@keyframes tc-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes tc-halo {
+  from {
+    opacity: 1;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes tc-pop {
+  from {
+    transform: translateY(30px) scale(0.96);
+    opacity: 0;
+  }
+}
+
+/* Override globals.css universal Sora rule cleanly within the same @layer base */
+@layer base {
+  .tc-page,
+  .tc-page * {
+    font-family: "Century Gothic", "CenturyGothic", var(--font-tc-body), system-ui, sans-serif !important;
+  }
+
+  .tc-page h1,
+  .tc-page h2,
+  .tc-page h3,
+  .tc-page .tc-font-head {
+    font-family: var(--font-tc-head), "Century Gothic", sans-serif !important;
+  }
+
+  .tc-page .tc-font-mono {
+    font-family: var(--font-tc-mono), ui-monospace, Menlo, monospace !important;
+  }
+}
+
+.tc-page {
+  --tc-void: #020e12;
+  --tc-ocean: #03171c;
+  --tc-ocean-light: #062128;
+  --tc-ink: #031216;
+  --tc-teal: #33a6c2;
+  --tc-aqua: #7fe3f5;
+  --tc-amber: #e8a020;
+  --tc-gold: #fbe282;
+  --tc-flame: #ff0033;
+  --tc-mist: #eaf4f6;
+  --tc-frost: #dcebee;
+  --tc-muted: #a9c6cd;
+  --tc-stroke: rgba(255, 255, 255, 0.09);
+
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--tc-ocean);
+  color: var(--tc-mist);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Film grain over the page */
+.tc-page::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.tc-page h1,
+.tc-page h2,
+.tc-page h3 {
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.tc-page select option {
+  background-color: #062128;
+  color: #ffffff;
+}
+
+.tc-page :focus-visible {
+  border-radius: 10px;
+  outline: 2px solid #fbe282;
+  outline-offset: 3px;
+}
+
+.tc-page ::selection {
+  background-color: #e8a020;
+  color: #031216;
+}
+
+.tc-glass {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.02)
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+}
+
+.tc-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(127, 227, 245, 0.12),
+    transparent 45%
+  );
+}
+
+.tc-spot:hover::after {
+  opacity: 1;
+}
+
+.tc-card-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--tc-ang),
+    rgba(232, 160, 32, 0.9),
+    rgba(51, 166, 194, 0.15) 25%,
+    rgba(127, 227, 245, 0.8) 50%,
+    rgba(51, 166, 194, 0.15) 75%,
+    rgba(232, 160, 32, 0.9)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: tc-spin-border 8s linear infinite;
+}
+
+.tc-hero-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    rgba(127, 227, 245, 0.16) 1px,
+    transparent 1.4px
+  );
+  background-size: 26px 26px;
+  mask-image: radial-gradient(
+    ellipse 60% 55% at 35% 35%,
+    #000 20%,
+    transparent 75%
+  );
+}
+
+.tc-hero-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -2px;
+  height: 340px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(127, 227, 245, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 227, 245, 0.14) 1px, transparent 1px);
+  background-size: 70px 70px;
+  transform: perspective(500px) rotateX(62deg);
+  transform-origin: bottom;
+  mask-image: linear-gradient(to top, #000, transparent 85%);
+}
+
+.tc-animate-drift {
+  animation: tc-drift 18s ease-in-out infinite alternate;
+}
+
+.tc-animate-live {
+  animation: tc-live 1.8s infinite;
+}
+
+.tc-animate-sheen {
+  animation: tc-sheen 6s linear infinite;
+}
+
+.tc-animate-alert {
+  animation: tc-alert 1.6s ease-in-out infinite;
+}
+
+.tc-animate-marquee {
+  animation: tc-marquee 42s linear infinite;
+}
+
+.tc-animate-halo::before {
+  animation: tc-halo 2.2s ease-out infinite;
+}
+
+.tc-animate-pop {
+  animation: tc-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-page *,
+  .tc-page *::before,
+  .tc-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
