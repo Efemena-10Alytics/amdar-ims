@@ -1,26 +1,55 @@
-import type { Metadata } from 'next'
+import type { Metadata } from "next";
+import { JetBrains_Mono, Montserrat, Questrial } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800", "900"],
+  variable: "--font-jl-head",
+  display: "swap",
+});
+
+const questrial = Questrial({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-jl-body",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-jl-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-    title: {
-        absolute: 'Book a Free UK Career Consultation | Amdari',
-    },
+  title: {
+    absolute: "Free Job Lab | Amdari",
+  },
+  description:
+    "Join Amdari's free live Job Lab with career coaches. Get a CV that gets callbacks, more interview invites and answers that win job offers.",
+  keywords:
+    "UK Job Lab, UK career consultation, career coaching UK, CV revamp, UK job search, visa sponsorship jobs, tech career UK",
+  openGraph: {
+    title: "Free Job Lab | Amdari",
     description:
-        'Talk to a UK hiring expert and leave with a plan to get hired in 4 months. A private 1:1 session on navigating the UK market, gaining real work experience, and landing a role.',
-    keywords: 'UK career consultation, career coaching UK, 1:1 career advice, UK job search, visa status jobs, career switch UK, hiring expert',
-    openGraph: {
-        title: 'Book a Free UK Career Consultation | Amdari',
-        description:
-            'Talk to a UK hiring expert and leave with a plan to get hired in 4 months. A private 1:1 session on navigating the UK market, gaining real work experience, and landing a role.',
-        type: 'website',
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: 'Book a Free UK Career Consultation | Amdari',
-        description:
-            'Talk to a UK hiring expert and leave with a plan to get hired in 4 months. A private 1:1 session on navigating the UK market, gaining real work experience, and landing a role.',
-    },
-}
+      "Join Amdari's free live Job Lab with career coaches. Get a CV that gets callbacks, more interview invites and answers that win job offers.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Free Job Lab | Amdari",
+    description:
+      "Join Amdari's free live Job Lab with career coaches. Get a CV that gets callbacks, more interview invites and answers that win job offers.",
+  },
+};
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-    return <>{children}</>
+  return (
+    <div
+      className={`${montserrat.variable} ${questrial.variable} ${jetbrainsMono.variable}`}
+    >
+      {children}
+    </div>
+  );
 }
