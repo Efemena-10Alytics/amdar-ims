@@ -3,8 +3,8 @@ import Link from "next/link";
 import { CountUpText, type CountPart } from "./count-up";
 import { ArrowRightThin } from "../../home/svg";
 
-const JOIN_HREF = "/internship";
-const CONSULT_HREF = "/contact";
+const EXPLORE_HREF = "/internship";
+const DISCUSS_HREF = "/contact";
 
 const STATS: {
     parts: readonly CountPart[];
@@ -59,10 +59,10 @@ const Hero = () => {
                     data-aos="fade-down"
                     data-aos-duration="700"
                     data-aos-offset="0"
-                    className="flex items-center justify-between pt-4 text-xs tracking-[0.16em] text-amdari-yellow uppercase sm:pt-4"
+                    className="flex flex-col gap-2 pt-4 text-xs tracking-[0.16em] text-amdari-yellow uppercase sm:flex-row sm:items-start sm:justify-between sm:gap-6"
                 >
-                    <p>Technology &amp; Business Consulting | UK · US · Canada</p>
-                    <p className="hidden lg:block">UK · US · Canada</p>
+                    <p>Business Transformation · Data &amp; Intelligence · Cybersecurity &amp; Risk</p>
+                    <p className="shrink-0">UK · US · Canada</p>
                 </div>
 
                 <div className="flex flex-col justify-start py-6 lg:flex-1 lg:justify-center lg:py-4 2xl:py-10">
@@ -74,88 +74,66 @@ const Hero = () => {
                             data-aos-offset="0"
                             className="relative"
                         >
-                            <span className="absolute -left-4 bottom-[0.15em] hidden text-lg text-[#FFE082] lg:block" aria-hidden>
-                                +
-                            </span>
-                            <h1 className="font-display text-[1.7rem] leading-[1.02] font-semibold tracking-[-0.03em] text-[#FBF2E9] sm:text-[2rem] lg:text-[82px] lg:leading-[0.92] 2xl:text-[92px]">
+                            <h1 className="font-display text-[1.7rem] leading-[1.02] font-semibold tracking-[-0.03em] text-[#FBF2E9] sm:text-[2.15rem] lg:text-[72px] lg:leading-[0.92] xl:text-[118px] 2xl:text-[118px]">
                                 <span className="block font-display">
-                                    Senior Tech Expertise
-                                    <span className="lg:hidden font-display"> for</span>
+                                    Helping Startups Build,
                                 </span>
                                 <span className="block font-display">
-                                    <span className="hidden lg:inline font-display">for </span>
-                                    Companies That
-                                </span>
-                                <span className="relative block font-display">
-                                    Intend to Scale.
+                                    Prepare and Scale.
                                 </span>
                             </h1>
-                            <span className="absolute right-0 bottom-1 hidden text-lg text-[#FFE082] lg:block" aria-hidden>
-                                +
-                            </span>
-                        </div>
-
-                        <div className="mt-6 flex flex-col gap-6 lg:mt-10 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-                        <div data-aos="fade-up" data-aos-delay="200" data-aos-offset="0" className="order-2 min-[601px]:order-1">
-                            <Link
-                                href={CONSULT_HREF}
-                                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FFE082] px-5 py-3 text-sm font-medium text-[#12343C] transition-colors hover:bg-[#F6D56A] min-[601px]:hidden"
-                            >
-                                Speak to a Consultant
-                                <ArrowRightThin className="h-auto w-4" />
-                            </Link>
-                            <div className="hidden items-center gap-2 min-[601px]:flex">
-                                <Link
-                                    href={JOIN_HREF}
-                                    className="inline-flex h-12 items-center rounded bg-[#FFE082] px-5 text-sm font-medium text-[#12343C] transition-colors hover:bg-[#F6D56A]"
-                                >
-                                    Join the consulting team
-                                </Link>
-                                <Link
-                                    href={JOIN_HREF}
-                                    aria-label="Join the consulting team"
-                                    className="inline-flex size-12 items-center justify-center rounded bg-[#FFE082] text-[#12343C] transition-colors hover:bg-[#F6D56A]"
-                                >
-                                    <ArrowRightThin />
-                                </Link>
+                            <div className="mt-5 hidden items-center justify-between text-lg text-[#FFE082] lg:flex" aria-hidden>
+                                <span>+</span>
+                                <span>+</span>
+                                <span>+</span>
                             </div>
-                            <Link
-                                href="/internship"
-                                className="mt-3 inline-flex w-full items-center justify-center rounded-full border border-white/80 px-5 py-3 text-sm text-white transition-colors hover:bg-white hover:text-[#092A31] min-[601px]:hidden"
-                            >
-                                Explore What We Do
-                            </Link>
-                            <Link
-                                href="/internship"
-                                className="mt-4 hidden w-fit text-sm text-white/90 transition-opacity hover:opacity-70 min-[601px]:block"
-                            >
-                                Explore What We Do
-                            </Link>
                         </div>
 
-                        <div className="order-1 max-w-2xl space-y-4 text-sm leading-relaxed text-white/80 min-[601px]:order-2 lg:text-[15px]">
+                        <div className="mt-6 flex flex-col gap-6 lg:mt-8 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
                             <p
                                 data-aos="fade-up"
-                                data-aos-delay="160"
+                                data-aos-delay="200"
                                 data-aos-offset="0"
-                                className="text-white"
+                                className="order-1 max-w-xl text-sm leading-relaxed text-white lg:order-2 lg:max-w-md lg:text-[15px]"
                             >
-                                The right expertise. The right solution. Real business impact.
+                                Amdari helps startups across the UK, US and Canada navigate complex
+                                business challenges through specialist expertise in business
+                                transformation, data and intelligence, and cybersecurity and risk.
                             </p>
-                            <p data-aos="fade-up" data-aos-delay="280" data-aos-offset="0">
-                                We connect startups, SMEs and growing organisations across the UK, US and
-                                Canada with experienced technology and business consultants who solve complex
-                                challenges, improve operations and help businesses grow.
-                            </p>
-                            <p data-aos="fade-up" data-aos-delay="400" data-aos-offset="0">
-                                From data and AI to product development and cybersecurity, we bring the right
-                                expertise to the problems that matter to your business.
-                            </p>
+
+                            <div data-aos="fade-up" data-aos-delay="280" data-aos-offset="0" className="order-2 lg:order-1">
+                                <Link
+                                    href={EXPLORE_HREF}
+                                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FFE082] px-5 py-3 text-sm font-medium text-[#12343C] transition-colors hover:bg-[#F6D56A] min-[601px]:hidden"
+                                >
+                                    Explore Our Expertise
+                                    <ArrowRightThin className="h-auto w-4" />
+                                </Link>
+                                <div className="hidden items-center gap-2 min-[601px]:flex">
+                                    <Link
+                                        href={EXPLORE_HREF}
+                                        className="inline-flex h-12 items-center rounded bg-[#FFE082] px-5 text-sm font-medium text-[#12343C] transition-colors hover:bg-[#F6D56A]"
+                                    >
+                                        Explore Our Expertise
+                                    </Link>
+                                    <Link
+                                        href={EXPLORE_HREF}
+                                        aria-label="Explore Our Expertise"
+                                        className="inline-flex size-12 items-center justify-center rounded bg-[#FFE082] text-[#12343C] transition-colors hover:bg-[#F6D56A]"
+                                    >
+                                        <ArrowRightThin />
+                                    </Link>
+                                </div>
+                                <Link
+                                    href={DISCUSS_HREF}
+                                    className="mt-4 inline-flex w-fit text-sm text-white underline underline-offset-4 transition-opacity hover:opacity-70"
+                                >
+                                    Discuss a Business Challenge
+                                </Link>
+                            </div>
                         </div>
                     </div>
-                    </div>
                 </div>
-
             </div>
 
             <div className="relative z-10">

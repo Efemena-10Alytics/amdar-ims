@@ -7,43 +7,68 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const CONTACT_HREF = "/contact";
 
-const dec = (filename: string) =>
-    `/images/pngs/home-dec-2026/${encodeURIComponent(filename)}`;
-
 const SECTORS = [
     {
         title: "Financial Services & Fintech",
-        detail: "Risk, fraud analytics, compliance and business operations.",
-        image: dec("FINTECH · DATA & AI.png"),
-        alt: "Analyst reviewing financial charts across a desk",
+        detail: "Improving operational performance, strengthening risk management and enabling data-driven financial services.",
+        image: "/images/pngs/new-home/industries/fsf.png",
+        alt: "City skyline at dusk representing financial services",
     },
     {
         title: "Healthcare & Health Technology",
-        detail: "Patient flow, clinical analytics and data protection.",
-        image: dec("HEALTHTECH · PRODUCT.png"),
-        alt: "Clinician reviewing patient information on a tablet",
+        detail: "Supporting better operational workflows, healthcare analytics, digital health innovation and information security.",
+        image: "/images/pngs/new-home/industries/hht.png",
+        alt: "Healthcare professional reviewing notes at a desk",
     },
     {
         title: "Technology & SaaS",
-        detail: "Product delivery, data platforms and enterprise-ready security.",
-        image: "/images/pngs/new-home/the-impact/project-2.png",
+        detail: "Helping technology businesses improve product delivery, scale data capabilities and strengthen digital security.",
+        image: "/images/pngs/new-home/industries/ts.png",
         alt: "Product team collaborating around a laptop",
     },
     {
         title: "Supply Chain & Logistics",
-        detail: "Forecasting, visibility and process efficiency.",
-        image: dec("LOGISTICS · DATA & AI.png"),
-        alt: "Warehouse team checking a shipment",
+        detail: "Improving operational visibility, process efficiency and data-driven logistics.",
+        image: "/images/pngs/new-home/industries/scl.png",
+        alt: "Stacked shipping containers at a logistics yard",
     },
     {
         title: "Construction & Infrastructure",
-        detail: "Project controls, reporting and digital delivery.",
-        image: dec("consulting and insfrastructure.png"),
-        alt: "Bridge construction site with cranes at dusk",
+        detail: "Supporting project delivery, operational visibility and data-driven construction decisions.",
+        image: "/images/pngs/new-home/industries/ci.png",
+        alt: "Team reviewing construction plans on a table",
+    },
+    {
+        title: "Energy & Utilities",
+        detail: "Supporting asset performance, operational reporting and infrastructure security.",
+        image: "/images/pngs/new-home/industries/eu.png",
+        alt: "Electricity transmission towers against a sunset sky",
+    },
+    {
+        title: "Professional Services",
+        detail: "Helping professional services firms improve client delivery, operational efficiency and digital security.",
+        image: "/images/pngs/new-home/industries/ps.png",
+        alt: "Consultant discussing documents with a client",
+    },
+    {
+        title: "Telecommunications",
+        detail: "Supporting network performance, service operations and secure digital infrastructure.",
+        image: "/images/pngs/new-home/industries/t.png",
+        alt: "Telecommunications infrastructure and network cabling",
+    },
+    {
+        title: "Education",
+        detail: "Supporting learner insight, campus operations and secure digital platforms.",
+        image: "/images/pngs/business-testimonial/meeting.jpg",
+        alt: "Team collaborating around a laptop in a bright workspace",
+    },
+    {
+        title: "Manufacturing",
+        detail: "Improving production visibility, quality analytics and process efficiency.",
+        image: "/images/pngs/new-home/the-impact/project-1.png",
+        alt: "Operations team working through a process on a whiteboard",
     },
 ] as const;
-
-const INDUSTRY_COUNT = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"] as const;
 
 const COPIES = [0, 1, 2] as const;
 const DWELL_MS = 3400;
@@ -95,7 +120,7 @@ const Industries = () => {
         return 0;
     };
 
-    syncRef.current = () => {
+    const sync = () => {
         const el = scrollerRef.current;
         const metrics = measure();
         if (!el || !metrics) return;
@@ -118,7 +143,7 @@ const Industries = () => {
             movingRef.current = false;
             animRef.current = null;
             wrap(el, width);
-            syncRef.current();
+            sync();
             queueRef.current();
             return;
         }
@@ -154,14 +179,14 @@ const Industries = () => {
             movingRef.current = false;
             animRef.current = null;
             wrap(el, width);
-            syncRef.current();
+            sync();
             queueRef.current();
         };
 
         animRef.current = requestAnimationFrame(tick);
     };
 
-    queueRef.current = (delay = DWELL_MS) => {
+    const queue = (delay = DWELL_MS) => {
         if (timerRef.current) window.clearTimeout(timerRef.current);
         timerRef.current = window.setTimeout(() => {
             const scroller = scrollerRef.current;
@@ -183,7 +208,7 @@ const Industries = () => {
         }, delay);
     };
 
-    slideRef.current = (direction: number) => {
+    const slide = (direction: number) => {
         const el = scrollerRef.current;
         const metrics = measure();
         if (!el || !metrics) return;
@@ -192,7 +217,7 @@ const Industries = () => {
         animateTo(metrics.width + (origin + direction) * metrics.step, metrics.width);
     };
 
-    snapRef.current = () => {
+    const snap = () => {
         const el = scrollerRef.current;
         const metrics = measure();
         if (!el || !metrics) return;
@@ -200,6 +225,13 @@ const Industries = () => {
         const nearest = Math.round(local / metrics.step);
         animateTo(metrics.width + nearest * metrics.step, metrics.width);
     };
+
+    useEffect(() => {
+        syncRef.current = sync;
+        queueRef.current = queue;
+        slideRef.current = slide;
+        snapRef.current = snap;
+    });
 
     useEffect(() => {
         const el = scrollerRef.current;
@@ -267,43 +299,44 @@ const Industries = () => {
         if (wasDragging) snapRef.current();
     };
 
+    const progress = ((active + 1) / SECTORS.length) * 100;
+
     return (
-        <section id="industries" className="bg-[#F7F3E8] text-[#092A31]" style={{ scrollMarginTop: 100 }}>
+        <section id="industries" className="bg-[#FBF6EA] text-[#092A31]" style={{ scrollMarginTop: 100 }}>
             <div className="mx-auto w-full max-w-400 pt-16 sm:pt-20 lg:pt-24">
                 <div data-aos="fade-up" className="px-4 xl:px-16">
-                    <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-                        <div className="max-w-xl lg:max-w-190">
+                    <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+                        <div className="max-w-3xl">
                             <p className="text-xs tracking-[0.16em] text-[#8E7449] uppercase">
-                                Industries
+                                Industries we serve
                             </p>
                             <h2 className="mt-4 font-display text-[1.85rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl lg:text-[52px]">
-                                <span className="block font-display">Supporting Businesses Across</span>
-                                <span className="block font-display">Growing Industries.</span>
+                                <span className="font-display lg:block">Industry Expertise. Solutions</span>{" "}
+                                <span className="font-display lg:block">for Real-World Challenges.</span>
                             </h2>
-                        </div>
-                        <div className="flex items-center gap-5 lg:max-w-md lg:pb-1">
-                            <p className="max-w-64 text-sm leading-relaxed text-[#5E6A78]">
-                                We work across industries where technology, innovation and operational
-                                excellence are essential to business growth.
+                            <p className="mt-5 max-w-[760px] text-sm leading-relaxed text-[#5E6A78] sm:text-[15px]">
+                                We bring business, data and cybersecurity capabilities to the challenges
+                                shaping modern industries, from digital transformation and operational
+                                efficiency to AI adoption, infrastructure and security.
                             </p>
-                            <div className="ml-auto flex items-center gap-2">
-                                <button
-                                    type="button"
-                                    aria-label="Previous industry"
-                                    onClick={() => slideRef.current(-1)}
-                                    className="flex size-11 items-center justify-center rounded-full border border-[#12343C]/15 bg-white text-[#12343C] transition-opacity hover:opacity-85"
-                                >
-                                    <ArrowLeft className="size-4" />
-                                </button>
-                                <button
-                                    type="button"
-                                    aria-label="Next industry"
-                                    onClick={() => slideRef.current(1)}
-                                    className="flex size-11 items-center justify-center rounded-full bg-[#12343C] text-white transition-opacity hover:opacity-85"
-                                >
-                                    <ArrowRight className="size-4" />
-                                </button>
-                            </div>
+                        </div>
+                        <div className="flex items-center gap-2 lg:mt-16">
+                            <button
+                                type="button"
+                                aria-label="Previous industry"
+                                onClick={() => slideRef.current(-1)}
+                                className="flex size-11 items-center justify-center rounded-full border border-[#12343C]/12 bg-white text-[#12343C] transition-opacity hover:opacity-85"
+                            >
+                                <ArrowLeft className="size-4" />
+                            </button>
+                            <button
+                                type="button"
+                                aria-label="Next industry"
+                                onClick={() => slideRef.current(1)}
+                                className="flex size-11 items-center justify-center rounded-full bg-[#12343C] text-white transition-opacity hover:opacity-85"
+                            >
+                                <ArrowRight className="size-4" />
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -323,29 +356,29 @@ const Industries = () => {
                 }}
                 className="industries-row mt-10 ml-[max(1rem,calc((100%-100rem)/2+1rem))] flex cursor-grab touch-pan-y gap-4 overflow-x-auto select-none active:cursor-grabbing xl:ml-[max(4rem,calc((100%-100rem)/2+4rem))]"
             >
-                    {COPIES.map((copy) =>
-                        SECTORS.map((sector) => (
+                {COPIES.map((copy) =>
+                    SECTORS.map((sector) => (
                         <article
                             key={`${copy}-${sector.title}`}
                             data-industry-card
                             aria-hidden={copy !== 1}
-                            className="relative h-100 w-67.5 shrink-0 overflow-hidden rounded-[22px] sm:h-107.5 sm:w-[320px]"
+                            className="relative aspect-[396/500] w-[min(396px,calc(100vw-3.5rem))] shrink-0 overflow-hidden rounded-[22px]"
                         >
                             <Image
                                 src={sector.image}
                                 alt={sector.alt}
                                 fill
                                 draggable={false}
-                                sizes="320px"
+                                sizes="(max-width: 768px) 80vw, 396px"
                                 className="object-cover"
                             />
-                            <div className="absolute inset-0 bg-linear-to-t from-[#041C22]/80 via-[#041C22]/15 to-[#041C22]/40" />
-                            <div className="absolute inset-0 flex flex-col justify-between p-5 text-white/90">
-                                <h3 className="font-display text-[1.55rem] leading-[1.15] font-semibold tracking-[-0.02em] sm:text-[1.7rem]">
+                            <div className="absolute inset-0 bg-linear-to-t from-[#041C22]/82 via-[#041C22]/18 to-[#041C22]/38" />
+                            <div className="absolute inset-0 flex flex-col justify-between p-6 text-white">
+                                <h3 className="max-w-[280px] font-display text-[1.55rem] leading-[1.15] font-semibold tracking-[-0.02em] sm:text-[1.7rem]">
                                     {sector.title}
                                 </h3>
                                 <div className="flex items-end justify-between gap-3">
-                                    <p className="max-w-60 text-[13px] leading-snug text-white/90">
+                                    <p className="max-w-[300px] text-[13px] leading-snug text-white/90 sm:text-sm">
                                         {sector.detail}
                                     </p>
                                     <Link
@@ -359,25 +392,26 @@ const Industries = () => {
                                 </div>
                             </div>
                         </article>
-                        )),
-                    )}
+                    )),
+                )}
             </div>
 
             <div className="mx-auto w-full max-w-400 px-4 pt-8 pb-16 sm:pb-20 xl:px-16 lg:pb-24">
-                    <div className="flex items-center justify-between gap-4 text-[13px]">
-                        <p className="text-[#8A9398]">
-                            Drag or use the arrows to see all {INDUSTRY_COUNT[SECTORS.length]} industries
-                        </p>
-                        <p className="shrink-0 tracking-[0.04em]">
-                            <span className="font-medium text-[#12343C]">
-                                {String(active + 1).padStart(2, "0")}
-                            </span>
-                            <span className="text-[#9AA3A8]">
-                                {" / "}
-                                {String(SECTORS.length).padStart(2, "0")}
-                            </span>
-                        </p>
-                    </div>
+                <div className="relative h-px bg-[#E4DFD4]">
+                    <div
+                        className="absolute top-1/2 left-0 h-[3px] -translate-y-1/2 bg-[#12343C] transition-[width] duration-300"
+                        style={{ width: `${progress}%` }}
+                    />
+                </div>
+                <p className="mt-4 text-right text-[13px] tracking-[0.04em]">
+                    <span className="font-medium text-[#12343C]">
+                        {String(active + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[#9AA3A8]">
+                        {" / "}
+                        {String(SECTORS.length).padStart(2, "0")}
+                    </span>
+                </p>
             </div>
             <style>{`
                 .industries-row { scrollbar-width: none; }
