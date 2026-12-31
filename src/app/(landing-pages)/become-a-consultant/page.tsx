@@ -3,6 +3,7 @@ import CareerPartners from "@/components/_core/landing-pages/become-a-consultant
 import CareerPath from "@/components/_core/landing-pages/become-a-consultant/career-path";
 import Hero from "@/components/_core/landing-pages/become-a-consultant/hero";
 import NextCareerMove from "@/components/_core/landing-pages/become-a-consultant/next-career-move";
+import SpeakToCareerCoach from "@/components/_core/landing-pages/become-a-consultant/speak-to-career-coach";
 import TakeYourNextStep from "@/components/_core/landing-pages/become-a-consultant/take-your-next-step";
 import Testimonials from "@/components/_core/landing-pages/become-a-consultant/testimonials";
 
@@ -16,6 +17,7 @@ const Page = () => {
             <Testimonials />
             <Background />
             <TakeYourNextStep />
+            <SpeakToCareerCoach />
         </>
     );
 };
