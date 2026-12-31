@@ -75,12 +75,15 @@ const Navbar = () => {
   const isLoggedIn = user != null;
   const isHomePageRoute = pathname === "/home";
   const isAboutPageRoute = pathname === "/about";
+  const isConsultantPageRoute = pathname === "/become-a-consultant";
   const isHeroNavRoute = isHomePageRoute || isAboutPageRoute;
+  const isTransparentNavRoute = isHeroNavRoute || isConsultantPageRoute;
   const shouldStickNav = isNavSticky;
-  const shouldUseScrolledNavStyles = isHeroNavRoute ? shouldStickNav : true;
+  const shouldUseScrolledNavStyles = isTransparentNavRoute ? shouldStickNav : true;
+  const useDarkNavControls = isConsultantPageRoute || shouldUseScrolledNavStyles;
   const showWhiteNav = isHomePageRoute
     ? shouldStickNav
-    : isHeroNavRoute
+    : isTransparentNavRoute
       ? useGlassNav && shouldStickNav
       : true;
   const logoImg =
@@ -195,7 +198,8 @@ const Navbar = () => {
                   !isHomePageRoute && "backdrop-blur-xs",
                 )
               : cn(
-                  "border-transparent bg-transparent text-white shadow-none",
+                  "border-transparent bg-transparent shadow-none",
+                  isConsultantPageRoute ? "text-primary" : "text-white",
                   !isHomePageRoute && "backdrop-blur-xs",
                 ),
           )}
@@ -203,7 +207,9 @@ const Navbar = () => {
           <div
             className={cn(
               "pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-300",
-              useGlassNav || isHomePageRoute ? "opacity-0" : "opacity-100",
+              useGlassNav || isHomePageRoute || isConsultantPageRoute
+                ? "opacity-0"
+                : "opacity-100",
             )}
             aria-hidden
           >
@@ -218,7 +224,7 @@ const Navbar = () => {
                 href="/home"
                 className={cn(
                   "flex shrink-0 items-center gap-2 p-2 rounded",
-                  shouldUseScrolledNavStyles ? "bg-transparent" : "",
+                  useDarkNavControls ? "bg-transparent" : "",
                 )}
               >
                 <Image
@@ -261,7 +267,7 @@ const Navbar = () => {
                           href="/dashboard"
                           className={cn(
                             "flex size-11 items-center justify-center overflow-hidden rounded-full transition-colors xl:size-12",
-                            shouldUseScrolledNavStyles
+                            useDarkNavControls
                               ? "bg-[#156374] hover:bg-[#156374]/80"
                               : "bg-white/15 hover:bg-white/25",
                           )}
@@ -304,7 +310,7 @@ const Navbar = () => {
                         variant="outline"
                         className={cn(
                           "h-10 rounded-full px-8 xl:h-11 xl:px-12",
-                          shouldUseScrolledNavStyles
+                          useDarkNavControls
                             ? "border-[#156374] text-[#156374] bg-white hover:bg-[#156374]/5 hover:border-[#0f4d5a] hover:text-[#0f4d5a]"
                             : "border-white bg-transparent text-white hover:bg-white/10 hover:text-white",
                         )}
@@ -316,7 +322,7 @@ const Navbar = () => {
                       <Button
                         className={cn(
                           "h-11 rounded-full border-0 px-8 xl:h-12 xl:px-12",
-                          shouldUseScrolledNavStyles
+                          useDarkNavControls
                             ? "bg-[#156374] text-white hover:bg-amdari-yellow hover:text-primary"
                             : "bg-white text-[#0F4652] hover:bg-white/90",
                         )}
@@ -333,7 +339,7 @@ const Navbar = () => {
                 onClick={() => setIsDrawerOpen(true)}
                 className={cn(
                   "p-2 transition-colors lg:hidden",
-                  shouldUseScrolledNavStyles
+                  useDarkNavControls
                     ? "text-[#156374] hover:text-[#0f4d5a]"
                     : "text-white hover:text-white/80",
                 )}
