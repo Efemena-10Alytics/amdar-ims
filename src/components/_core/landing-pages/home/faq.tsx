@@ -1,14 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus, Minus, ArrowRight, MessageCircle } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import Aos from "aos";
 
-const FAQ_WHATSAPP_URL = "https://wa.me/447446442409";
-
-
 const Faq = () => {
-  const [openItems, setOpenItems] = useState<number[]>([]);
+  const [openItems, setOpenItems] = useState<number[]>([1]);
   React.useEffect(() => {
     Aos.init({ once: true, duration: 600 });
     const timer = window.setTimeout(() => Aos.refresh(), 100);
@@ -62,95 +59,61 @@ const Faq = () => {
   };
 
   return (
-    <div data-aos="fade-up" className="bg-[#F8FAFB] py-12 lg:py-20">
-      <div className="app-width">
-        <h2 className="lg:max-w-105 text-3xl lg:text-4xl xl:text-5xl font-semibold text-[#092A31] mb-8">
-          Frequently Asked Questions
-        </h2>
-        <div className="flex flex-col lg:flex-row gap-20 lg:gap-12">
-          {/* Left Section - FAQ */}
-          <div className="lg:w-[55%] gap-4">
-            <div className="space-y-4">
-              {faqs.map((faq) => {
-                const isOpen = openItems.includes(faq.id);
-                return (
-                  <div
-                    key={faq.id}
-                    className="bg-[#E8EFF1] hover:bg-[#E8EFF1]/70 rounded-lg  overflow-hidden transition-colors duration-200"
+    <section className="bg-white text-[#092A31]">
+      <div className="mx-auto grid w-full max-w-400 items-start gap-10 px-4 py-16 sm:py-20 xl:px-16 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16 lg:py-24 xl:gap-24">
+        <div data-aos="fade-up" data-aos-offset="0">
+          <p className="text-xs tracking-[0.18em] text-[#8E7449] uppercase">FAQ</p>
+          <h2 className="mt-4 max-w-md font-display text-[2rem] leading-[1.05] font-semibold tracking-[-0.03em] text-[#092A31] sm:text-5xl lg:text-[52px]">
+            <span className="block font-display">Frequently Asked</span>
+            <span className="block font-display">Questions.</span>
+          </h2>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="80" data-aos-offset="0">
+          {faqs.map((faq) => {
+            const isOpen = openItems.includes(faq.id);
+            return (
+              <div key={faq.id} className="border-b border-[#E6E8EA]">
+                <button
+                  type="button"
+                  onClick={() => toggleItem(faq.id)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-6 py-5 text-left"
+                >
+                  <span className="text-[15px] leading-snug font-medium text-[#092A31] sm:text-base">
+                    {faq.question}
+                  </span>
+                  <span
+                    className={`flex size-8 shrink-0 items-center justify-center rounded-full ${
+                      isOpen
+                        ? "bg-[#092A31] text-white"
+                        : "bg-[#FBF6EA] text-[#092A31]"
+                    }`}
                   >
-                    <button
-                      onClick={() => toggleItem(faq.id)}
-                      className="w-full flex items-center justify-between p-4 lg:p-6 text-left transition-colors duration-200"
-                    >
-                      <span className="text-base lg:text-lg font-medium text-gray-800 pr-4">
-                        {faq.question}
-                      </span>
-                      <div className="shrink-0 transition-transform duration-300">
-                        <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                          {isOpen ? (
-                            <Minus className="w-4 h-4 text-white" />
-                          ) : (
-                            <Plus className="w-4 h-4 text-white" />
-                          )}
-                        </div>
-                      </div>
-                    </button>
+                    {isOpen ? (
+                      <Minus className="size-3.5" strokeWidth={2} />
+                    ) : (
+                      <Plus className="size-3.5" strokeWidth={2} />
+                    )}
+                  </span>
+                </button>
 
-                    <div
-                      className="grid transition-[grid-template-rows] duration-300 ease-out"
-                      style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
-                    >
-                      <div className="overflow-hidden">
-                        <div className="px-4 lg:px-6 pb-4 lg:pb-6">
-                          <p className="text-gray-600 text-sm lg:text-base leading-relaxed">
-                            {faq.answer}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Right Section - Chat CTA */}
-          <div className="flex-1">
-            <div className="lg:w-[80%] ml-auto">
-              <h2 className="text-2xl lg:text-3xl font-semibold text-[#092A31] mb-6">
-                Need To Talk To Us?
-              </h2>
-              <h3 className="font-bold text-white text-lg">
-                Chat with us on whatsapp
-              </h3>
-              <a
-                href={FAQ_WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full bg-[#15535E] rounded-lg p-6 flex items-center gap-4 cursor-pointer hover:bg-[#124a54] transition-colors text-left"
-              >
-                <div className="shrink-0 relative">
-                  <div className="w-12 h-12 rounded-full bg-amdari-yellow flex items-center justify-center border-2 border-[#15535E]">
-                    <MessageCircle className="w-6 h-6 text-[#092A31]" />
+                <div
+                  className="grid transition-[grid-template-rows] duration-300 ease-out"
+                  style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
+                >
+                  <div className="overflow-hidden">
+                    <p className="max-w-xl pb-5 text-sm leading-relaxed text-[#6B7280]">
+                      {faq.answer}
+                    </p>
                   </div>
                 </div>
-                <div className="flex-1">
-                  <p className="text-white/90 text-sm mb-1">
-                    Couldn&apos;t find an answer?
-                  </p>
-                  <p className="text-white font-semibold text-base">
-                    Chat with us
-                  </p>
-                </div>
-                <div className="shrink-0">
-                  <ArrowRight className="w-5 h-5 text-white" />
-                </div>
-              </a>
-            </div>
-          </div>
+              </div>
+            );
+          })}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

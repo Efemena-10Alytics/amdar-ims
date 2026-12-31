@@ -2,13 +2,10 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import Aos from "aos";
-import { ArrowRight } from "lucide-react";
-import { useAuthStore } from "@/store/auth-store";
+import { ArrowUpRight } from "lucide-react";
 
-/** The careers page asks for the internship, not for an account. */
+/** The careers page asks for the internship, not for a consulting conversation. */
 const CAREERS_COPY = {
   heading: "Ready to Build Experience That Employers Value?",
   tagline:
@@ -17,27 +14,18 @@ const CAREERS_COPY = {
   ctaLabel: "Apply for an Internship",
 };
 
+const DEFAULT_COPY = {
+  heading: ["Your Next Business", "Challenge Deserves the", "Right Expertise."],
+  tagline:
+    "Whether you're improving operations, exploring AI, strengthening data capabilities or addressing cybersecurity risks, Amdari helps you identify the right approach and move forward with confidence.",
+  ctaHref: "/contact",
+  ctaLabel: "Discuss a Business Challenge",
+};
+
 const CTAbanner = () => {
-  const user = useAuthStore((s) => s.user);
   const pathname = usePathname();
   const isCareers = pathname.startsWith("/hr-job-listing");
-
-  const heading = isCareers
-    ? CAREERS_COPY.heading
-    : "Ready To Get the job you always wanted?";
-  const tagline = isCareers
-    ? CAREERS_COPY.tagline
-    : "Start here - with a career experience Internship";
-  const ctaHref = isCareers
-    ? CAREERS_COPY.ctaHref
-    : user != null
-      ? "/dashboard"
-      : "/auth/sign-up";
-  const ctaLabel = isCareers
-    ? CAREERS_COPY.ctaLabel
-    : user != null
-      ? "Go to dashboard"
-      : "Create an account";
+  const copy = isCareers ? CAREERS_COPY : DEFAULT_COPY;
 
   React.useEffect(() => {
     Aos.init({ once: true, duration: 600 });
@@ -46,41 +34,38 @@ const CTAbanner = () => {
   }, [pathname]);
 
   return (
-    <div data-aos="zoom-in" className="app-width pt-12 lg:pt-16 pb-8">
-      <div className="bg-[#156374] rounded-2xl p-8 lg:p-12 shadow-lg">
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-          {/* Left Section - Headline & Tagline */}
-          <div className="flex-1">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold mb-4 leading-tight">
-              {heading}
+    <div className="mx-auto w-full max-w-400 px-4 pt-12 pb-8 xl:px-16 lg:pt-16">
+      <div
+        data-aos="fade-up"
+        className="rounded-2xl bg-[#156374] px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-14"
+      >
+        <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,36rem)_auto] lg:items-start lg:gap-x-16">
+          <div className="max-w-xl">
+            <h2 className="font-display text-[1.85rem] leading-[1.08] font-semibold tracking-[-0.03em] text-white sm:text-4xl lg:text-[44px]">
+              {Array.isArray(copy.heading) ? (
+                copy.heading.map((line) => (
+                  <span key={line} className="font-display lg:block">
+                    {line}{" "}
+                  </span>
+                ))
+              ) : (
+                copy.heading
+              )}
             </h2>
-            <p className="text-lg sm:text-xl text-white/90">{tagline}</p>
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#C5D8DC] sm:text-[15px]">
+              {copy.tagline}
+            </p>
           </div>
 
-          {/* Right Section - CTA Text & Button */}
-          <div className="flex flex-col items-start lg:items-end gap-4 lg:text-right">
-            <div>
-              <p className="text-base sm:text-lg font-medium mb-2">
-                Apply for AMDARI Internship Now
-              </p>
-              <p className="text-sm sm:text-base text-white/80">
-                Your future hiring manager will thank you
-              </p>
-            </div>
-            <Button
-              asChild
-              className={cn(
-                "bg-amdari-yellow text-[#156374] hover:bg-amdari-yellow/90",
-                "rounded-full px-6 py-6 text-base font-medium",
-                "flex items-center gap-2",
-              )}
-            >
-              <Link href={ctaHref}>
-                {ctaLabel}
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            </Button>
-          </div>
+          <Link
+            href={copy.ctaHref}
+            className="inline-flex h-12 w-fit shrink-0 items-center gap-3 rounded-full bg-[#FFE082] py-1.5 pr-1.5 pl-5 text-sm font-medium text-[#12343C] transition-colors hover:bg-[#F6D56A] lg:mt-1"
+          >
+            {copy.ctaLabel}
+            <span className="flex size-9 items-center justify-center rounded-full bg-[#156374] text-white">
+              <ArrowUpRight className="size-4" strokeWidth={2} />
+            </span>
+          </Link>
         </div>
       </div>
     </div>
