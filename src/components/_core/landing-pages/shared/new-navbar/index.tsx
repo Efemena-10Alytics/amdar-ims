@@ -111,11 +111,13 @@ const Navbar = () => {
     pathname.startsWith("/project-showcase/");
   const isPaymentRoute =
     pathname === "/payment" || pathname.startsWith("/payment/");
+  const isProgramsRoute = pathname === "/programs";
   const showAnniversaryBanner =
     pathname !== "/" &&
     !isHomePageRoute &&
     !isProjectDetailsRoute &&
     !isPaymentRoute &&
+    !isProgramsRoute &&
     !specialOfferModalOpen;
 
   useEffect(() => {
