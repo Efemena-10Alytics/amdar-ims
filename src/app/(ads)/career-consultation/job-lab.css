@@ -1,0 +1,209 @@
+/* Scoped styles for the Job Lab landing page (/career-consultation).
+   All tokens and classes are prefixed with `jl-` so nothing leaks into the rest of amdari.io. */
+
+@keyframes jl-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes jl-flow {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+
+@keyframes jl-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(232 160 32 / 0.6);
+  }
+  60% {
+    box-shadow: 0 0 0 12px rgb(232 160 32 / 0);
+  }
+}
+
+@keyframes jl-pop {
+  from {
+    transform: translateY(30px) scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Match globals.css @layer base specificity cleanly without touching globals.css */
+@layer base {
+  .jl-page,
+  .jl-page * {
+    font-family: "Century Gothic", CenturyGothic, var(--font-jl-body), system-ui, sans-serif !important;
+  }
+
+  .jl-page h1,
+  .jl-page h2,
+  .jl-page h3,
+  .jl-page .jl-font-head {
+    font-family: var(--font-jl-head), "Century Gothic", sans-serif !important;
+  }
+
+  .jl-page .jl-font-mono {
+    font-family: var(--font-jl-mono), ui-monospace, Menlo, monospace !important;
+  }
+}
+
+.jl-page {
+  --jl-void: #010a0c;
+  --jl-bg: #020d10;
+  --jl-panel: #061a1f;
+  --jl-line: rgb(255 255 255 / 0.08);
+  --jl-line-strong: rgb(255 255 255 / 0.15);
+  --jl-neon: #5be7ff;
+  --jl-amber: #e8a020;
+  --jl-gold: #fbe282;
+  --jl-fg: #e9f3f5;
+  --jl-soft: #dcebee;
+  --jl-muted: #9fbdc4;
+  --jl-ink: #031216;
+  --jl-play: #ff0033;
+  --jl-whatsapp: #25d366;
+  --jl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--jl-bg);
+  color: var(--jl-fg);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.jl-page h1,
+.jl-page h2,
+.jl-page h3 {
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+.jl-page button:not(:disabled),
+.jl-page summary {
+  cursor: pointer;
+}
+
+.jl-page :focus-visible {
+  border-radius: 10px;
+  outline: 2px solid var(--jl-neon);
+  outline-offset: 3px;
+}
+
+.jl-page ::selection {
+  background-color: var(--jl-neon);
+  color: var(--jl-ink);
+}
+
+.jl-wrap {
+  position: relative;
+  margin-inline: auto;
+  max-width: 1280px;
+  padding-inline: 24px;
+}
+
+.jl-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(91 231 255 / 0.1),
+    transparent 45%
+  );
+}
+
+.jl-spotlight:hover::after {
+  opacity: 1;
+}
+
+.jl-bg-hero-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 50% 40% at 50% 0%, rgb(47 167 196 / 0.35), transparent 70%),
+    radial-gradient(ellipse 30% 25% at 80% 30%, rgb(232 160 32 / 0.16), transparent 70%);
+}
+
+.jl-bg-hero-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+  mask-image: linear-gradient(#000, transparent 80%);
+}
+
+.jl-bg-card {
+  background-image: linear-gradient(180deg, #0a2b33, #05181d);
+}
+
+.jl-bg-stat {
+  background-image: radial-gradient(
+    circle at 100% 0%,
+    rgb(232 160 32 / 0.35),
+    transparent 60%
+  );
+}
+
+.jl-bg-fix {
+  background-image: linear-gradient(
+    100deg,
+    rgb(91 231 255 / 0.14),
+    rgb(232 160 32 / 0.14)
+  );
+}
+
+.jl-bg-final {
+  background-image:
+    radial-gradient(ellipse 60% 80% at 20% 0%, rgb(47 167 196 / 0.5), transparent 60%),
+    radial-gradient(ellipse 50% 70% at 90% 100%, rgb(232 160 32 / 0.4), transparent 60%);
+}
+
+.jl-animate-ticker {
+  animation: jl-marquee 30s linear infinite;
+}
+
+.jl-animate-logos {
+  animation: jl-marquee 46s linear infinite;
+}
+
+.jl-animate-flow::after {
+  animation: jl-flow 3.2s linear infinite;
+}
+
+.jl-animate-ring {
+  animation: jl-ring 1.6s ease-in-out infinite;
+}
+
+.jl-animate-pop {
+  animation: jl-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jl-page *,
+  .jl-page *::before,
+  .jl-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
