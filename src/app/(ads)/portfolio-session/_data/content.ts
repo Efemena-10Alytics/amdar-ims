@@ -196,11 +196,14 @@ export const COACHES = [
   },
 ] as const;
 
+export type VideoProvider = "youtube" | "drive";
+
 export interface TechCareerStory {
   name: string;
   role: string;
   context: string;
   videoId: string;
+  videoProvider: VideoProvider;
   helped: string;
   quote: string;
   image: string;
@@ -212,6 +215,7 @@ export const STORIES: TechCareerStory[] = [
     role: "Project Manager",
     context: "From aviation",
     videoId: "17W05oRFGEQR0zP9WHNWQVAhhIAsm4vy3",
+    videoProvider: "drive",
     helped: "Her reference letter",
     quote:
       "They told me they were considering two people, but my references actually nailed it for me.",
@@ -221,7 +225,8 @@ export const STORIES: TechCareerStory[] = [
     name: "Opeyemi",
     role: "Data Analyst",
     context: "UK, after a master’s",
-    videoId: "1B1X8rPdEFWTLMrhF6w3ZrPVuTcU1dkc0",
+    videoId: "dMKMkTqA1_E",
+    videoProvider: "youtube",
     helped: "End-to-end UK projects",
     quote:
       "After my master's I applied and got no response at all. Now I get calls from recruiters, because the projects we do are end-to-end.",
@@ -232,6 +237,7 @@ export const STORIES: TechCareerStory[] = [
     role: "Data Protection Paralegal",
     context: "GRC and data protection",
     videoId: "1r0HQS1hldtH7TJ7Dnew26Z2b1yo48jQb",
+    videoProvider: "drive",
     helped: "Real compliance work and a CV revamp",
     quote:
       "In my interview I could refer to ISO, GDPR and NIST. And the CV from the Amdari CV revamp is the CV I used for this application.",
@@ -241,7 +247,8 @@ export const STORIES: TechCareerStory[] = [
     name: "Elijah",
     role: "Asset and Project Officer",
     context: "Social housing sector",
-    videoId: "13JRtiUatJLk2Rkb1zbTH59REjnYZFzKP",
+    videoId: "lTw-yw9e3yo",
+    videoProvider: "youtube",
     helped: "UK work experience",
     quote:
       "The hardest part was convincing UK employers that you can do it. The icing on the cake was that UK work experience.",
@@ -252,6 +259,7 @@ export const STORIES: TechCareerStory[] = [
     role: "People HR Advisor",
     context: "University Hospitals of North Midlands NHS Trust",
     videoId: "10TgGMjH7XrvmlCCni40lSN6Xk6DeSmFl",
+    videoProvider: "drive",
     helped: "Real client projects as interview examples",
     quote:
       "We worked on real company projects, using Excel and data to recommend solutions to clients. In my interview, that was exactly what I used as my examples.",
@@ -261,7 +269,8 @@ export const STORIES: TechCareerStory[] = [
     name: "Chinenye",
     role: "Project Manager",
     context: "UK Civil Service",
-    videoId: "1iFXTB8EMVW-8mtBrxH_oiuIR6IlALO5j",
+    videoId: "JP_mL0e3_0I",
+    videoProvider: "youtube",
     helped: "Hands-on industry tools",
     quote:
       "I worked on various projects and learned Trello, Asana, Confluence and Jira. That's what I needed to land the job.",
@@ -271,7 +280,8 @@ export const STORIES: TechCareerStory[] = [
     name: "Pedro",
     role: "OT Security Specialist",
     context: "Sponsored role",
-    videoId: "1K7zICkOuQbspffHmw3DZiv4VpAWlklqP",
+    videoId: "BW9-LKtVsP4",
+    videoProvider: "youtube",
     helped: "CV rebuild and interview prep",
     quote:
       "The CV rebuild got me far more interviews, and interview prep helped me predict the questions.",
@@ -282,6 +292,7 @@ export const STORIES: TechCareerStory[] = [
     role: "Housing Delivery Project Coordinator",
     context: "West Northamptonshire Council",
     videoId: "1oWbRRq9CkXtC_tYy0jhUcNgkdy93YQg6",
+    videoProvider: "drive",
     helped: "Practical, industry-specific projects",
     quote:
       "When they asked about my experience I could show them: I know what I'm doing, and I'll deliver.",
@@ -292,6 +303,7 @@ export const STORIES: TechCareerStory[] = [
     role: "Business Analyst",
     context: "From banking into tech",
     videoId: "1QKUQmkoLFq8yK4sGFEdmcIeksTUDq2MD",
+    videoProvider: "drive",
     helped: "SQL and Power BI projects",
     quote:
       "That data experience made me stand out as a technical BA, not just a regular BA, and that is what got me the role.",
@@ -301,7 +313,8 @@ export const STORIES: TechCareerStory[] = [
     name: "Anita",
     role: "Senior Business Analyst",
     context: "Business analysis",
-    videoId: "131aBseZMwv4yYWKuVF4soEABrbom6sQr",
+    videoId: "OzipG-7I3bU",
+    videoProvider: "youtube",
     helped: "Working like a consultant",
     quote:
       "I could defend my projects, the tools, the cost and the benefits. The only reaction I got was 'this is the person we want.'",
@@ -312,6 +325,7 @@ export const STORIES: TechCareerStory[] = [
     role: "Pricing and Data Science Analyst",
     context: "Hour-and-a-half technical interview",
     videoId: "1SPXa4pyoegmqIqceiIjqyzzDFFLQXaLZ",
+    videoProvider: "drive",
     helped: "A real project team",
     quote:
       "I wasn't talking like someone who had only done personal projects. I was talking like someone who had worked in a real team.",

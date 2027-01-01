@@ -26,6 +26,7 @@ import {
   VideoPlayer,
   type VideoState,
 } from "./_components/ui";
+import type { VideoProvider } from "./_data/content";
 import "./tech-career.css";
 
 export default function PortfolioSessionPage() {
@@ -34,6 +35,7 @@ export default function PortfolioSessionPage() {
   const [video, setVideo] = useState<VideoState>({
     id: "",
     name: "",
+    provider: "youtube",
     open: false,
   });
   const cardRef = useRef<HTMLDivElement>(null);
@@ -68,8 +70,8 @@ export default function PortfolioSessionPage() {
     );
   }
 
-  function playVideo(id: string, name: string) {
-    setVideo({ id, name, open: true });
+  function playVideo(id: string, name: string, provider: VideoProvider) {
+    setVideo({ id, name, provider, open: true });
   }
 
   return (

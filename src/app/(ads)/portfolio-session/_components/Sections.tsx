@@ -8,6 +8,7 @@ import {
   FAQS,
   STORIES,
   UNITS,
+  type VideoProvider,
 } from "../_data/content";
 import {
   CARD_GRID,
@@ -387,7 +388,7 @@ const STORY_TAG =
 export function Stories({
   onPlay,
 }: {
-  onPlay: (id: string, title: string) => void;
+  onPlay: (id: string, title: string, provider: VideoProvider) => void;
 }) {
   return (
     <section className={SECTION} id="stories">
@@ -405,7 +406,8 @@ export function Stories({
           spot
         >
           <VideoThumb
-            videoId="1gVG3zeaOxnrxnSaivNYcDDuBF0zo5RNY"
+            videoId="5by-nylIolQ"
+            videoProvider="youtube"
             name="Jerry"
             role="Data Analyst"
             image="/landing-pages/tech-career/stories/jerry.jpg"
@@ -444,6 +446,7 @@ export function Stories({
             >
               <VideoThumb
                 videoId={story.videoId}
+                videoProvider={story.videoProvider}
                 name={story.name}
                 role={story.role}
                 image={story.image}
