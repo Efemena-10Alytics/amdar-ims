@@ -1,8 +1,7 @@
 export const ZOHO_JOB_LAB_URL =
-  "https://forms.zohopublic.com/amdariinc1/form/UKJobLab/formperma/J4q0d7thz45xkdXkNbvCYEHbZi7mwl-XyB8_xOsXaP8/htmlRecords/submit";
+  "https://forms.zohopublic.com/amdariinc1/form/UKJobLab1/formperma/-BAkpRKF9gmK4wOEJ56dUPEjDhg7TDK3r7xS4f9yt3o/htmlRecords/submit";
 
-// This Zoho form is shared with /remote-internship, so tag the source to keep
-// the two pages' leads distinguishable in Zoho.
+// Tag source so leads remain distinguishable in Zoho.
 export const ZOHO_JOB_LAB_REFERRER = "career-consultation";
 
 export interface OptionItem {
@@ -12,60 +11,123 @@ export interface OptionItem {
 
 export type QuestionOption = string | OptionItem;
 
-// Exact option values from Zoho UK Job Lab Dropdown2 ("Which career path are you interested in?")
+// Exact option values from Zoho UK Job Lab 2027 Dropdown2 ("Which career path are you interested in?")
 export const JOB_LAB_CAREERS: QuestionOption[] = [
-  "Business Analysis",
-  "Data Analytics",
-  "Data Science",
-  { value: "Cyber security", label: "Cybersecurity" },
-  "Project Management",
-  "GRC",
+  "AI-Powered Data Analytics",
+  "Analytics Engineering",
+  "Data Science and AI",
+  "Business Analysis & Digital Transformation",
+  "Construction Project Management",
+  {
+    value: "Agile project & Delivery Management",
+    label: "Agile Project & Delivery Management",
+  },
+  "IT Audit, Risk & Assurance",
+  "Security Operations & Threat Intelligence",
+  "GRC & AI Governance",
 ];
 
+export type JobLabQuestionKey =
+  | "visa"
+  | "sponsor"
+  | "course"
+  | "help"
+  | "soon"
+  | "clarity"
+  | "callTime"
+  | "contactMethod"
+  | "referralSource";
+
 export interface JobLabQuestion {
-  key: "country" | "visa" | "soon" | "referralSource";
-  type: "text" | "chips";
+  key: JobLabQuestionKey;
   label: string;
-  placeholder?: string;
-  autoComplete?: string;
-  maxLength?: number;
-  options?: QuestionOption[];
+  options: QuestionOption[];
 }
 
-// Step 2 questions matching the remaining mandatory fields in Zoho UK Job Lab
+// Step 2 questions matching the remaining mandatory fields in Zoho UK Job Lab 2027 (index-4.html)
 export const JOB_LAB_QUESTIONS: JobLabQuestion[] = [
   {
-    key: "country",
-    type: "text",
-    label: "Country",
-    placeholder: "Country of residence",
-    autoComplete: "country-name",
-    maxLength: 255,
-  },
-  {
     key: "visa",
-    type: "chips",
-    label: "Your current visa type",
+    label: "Your current visa status?",
     options: [
       "Short-Term Study Visa",
       "Student Visa",
       "Dependent Visa",
       "Skilled worker visa",
+      "Citizen/Settled",
+    ],
+  },
+  {
+    key: "sponsor",
+    label: "Will you need visa sponsorship from an employer?",
+    options: ["Yes", "No"],
+  },
+  {
+    key: "course",
+    label: "Have you completed a course or certification in tech?",
+    options: ["Yes", "In Progress", "No"],
+  },
+  {
+    key: "help",
+    label: "What do you need help with most right now?",
+    options: [
+      "Gaining work experience",
+      "Landing interviews",
+      "Switching career",
+      "Getting sponsored",
+      "Learning the skills",
     ],
   },
   {
     key: "soon",
-    type: "chips",
-    label: "How soon do you need to land a job in the UK?",
+    label: "How soon do you need to land a tech job in the UK?",
     options: [
+      { value: "within 2 weeks", label: "Within 2 weeks" },
       { value: "within a month", label: "Within a month" },
       "1-3 months",
       "Just exploring for now",
     ],
   },
   {
+    key: "clarity",
+    label: "Would you like to book a free Clarity session before Saturday?",
+    options: ["Yes", "I will wait"],
+  },
+  {
+    key: "callTime",
+    label: "When is the best time to call you?",
+    options: [
+      "Weekdays Morning (8am-12pm)",
+      {
+        value: "Weekdays afternoon (12pm -5pm)",
+        label: "Weekdays Afternoon (12pm-5pm)",
+      },
+      {
+        value: "Weekdays evening (5pm-9pm)",
+        label: "Weekdays Evening (5pm-9pm)",
+      },
+      "Weekends Morning (8am-12pm)",
+      {
+        value: "Weekends afternoon (12pm -5pm)",
+        label: "Weekends Afternoon (12pm-5pm)",
+      },
+      {
+        value: "Weekends evening (5pm-9pm)",
+        label: "Weekends Evening (5pm-9pm)",
+      },
+    ],
+  },
+  {
+    key: "contactMethod",
+    label: "How would you like to be contacted?",
+    options: [
+      "Phone Call",
+      { value: "Whatsapp", label: "WhatsApp" },
+      "Email",
+    ],
+  },
+  {
     key: "referralSource",
-    type: "chips",
     label: "How did you hear about us?",
     options: [
       { value: "Facebook/Instagram ads", label: "Facebook/Instagram Ads" },

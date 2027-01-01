@@ -20,21 +20,21 @@ export const UNITS: CareerUnit[] = [
       {
         title: "AI-Powered Data Analytics",
         job: "Data Analyst",
-        zohoCareer: "Data Analytics",
+        zohoCareer: "AI-Powered Data Analytics",
         tools: ["SQL", "Excel", "Power BI", "Tableau", "Python"],
         hiringIn: "Retail, banking, the NHS",
       },
       {
         title: "Data Science and Applied AI",
         job: "Data Scientist",
-        zohoCareer: "Data Science",
+        zohoCareer: "Data Science and AI",
         tools: ["Python", "SQL", "scikit-learn", "Azure ML", "LLM APIs"],
         hiringIn: "Insurance, fintech, energy",
       },
       {
         title: "Analytics Engineering",
         job: "Analytics Engineer",
-        zohoCareer: "Data Analytics",
+        zohoCareer: "Analytics Engineering",
         tools: ["SQL", "dbt", "Snowflake", "BigQuery", "GitHub Actions"],
         hiringIn: "Retail, banking, the NHS",
       },
@@ -47,21 +47,21 @@ export const UNITS: CareerUnit[] = [
       {
         title: "Business Analysis and Digital Transformation",
         job: "Business Analyst",
-        zohoCareer: "Business Analysis",
+        zohoCareer: "Business Analysis & Digital Transformation",
         tools: ["Jira", "Confluence", "Visio", "Power BI", "SQL"],
         hiringIn: "Insurance, banking, the NHS",
       },
       {
         title: "Agile Project and Delivery Management",
         job: "Agile Delivery Manager",
-        zohoCareer: "Project Management",
+        zohoCareer: "Agile project & Delivery Management",
         tools: ["Jira", "Confluence", "MS Project", "Power BI", "Scrum"],
         hiringIn: "Tech, banking, the NHS",
       },
       {
         title: "Construction Project Management",
         job: "Construction Project Manager",
-        zohoCareer: "Project Management",
+        zohoCareer: "Construction Project Management",
         tools: [
           "MS Project",
           "Primavera P6",
@@ -74,7 +74,7 @@ export const UNITS: CareerUnit[] = [
       {
         title: "Financial Analysis and Planning",
         job: "Financial Analyst",
-        zohoCareer: "Business Analysis",
+        zohoCareer: "Business Analysis & Digital Transformation",
         tools: ["Excel", "Financial modelling", "Power BI", "SQL", "Anaplan"],
         hiringIn: "Retail, SaaS, public sector",
       },
@@ -87,14 +87,14 @@ export const UNITS: CareerUnit[] = [
       {
         title: "GRC and AI Governance",
         job: "GRC Analyst",
-        zohoCareer: "GRC",
+        zohoCareer: "GRC & AI Governance",
         tools: ["ISO 27001", "UK GDPR", "NIST AI RMF", "OneTrust", "SOC 2"],
         hiringIn: "Banking, insurance, healthcare",
       },
       {
         title: "SOC and Threat Intelligence",
         job: "SOC Analyst",
-        zohoCareer: "Cybersecurity",
+        zohoCareer: "Security Operations & Threat Intelligence",
         tools: [
           "Splunk",
           "Microsoft Sentinel",
@@ -107,7 +107,7 @@ export const UNITS: CareerUnit[] = [
       {
         title: "IT Audit, Risk and Assurance",
         job: "IT Auditor",
-        zohoCareer: "GRC",
+        zohoCareer: "IT Audit, Risk & Assurance",
         tools: ["ITGC testing", "COBIT", "ISO 27001", "SQL", "AuditBoard"],
         hiringIn: "Banking, insurance, audit firms",
       },

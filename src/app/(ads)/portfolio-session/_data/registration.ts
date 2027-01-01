@@ -1,8 +1,7 @@
 export const ZOHO_TECH_CAREER_URL =
-  "https://forms.zohopublic.com/amdariinc1/form/CybersecurityTechCareer/formperma/6zvA71kDHuOnalbyNjS-k6D616_DQ8T7i2M_caKKKbA/htmlRecords/submit";
+  "https://forms.zohopublic.com/amdariinc1/form/UKTechCareer2027/formperma/4G6CxG0QYnUWYvby1RfT3LJvouVqQz9rfhvVfU2YIqc/htmlRecords/submit";
 
-// This Zoho form is shared with /cybersecurity, so tag the source to keep the
-// two pages' leads distinguishable in Zoho.
+// Tag source so leads remain distinguishable in Zoho.
 export const ZOHO_TECH_CAREER_REFERRER = "portfolio-session";
 
 export interface OptionItem {
@@ -12,68 +11,134 @@ export interface OptionItem {
 
 export type QuestionOption = string | OptionItem;
 
-// Exact option values from Zoho UK Tech Career session Dropdown3
-export const TECH_CAREER_OPTIONS: string[] = [
-  "Data Analytics",
-  "Project Management",
-  "Business Analysis",
-  "Data Science",
-  "Cybersecurity",
-  "GRC",
+// Exact option values from Zoho UK Tech Career 2027 Dropdown2 ("Which career path are you interested in?")
+export const TECH_CAREER_OPTIONS: QuestionOption[] = [
+  "AI-Powered Data Analytics",
+  "Analytics Engineering",
+  "Data Science and AI",
+  "Business Analysis & Digital Transformation",
+  "Construction Project Management",
+  {
+    value: "Agile project & Delivery Management",
+    label: "Agile Project & Delivery Management",
+  },
+  "IT Audit, Risk & Assurance",
+  "Security Operations & Threat Intelligence",
+  "GRC & AI Governance",
 ];
 
+export type TechCareerQuestionKey =
+  | "session"
+  | "visa"
+  | "sponsor"
+  | "course"
+  | "help"
+  | "soon"
+  | "callTime"
+  | "contactMethod"
+  | "referralSource";
+
 export interface TechCareerQuestion {
-  key: "country" | "visa" | "soon" | "referralSource";
-  type: "text" | "chips";
+  key: TechCareerQuestionKey;
   label: string;
-  placeholder?: string;
-  autoComplete?: string;
-  maxLength?: number;
-  options?: QuestionOption[];
+  options: QuestionOption[];
 }
 
-// Step 2 questions matching the remaining mandatory fields in Zoho UK Tech Career session
+// Step 2 questions matching the remaining mandatory fields in Zoho UK Tech Career 2027 (index-3.html)
 export const TECH_CAREER_QUESTIONS: TechCareerQuestion[] = [
   {
-    key: "country",
-    type: "text",
-    label: "Country",
-    placeholder: "Country of residence",
-    autoComplete: "country-name",
-    maxLength: 255,
+    key: "session",
+    label: "Which session are you registering for?",
+    options: [
+      "Monday, Data Tech Career",
+      "Tuesday, Cyber Tech Career",
+      "Thursday, Product Tech Career",
+    ],
   },
   {
     key: "visa",
-    type: "chips",
-    label: "Your current visa type",
+    label: "Your current visa status?",
     options: [
       "Short-Term Study Visa",
-      "Student visa",
-      "Dependent visa",
+      "Student Visa",
+      "Dependent Visa",
       "Skilled worker visa",
+      "Citizen/Settled",
+    ],
+  },
+  {
+    key: "sponsor",
+    label: "Will you need visa sponsorship from an employer?",
+    options: ["Yes", "No"],
+  },
+  {
+    key: "course",
+    label: "Have you completed a course or certification in tech?",
+    options: ["Yes", "In Progress", "No"],
+  },
+  {
+    key: "help",
+    label: "What do you need help with most right now?",
+    options: [
+      "Gaining work experience",
+      "Landing interviews",
+      "Switching career",
+      "Getting sponsored",
+      "Learning the skills",
     ],
   },
   {
     key: "soon",
-    type: "chips",
-    label: "How soon would you like to land a job in the UK?",
+    label: "How soon do you need to land a tech job in the UK?",
     options: [
+      { value: "within 2 weeks", label: "Within 2 weeks" },
       { value: "within a month", label: "Within a month" },
       "1-3 months",
       "Just exploring for now",
     ],
   },
   {
-    key: "referralSource",
-    type: "chips",
-    label: "Where did you hear about us?",
+    key: "callTime",
+    label: "When is the best time to call you?",
     options: [
-      "Facebook/Instagram Ads",
-      "Faloh",
-      "Tiktok Ads",
-      "Youtube",
+      "Weekdays Morning (8am-12pm)",
+      {
+        value: "Weekdays afternoon (12pm -5pm)",
+        label: "Weekdays Afternoon (12pm-5pm)",
+      },
+      {
+        value: "Weekdays evening (5pm-9pm)",
+        label: "Weekdays Evening (5pm-9pm)",
+      },
+      "Weekends Morning (8am-12pm)",
+      {
+        value: "Weekends afternoon (12pm -5pm)",
+        label: "Weekends Afternoon (12pm-5pm)",
+      },
+      {
+        value: "Weekends evening (5pm-9pm)",
+        label: "Weekends Evening (5pm-9pm)",
+      },
+    ],
+  },
+  {
+    key: "contactMethod",
+    label: "How would you like to be contacted?",
+    options: [
+      "Phone Call",
+      { value: "Whatsapp", label: "WhatsApp" },
+      "Email",
+    ],
+  },
+  {
+    key: "referralSource",
+    label: "How did you hear about us?",
+    options: [
+      { value: "Facebook/Instagram ads", label: "Facebook/Instagram Ads" },
+      "TikTok Ads",
       "Google",
-      "Family and friends",
+      "Family and Friends",
+      "Faloh",
     ],
   },
 ];
