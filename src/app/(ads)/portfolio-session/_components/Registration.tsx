@@ -71,9 +71,14 @@ export interface TechCareerAnswers {
   phoneCountryCode: string;
   phoneNumber: string;
   career: string;
-  country: string;
+  session: string;
   visa: string;
+  sponsor: string;
+  course: string;
+  help: string;
   soon: string;
+  callTime: string;
+  contactMethod: string;
   referralSource: string;
 }
 
@@ -86,9 +91,14 @@ export function useTechCareerRegistration() {
     phoneCountryCode: "+44",
     phoneNumber: "",
     career: "",
-    country: "",
+    session: "",
     visa: "",
+    sponsor: "",
+    course: "",
+    help: "",
     soon: "",
+    callTime: "",
+    contactMethod: "",
     referralSource: "",
   });
   const [step, setStep] = useState<1 | 2>(1);
@@ -172,16 +182,21 @@ export function useTechCareerRegistration() {
         zf_referrer_name: ZOHO_TECH_CAREER_REFERRER,
         zf_redirect_url: `${window.location.origin}${ZOHO_RETURN_PATH}`,
         zc_gad: getGclid(),
-        SingleLine: answers.firstName,
-        SingleLine1: answers.lastName,
-        Email1: answers.email,
-        PhoneNumber1_countrycodeval: answers.phoneCountryCode,
-        PhoneNumber1_countrycode: answers.phoneNumber,
-        SingleLine2: answers.country.trim(),
-        Dropdown1: answers.soon,
-        Dropdown: answers.visa,
-        Dropdown3: answers.career,
-        Dropdown2: answers.referralSource,
+        SingleLine1: answers.firstName,
+        SingleLine: answers.lastName,
+        Email: answers.email,
+        PhoneNumber_countrycodeval: answers.phoneCountryCode,
+        PhoneNumber_countrycode: answers.phoneNumber,
+        Dropdown: answers.referralSource,
+        Dropdown1: answers.visa,
+        Dropdown2: answers.career,
+        Dropdown3: answers.soon,
+        Dropdown4: answers.sponsor,
+        Dropdown5: answers.course,
+        Dropdown6: answers.help,
+        Dropdown7: answers.callTime,
+        Dropdown8: answers.contactMethod,
+        Dropdown9: answers.session,
       });
     } catch {
       setQuestionsError(
@@ -453,11 +468,14 @@ export function RegisterCard({
               onChange={(event) => setAnswer("career", event.target.value)}
             >
               <option value="">Choose a career</option>
-              {TECH_CAREER_OPTIONS.map((career) => (
-                <option key={career} value={career}>
-                  {career}
-                </option>
-              ))}
+              {TECH_CAREER_OPTIONS.map((option) => {
+                const item = normalizeOption(option);
+                return (
+                  <option key={item.value} value={item.value}>
+                    {item.label}
+                  </option>
+                );
+              })}
             </select>
           </div>
 
@@ -600,7 +618,7 @@ export function RegistrationOverlay({
 
         <div id="tc-step2">
           <IncompleteNotice titleId="tc-ovTitle" className="mr-14">
-            Finish these 4 quick questions to save your seat.
+            Finish these quick questions to save your seat.
           </IncompleteNotice>
 
           <div className="tc-font-mono mt-3.5 mb-2 flex justify-between text-[12.5px] leading-[normal] font-semibold text-[#7fe3f5]">
@@ -630,32 +648,8 @@ export function RegistrationOverlay({
             <div className="grid grid-cols-1 gap-6">
               {started &&
                 TECH_CAREER_QUESTIONS.map((question) => {
-                  const id = `tc-q-${question.key}`;
                   const value = answers[question.key];
-
-                  if (question.type === "text") {
-                    return (
-                      <div key={question.key} className={FIELD}>
-                        <label className={LABEL} htmlFor={id}>
-                          {question.label}
-                        </label>
-                        <input
-                          className={INPUT}
-                          id={id}
-                          type="text"
-                          placeholder={question.placeholder}
-                          autoComplete={question.autoComplete}
-                          maxLength={question.maxLength}
-                          value={value}
-                          onChange={(event) =>
-                            setAnswer(question.key, event.target.value)
-                          }
-                        />
-                      </div>
-                    );
-                  }
-
-                  const options = (question.options ?? []).map(normalizeOption);
+                  const options = question.options.map(normalizeOption);
                   return (
                     <fieldset key={question.key} className="min-w-0">
                       <legend className="mb-2.5 text-[14px] leading-[1.4] font-bold text-[#dcebee]">

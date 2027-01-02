@@ -1,2 +1,2 @@
 export const ONE_WEEK_INTERNSHIP_WHATSAPP_LINK =
-  "https://chat.whatsapp.com/JdSgsBHjRfXBu45G1aONgW";
+  "https://chat.whatsapp.com/C75ez4o5t7Z9IfqzxApMUB";

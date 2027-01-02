@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import type { VideoProvider } from "../_data/content";
 
 export function prefersReducedMotion(): boolean {
   if (typeof window === "undefined") return false;
@@ -219,6 +220,7 @@ const THUMB_SIZES = {
 
 export function VideoThumb({
   videoId,
+  videoProvider,
   name,
   role,
   image,
@@ -226,11 +228,12 @@ export function VideoThumb({
   onPlay,
 }: {
   videoId: string;
+  videoProvider: VideoProvider;
   name: string;
   role: string;
   image: string;
   size?: keyof typeof THUMB_SIZES;
-  onPlay: (id: string, title: string) => void;
+  onPlay: (id: string, title: string, provider: VideoProvider) => void;
 }) {
   const title = `${name}, ${role}`;
   const styles = THUMB_SIZES[size];
@@ -240,7 +243,7 @@ export function VideoThumb({
       className={`${styles.thumb} group relative block w-full cursor-pointer overflow-hidden bg-black text-left after:absolute after:inset-0 after:bg-[linear-gradient(180deg,transparent_40%,rgba(2,14,18,.85))]`}
       type="button"
       aria-label={`Play ${name}'s story`}
-      onClick={() => onPlay(videoId, title)}
+      onClick={() => onPlay(videoId, title, videoProvider)}
     >
       <img
         src={image}
@@ -267,6 +270,7 @@ export function VideoThumb({
 export interface VideoState {
   id: string;
   name: string;
+  provider: VideoProvider;
   open: boolean;
 }
 
@@ -277,9 +281,8 @@ export function VideoPlayer({
   video: VideoState;
   onClose: () => void;
 }) {
-  const { id, name, open } = video;
+  const { id, name, provider, open } = video;
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const url = `https://drive.google.com/file/d/${id}`;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -288,7 +291,19 @@ export function VideoPlayer({
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
-  const src = id ? (open ? `${url}/preview` : "about:blank") : undefined;
+  const src = id
+    ? open
+      ? provider === "youtube"
+        ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`
+        : `https://drive.google.com/file/d/${id}/preview`
+      : "about:blank"
+    : undefined;
+
+  const externalHref = id
+    ? provider === "youtube"
+      ? `https://www.youtube.com/watch?v=${id}`
+      : `https://drive.google.com/file/d/${id}/view`
+    : "#";
 
   return (
     <dialog
@@ -314,7 +329,7 @@ export function VideoPlayer({
             <iframe
               className="absolute inset-0 size-full"
               title="Success story video"
-              allow="autoplay; fullscreen"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
               allowFullScreen
               src={src}
             />
@@ -323,7 +338,7 @@ export function VideoPlayer({
             <b className="tc-font-head">{name}</b>
             <a
               className="text-[14px] text-[#fbe282] underline"
-              href={id ? `${url}/view` : "#"}
+              href={externalHref}
               target="_blank"
               rel="noopener noreferrer"
             >

@@ -160,8 +160,9 @@ function Pipeline() {
 }
 
 const JERRY: VideoSelection = {
-  id: "1gVG3zeaOxnrxnSaivNYcDDuBF0zo5RNY",
+  id: "5by-nylIolQ",
   title: "Jerry, Data Analyst",
+  provider: "youtube",
 };
 
 const TILE =
@@ -462,6 +463,7 @@ export function Stories({
                   onPlayVideo({
                     id: story.videoId,
                     title: `${story.name}, ${story.role}`,
+                    provider: story.videoProvider,
                   })
                 }
                 className="aspect-square"

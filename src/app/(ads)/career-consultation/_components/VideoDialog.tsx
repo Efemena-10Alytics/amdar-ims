@@ -1,13 +1,26 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { VideoProvider } from "../_data/content";
 
-const driveUrl = (id: string, page: "preview" | "view") =>
-  `https://drive.google.com/file/d/${id}/${page}`;
+function embedUrl(id: string, provider: VideoProvider): string {
+  if (provider === "youtube") {
+    return `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+  }
+  return `https://drive.google.com/file/d/${id}/preview`;
+}
+
+function watchUrl(id: string, provider: VideoProvider): string {
+  if (provider === "youtube") {
+    return `https://www.youtube.com/watch?v=${id}`;
+  }
+  return `https://drive.google.com/file/d/${id}/view`;
+}
 
 export interface VideoSelection {
   id: string;
   title: string;
+  provider: VideoProvider;
 }
 
 export default function VideoDialog({
@@ -48,16 +61,17 @@ export default function VideoDialog({
         <div className="overflow-hidden rounded-[26px] bg-black shadow-[0_0_0_1px_rgb(255_255_255/0.15),0_40px_90px_rgb(0_0_0/0.7)]">
           <div className="relative aspect-video bg-black">
             <iframe
-              src={driveUrl(video.id, "preview")}
+              src={embedUrl(video.id, video.provider)}
               title="Success story video"
-              allow="autoplay; fullscreen"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              allowFullScreen
               className="absolute inset-0 size-full"
             />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 bg-[#04181d] px-[18px] py-3.5 text-white">
             <b className="jl-font-head">{video.title}</b>
             <a
-              href={driveUrl(video.id, "view")}
+              href={watchUrl(video.id, video.provider)}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[14px] text-[#fbe282] underline"

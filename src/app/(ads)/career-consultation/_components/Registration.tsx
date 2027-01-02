@@ -10,6 +10,7 @@ import {
   JOB_LAB_QUESTIONS,
   ZOHO_JOB_LAB_REFERRER,
   ZOHO_JOB_LAB_URL,
+  type JobLabQuestionKey,
   type QuestionOption,
 } from "../_data/registration";
 import { AlertIcon, Button, ChevronIcon, CrossIcon } from "./ui";
@@ -59,24 +60,26 @@ export interface ContactDetails {
   career: string;
 }
 
-export interface Step2Answers {
-  country: string;
-  visa: string;
-  soon: string;
-  referralSource: string;
-}
+export type Step2Answers = Record<JobLabQuestionKey, string>;
+
+const EMPTY_ANSWERS: Step2Answers = {
+  visa: "",
+  sponsor: "",
+  course: "",
+  help: "",
+  soon: "",
+  clarity: "",
+  callTime: "",
+  contactMethod: "",
+  referralSource: "",
+};
 
 export function useJobLabRegistration() {
   const router = useRouter();
   const [step, setStep] = useState<1 | 2>(1);
   const [overlayOpen, setOverlayOpen] = useState(false);
   const [contact, setContact] = useState<ContactDetails | null>(null);
-  const [answers, setAnswers] = useState<Step2Answers>({
-    country: "",
-    visa: "",
-    soon: "",
-    referralSource: "",
-  });
+  const [answers, setAnswers] = useState<Step2Answers>(EMPTY_ANSWERS);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
@@ -87,7 +90,7 @@ export function useJobLabRegistration() {
     setOverlayOpen(true);
   }, []);
 
-  const setAnswer = useCallback((key: keyof Step2Answers, value: string) => {
+  const setAnswer = useCallback((key: JobLabQuestionKey, value: string) => {
     setAnswers((current) => ({ ...current, [key]: value }));
   }, []);
 
@@ -106,11 +109,16 @@ export function useJobLabRegistration() {
         Email: contact.email,
         PhoneNumber_countrycodeval: contact.phoneCountryCode,
         PhoneNumber_countrycode: contact.phoneNumber,
-        SingleLine2: answers.country.trim(),
+        Dropdown: answers.referralSource,
         Dropdown1: answers.visa,
         Dropdown2: contact.career,
         Dropdown3: answers.soon,
-        Dropdown: answers.referralSource,
+        Dropdown4: answers.sponsor,
+        Dropdown5: answers.course,
+        Dropdown6: answers.help,
+        Dropdown7: answers.callTime,
+        Dropdown8: answers.contactMethod,
+        Dropdown9: answers.clarity,
       });
     } catch {
       setSubmitError(
@@ -529,7 +537,7 @@ export function RegistrationOverlay({
 
         <div ref={bodyRef}>
           <IncompleteNotice titleId={TITLE_ID} className="mr-14">
-            Finish these 4 quick questions to save your seat.
+            Finish these quick questions to save your seat.
           </IncompleteNotice>
 
           <div className="jl-font-mono mt-3.5 mb-2 flex justify-between text-[12.5px] leading-[normal] font-semibold text-[#5be7ff]">
@@ -552,29 +560,8 @@ export function RegistrationOverlay({
           <form noValidate onSubmit={handleSubmit} className="mt-[22px] grid gap-4">
             <div className="grid gap-6">
               {JOB_LAB_QUESTIONS.map((question) => {
-                const id = `jl-q-${question.key}`;
                 const value = answers[question.key];
-
-                if (question.type === "text") {
-                  return (
-                    <Field key={question.key} id={id} label={question.label}>
-                      <input
-                        id={id}
-                        type="text"
-                        placeholder={question.placeholder}
-                        autoComplete={question.autoComplete}
-                        maxLength={question.maxLength}
-                        value={value}
-                        onChange={(event) =>
-                          setAnswer(question.key, event.target.value)
-                        }
-                        className={CONTROL}
-                      />
-                    </Field>
-                  );
-                }
-
-                const options = (question.options ?? []).map(normalizeOption);
+                const options = question.options.map(normalizeOption);
                 return (
                   <fieldset key={question.key}>
                     <legend className="mb-2.5 text-[14px] leading-[1.4] font-bold text-[#dcebee]">
